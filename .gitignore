@@ -1,0 +1,58 @@
+# --- Sistema operativo ---
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.directory
+.Trash-*
+.fuse_hidden*
+.nfs*
+
+# --- Editores e IDEs ---
+.vscode/
+.idea/
+*.iml
+*.swp
+*.swo
+*~
+\#*\#
+.\#*
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+
+# --- Artefactos de compilación / release ---
+dist/
+build/
+*.tar
+*.tar.*
+*.tgz
+*.zip
+SHA256SUMS
+release-notes.md
+
+# --- Logs y temporales ---
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+__pycache__/
+*.py[cod]
+
+# --- Secretos ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+id_ecdsa*

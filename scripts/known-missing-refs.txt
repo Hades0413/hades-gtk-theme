@@ -1,0 +1,18 @@
+# Referencias rotas heredadas de Sweet-Dark (upstream).
+# GTK las ignora sin errores visibles; se documentan aquí para que la CI
+# falle solo ante referencias rotas NUEVAS. Una ruta por línea.
+../assets/checkbox-unchecked-backdrop-insensitive@2.png
+assets/color-button-auto.png
+../assets/radio-unchecked-backdrop-insensitive@2.png
+../assets/selection-mode-checkbox-unchecked-active.png
+../assets/selection-mode-checkbox-unchecked-backdrop-insensitive.png
+../assets/selection-mode-checkbox-unchecked-backdrop.png
+../assets/selection-mode-checkbox-unchecked-hover.png
+../assets/selection-mode-checkbox-unchecked-insensitive.png
+../assets/selection-mode-checkbox-unchecked.png
+../assets/selection-mode-radio-unchecked-active.png
+../assets/selection-mode-radio-unchecked-backdrop-insensitive.png
+../assets/selection-mode-radio-unchecked-backdrop.png
+../assets/selection-mode-radio-unchecked-hover.png
+../assets/selection-mode-radio-unchecked-insensitive.png
+../assets/selection-mode-radio-unchecked.png

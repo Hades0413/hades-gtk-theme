@@ -1,0 +1,83 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/ci.yml
+
+  publicar:
+    name: Publicar release
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      ASSET: hades-gtk-theme.tar.xz
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verificar que la etiqueta coincide con el CHANGELOG
+        id: version
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="${tag#v}"
+          if ! grep -Eq "^## \[${version//./\\.}\] - [0-9]{4}-[0-9]{2}-[0-9]{2}$" CHANGELOG.md; then
+            echo "::error::La etiqueta ${tag} no tiene una entrada '## [${version}] - AAAA-MM-DD' en CHANGELOG.md"
+            exit 1
+          fi
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+
+      - name: Extraer las notas de la versión desde el CHANGELOG
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          awk -v v="${VERSION}" '
+            index($0, "## [" v "]") == 1 { found = 1; next }
+            found && /^## \[/ { exit }
+            found && /^\[[^]]+\]: / { next }
+            found { print }
+          ' CHANGELOG.md > release-notes.md
+          if ! grep -q '[^[:space:]]' release-notes.md; then
+            echo "::error::La sección ${VERSION} del CHANGELOG está vacía"
+            exit 1
+          fi
+          cat release-notes.md
+
+      - name: Construir el tarball y SHA256SUMS
+        run: |
+          mkdir -p dist
+          epoch="$(git log -1 --format=%ct)"
+          tar --sort=name --owner=0 --group=0 --numeric-owner \
+            --mtime="@${epoch}" --format=gnu \
+            -cJf "dist/${ASSET}" hades
+          tar -tJf "dist/${ASSET}" | grep -x 'hades/index.theme' >/dev/null
+          (cd dist && sha256sum "${ASSET}" > SHA256SUMS && cat SHA256SUMS)
+
+      - name: Crear la release en GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            "dist/${ASSET}" dist/SHA256SUMS \
+            --repo "${GITHUB_REPOSITORY}" \
+            --title "Hades GTK Theme ${VERSION}" \
+            --notes-file release-notes.md \
+            --verify-tag \
+            --latest
