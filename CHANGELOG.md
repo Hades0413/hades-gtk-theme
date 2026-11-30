@@ -7,6 +7,18 @@ y este proyecto se adhiere al [Versionado Semántico](https://semver.org/lang/es
 
 ## [Unreleased]
 
+### Corregido
+- GNOME Shell: el menú de ajustes rápidos (GNOME 43+) no tenía margen a los lados
+  porque heredaba `padding: 15px 0` de los menús; ahora tiene 18 px como en GNOME 46.
+- GNOME Shell: los botones de ese menú saltaban al pasar el ratón (el estado
+  `:hover`/`:focus`/`:active` añadía un borde de 1 px); el borde ya no cambia y el
+  cambio se suaviza en 150 ms.
+- GTK 4 / Nautilus: `* { padding: 0 }` anulaba los rellenos propios de Nautilus y los
+  archivos quedaban pegados a los bordes; se restauran sus valores (18 px en la vista
+  de iconos, 6 px por elemento, 24/16 px en la vista de lista).
+
+Ningún color cambia.
+
 ## [1.0.0] - 2026-11-29
 
 ### Añadido

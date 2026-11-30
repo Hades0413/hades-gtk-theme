@@ -9982,3 +9982,46 @@ ConversationListView iconview .cell:selected {
 }
 
 /*# sourceMappingURL=gtk-dark.css.map */
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Nautilus (46): «* { padding: 0 }» de este tema se aplica con prioridad de
+   usuario y anula los rellenos propios de Nautilus (vista de iconos y de lista
+   pegadas a los bordes). Se restauran los valores de Nautilus; sin colores.
+   ═══════════════════════════════════════════════════════════════════════ */
+.nautilus-grid-view gridview {
+  padding: 18px;
+}
+.nautilus-grid-view #NautilusViewCell,
+.nautilus-list-view #NautilusViewCell {
+  padding: 6px;
+}
+.nautilus-list-view.compact #NautilusViewCell {
+  padding-top: 3px;
+  padding-bottom: 3px;
+}
+.nautilus-list-view columnview {
+  padding-left: 24px;
+  padding-right: 24px;
+}
+.nautilus-list-view columnview > listview {
+  padding-top: 16px;
+  padding-bottom: 24px;
+}
+.nautilus-list-view menubutton.fts-snippet > button {
+  padding: 2px 12px;
+}
+.nautilus-list-view menubutton.fts-snippet > popover > * {
+  padding: 18px;
+}
+.floating-bar {
+  padding: 3px;
+}
+.search-information {
+  padding: 2px;
+}
+.cutout {
+  padding: 2px;
+}
+label.encrypted_zip {
+  padding-right: 22px;
+}

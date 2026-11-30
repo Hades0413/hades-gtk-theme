@@ -2694,3 +2694,22 @@ StScrollBar StButton#hhandle:active {
 }
 
 /*# sourceMappingURL=gnome-shell.css.map */
+
+/* Ajustes rápidos (GNOME 43+): el tema da a los menús «padding: 15px 0»,
+   que deja este menú sin margen a los lados. Solo se añade el margen lateral. */
+.popup-menu .popup-menu-content.quick-settings {
+  padding-left: 18px;
+  padding-right: 18px;
+}
+/* En los botones del tema, :hover/:focus/:active añaden un borde de 1px que
+   no existe en reposo y el contenido salta. En este menú el borde no cambia
+   y el hover se suaviza. */
+.quick-settings .button {
+  transition-duration: 150ms;
+}
+.quick-settings .button:hover,
+.quick-settings .button:focus,
+.quick-settings .button:active,
+.quick-settings .button:checked {
+  border-width: 0;
+}
