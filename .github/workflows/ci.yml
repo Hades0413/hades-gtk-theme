@@ -45,7 +45,7 @@ jobs:
           persist-credentials: false
 
       - name: Analizar install.sh con ShellCheck
-        run: shellcheck --version && shellcheck install.sh
+        run: shellcheck --version && shellcheck install.sh scripts/recargar.sh
 
   gitleaks:
     name: Gitleaks

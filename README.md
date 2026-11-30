@@ -124,6 +124,19 @@ rm -rf ~/.local/share/themes/hades
 
 ## Desarrollo
 
+Para editar el tema y verlo al momento, enlaza la carpeta del repositorio en lugar de
+copiarla, y recarga tras cada cambio:
+
+```bash
+rm -rf ~/.local/share/themes/hades            # quita la copia instalada (si la hay)
+ln -s "$PWD/hades" ~/.local/share/themes/hades
+scripts/recargar.sh                           # tras cada cambio en hades/
+python3 scripts/validate_theme.py             # antes de hacer commit
+```
+
+`recargar.sh` alterna a Adwaita y vuelve, así GTK 3, la barra de títulos y GNOME Shell
+releen los archivos; las apps GTK 4 / libadwaita hay que cerrarlas y abrirlas.
+
 - `scripts/validate_theme.py` verifica la estructura del tema y que cada
   `url()` / `@import` de los CSS de GTK 3 y GTK 4 apunte a un archivo existente.
   Las referencias rotas heredadas de Sweet-Dark están listadas en
