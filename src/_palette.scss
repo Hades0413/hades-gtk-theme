@@ -1,0 +1,90 @@
+// Paleta de hades: todos los literales de color del CSS del tema, uno por variable.
+//
+// Generada al migrar el CSS a SCSS. La grafía de cada valor se conserva tal cual
+// (#FFF, #fff y #ffffff son tres valores distintos) para que el CSS compilado salga
+// idéntico byte a byte. Los nombres siguen el papel del color en GTK (theme_fg_color →
+// $texto, theme_selected_bg_color → $acento…) o la paleta de elementary (@define-color
+// STRAWBERRY_500 → $fresa-500); el resto lleva su valor en el nombre. Las variantes
+// rgba llevan el sufijo -a<opacidad en %> (p. ej. $texto-a30 = texto al 30 %).
+
+// --- Fondos ---
+$fondo-0e0f16: #0e0f16;
+$fondo-0e1018: #0e1018;
+$fondo-1c1f2e: #1c1f2e;
+$fondo-222638: #222638;
+$fondo-252a3e: #252a3e;
+$fondo-2b3148: #2b3148;
+$fondo-353b58: #353b58;
+$fondo-3e4651: #3e4651;
+$fondo-42464f: #42464f;
+$fondo-485178: #485178;
+$fondo-4b555f: #4b555f;
+$fondo-base: #181b28;
+
+// --- Texto, blanco, negro y grises claros ---
+$gris-888888-corto: #888;
+$gris-98abb2: #98abb2;
+$gris-bac3cf: #bac3cf;
+$gris-cccccc-corto: #ccc;
+$texto-seleccion: #fefefe;
+
+// --- Acento (naranja de hades) y tonos cálidos ---
+$acento: #f09f26;
+$calido-f27835: #f27835;
+
+// --- Bordes y sombras opacas (tonos casi negros) ---
+$borde-050508: #050508;
+$borde-0b0c12: #0b0c12;
+
+// --- Estados (error, aviso, éxito) y colores de la paleta de elementary ---
+$color-7cb7ff: #7cb7ff;
+$color-afd3ff: #afd3ff;
+$color-f04a50: #f04a50;
+$color-fc4138: #fc4138;
+
+// --- Transparencias (rgba) ---
+$blanco-a0: rgba(255, 255, 255, 0);
+$blanco-a12: rgba(255, 255, 255, 0.12);
+$blanco-a20: rgba(255, 255, 255, 0.2);
+$borde-050508-a55: rgba(5, 5, 8, 0.55);
+$borde-050508-a90: rgba(5, 5, 8, 0.9);
+$calido-faa80f-a30: rgba(250, 168, 15, 0.3);
+$calido-faa80f-a50: rgba(250, 168, 15, 0.5);
+$calido-faa80f-a80: rgba(250, 168, 15, 0.8);
+$color-0000ff-a20: rgba(0, 0, 255, 0.2);
+$color-0000ff-a5: rgba(0, 0, 255, 0.05);
+$color-00ff00-a20: rgba(0, 255, 0, 0.2);
+$color-00ff00-a5: rgba(0, 255, 0, 0.05);
+$color-c50ed2-a40: rgba(197, 14, 210, 0.4);
+$color-fc4138-a50: rgba(252, 65, 56, 0.5);
+$color-fc4138-a60: rgba(252, 65, 56, 0.6);
+$color-ff0000-a20: rgba(255, 0, 0, 0.2);
+$color-ff0000-a5: rgba(255, 0, 0, 0.05);
+$color-ff3434-a30: rgba(255, 52, 52, 0.3);
+$fondo-0e1018-a0: rgba(14, 16, 24, 0);
+$fondo-1c1f2e-a5: rgba(28, 31, 46, 0.05);
+$fondo-1c1f2e-a55: rgba(28, 31, 46, 0.55);
+$fondo-252a3e-a5: rgba(37, 42, 62, 0.05);
+$fondo-39405e-a25: rgba(57, 64, 94, 0.25);
+$fondo-39405e-a40: rgba(57, 64, 94, 0.4);
+$fondo-464f75-a50: rgba(70, 79, 117, 0.5);
+$fondo-base-a0: rgba(24, 27, 40, 0);
+$fondo-base-a10: rgba(24, 27, 40, 0.1);
+$fondo-base-a30: rgba(24, 27, 40, 0.3);
+$fondo-base-a5: rgba(24, 27, 40, 0.05);
+$gris-98abb2-a30: rgba(152, 171, 178, 0.3);
+$gris-98abb2-a40: rgba(152, 171, 178, 0.4);
+$gris-98abb2-a45: rgba(152, 171, 178, 0.45);
+$gris-98abb2-a50: rgba(152, 171, 178, 0.5);
+$gris-98abb2-a85: rgba(152, 171, 178, 0.85);
+$gris-98abb2-a90: rgba(152, 171, 178, 0.9);
+$gris-bac3cf-a10: rgba(186, 195, 207, 0.1);
+$gris-bac3cf-a55: rgba(186, 195, 207, 0.55);
+$negro-a0: rgba(0, 0, 0, 0);
+$negro-a20: rgba(0, 0, 0, 0.2);
+$negro-a40: rgba(0, 0, 0, 0.4);
+$negro-a5: rgba(0, 0, 0, 0.05);
+$negro-a50: rgba(0, 0, 0, 0.5);
+$negro-a80: rgba(0, 0, 0, 0.8);
+$texto-seleccion-a10: rgba(254, 254, 254, 0.1);
+$texto-seleccion-a60: rgba(254, 254, 254, 0.6);

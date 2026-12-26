@@ -1,0 +1,10 @@
+// Punto de entrada de hades/cinnamon/cinnamon.css.
+// Compilar con `pnpm build` (scripts/build.mjs). Las secciones se cargan en el mismo
+// orden que tenían en el CSS: en CSS el orden importa, no lo cambies.
+
+@use "secciones/001-inicio" as *;
+@use "secciones/002-cinnamonmountoperation-dialogs" as *;
+@use "secciones/003-context-menu-at-the-moment-only-for-favo" as *;
+@use "secciones/004-controls-the-styling-when-using-the-simp" as *;
+@use "secciones/005-controls-the-style-when-using-the-visual" as *;
+@use "secciones/006-fixme" as *;

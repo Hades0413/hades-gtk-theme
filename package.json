@@ -1,0 +1,16 @@
+{
+  "name": "hades-gtk-theme",
+  "private": true,
+  "description": "Fuentes SCSS del tema GTK/GNOME Shell hades",
+  "license": "GPL-3.0-or-later",
+  "packageManager": "pnpm@12.31.0",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --salida build/css && python3 scripts/comparar-css.py --directorios hades build/css && python3 scripts/comparar-css.py --linea-base scripts/scss-linea-base.json",
+    "bench": "/usr/bin/python3 -I scripts/medir-carga.py"
+  },
+  "devDependencies": {
+    "prettier": "2.8.8",
+    "sass": "2.3.0"
+  }
+}

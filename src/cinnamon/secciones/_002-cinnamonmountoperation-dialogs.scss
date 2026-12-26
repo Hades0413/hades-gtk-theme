@@ -1,0 +1,214 @@
+// Sección «CinnamonMountOperation Dialogs» de hades/cinnamon/cinnamon.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* CinnamonMountOperation Dialogs */
+.cinnamon-mount-operation-icon {
+  icon-size: 48px;
+}
+
+.mount-password-reask {
+  color: $calido-f27835;
+}
+
+.show-processes-dialog,
+.mount-question-dialog {
+  spacing: 24px;
+@at-root .show-processes-dialog-subject,
+.mount-question-dialog-subject {
+  padding-top: 10px;
+  padding-left: 17px;
+  padding-bottom: 6px;
+  &:rtl {
+    padding-left: 0px;
+    padding-right: 17px;
+  }
+@at-root .show-processes-dialog-description,
+.mount-question-dialog-description {
+  padding-left: 17px;
+  width: 28em;
+  &:rtl {
+    padding-right: 17px;
+  }
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.show-processes-dialog-app-list {
+  max-height: 200px;
+  padding-top: 24px;
+  padding-left: 49px;
+  padding-right: 32px;
+  &:rtl {
+    padding-right: 49px;
+    padding-left: 32px;
+  }
+@at-root .show-processes-dialog-app-list-item {
+  color: $gris-cccccc-corto;
+  &:hover {
+    color: white;
+  }
+  &:ltr {
+    padding-right: 1em;
+  }
+  &:rtl {
+    padding-left: 1em;
+  }
+@at-root .show-processes-dialog-app-list-item-icon:ltr {
+  padding-right: 17px;
+@at-root .show-processes-dialog-app-list-item-icon:rtl {
+  padding-left: 17px;
+@at-root .show-processes-dialog-app-list-item-name {
+  font-size: 1.1em;
+}}}}} // fin del grupo encadenado con @at-root (5 reglas)
+
+.magnifier-zoom-region {
+  border: 2px solid maroon;
+  & .full-screen {
+    border-width: 0px;
+  }
+}
+
+#keyboard {
+  background-color: $fondo-0e1018;
+  border-width: 0;
+  border-top-width: 1px;
+  border-color: $negro-a40;
+}
+
+.keyboard-layout {
+  spacing: 10px;
+  padding: 10px;
+}
+
+.keyboard-row {
+  spacing: 15px;
+}
+
+.keyboard-key {
+  min-height: 2em;
+  min-width: 2em;
+  font-size: 14pt;
+  font-weight: bold;
+  border-radius: 3px;
+  box-shadow: none;
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-bac3cf;
+  border: 1px solid $negro-a40;
+  background-color: $fondo-39405e-a40;
+  &:hover {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $gris-bac3cf;
+    border: 1px solid $negro-a40;
+    background-color: $fondo-464f75-a50;
+  }
+  &:active, &:checked {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $texto-seleccion;
+    border: 1px solid $acento;
+    background-color: $acento;
+  }
+  &:grayed {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $fondo-42464f;
+    border: 1px solid $negro-a40;
+    background-color: $fondo-39405e-a25;
+  }
+}
+
+.keyboard-subkeys {
+  color: $gris-bac3cf;
+  padding: 5px;
+  -arrow-border-radius: 2px;
+  -arrow-background-color: $fondo-0e1018;
+  -arrow-border-width: 1px;
+  -arrow-border-color: $negro-a40;
+  -arrow-base: 20px;
+  -arrow-rise: 10px;
+  -boxpointer-gap: 5px;
+}
+
+.menu-favorites-box {
+  margin: auto;
+  padding: 10px;
+  transition-duration: 300;
+  background-color: $fondo-base;
+  border: 1px solid $borde-050508;
+@at-root .menu-favorites-button {
+  padding: 10px;
+  border: 1px solid $negro-a0;
+@at-root .menu-places-box {
+  margin: auto;
+  padding: 10px;
+  border: 0px solid red;
+@at-root .menu-places-button {
+  padding: 10px;
+@at-root .menu-categories-box {
+  padding: 10px 30px 10px 30px;
+@at-root .menu-applications-inner-box,
+.menu-applications-outer-box {
+  padding: 10px 10px 0 10px;
+@at-root .menu-application-button {
+  padding: 7px;
+  border: 1px solid $negro-a0;
+  &:highlighted {
+    font-weight: bold;
+  }
+@at-root .menu-application-button-selected {
+  padding: 7px;
+  &:highlighted {
+    font-weight: bold;
+  }
+@at-root .menu-application-button-label:ltr {
+  padding-left: 5px;
+@at-root .menu-application-button-label:rtl {
+  padding-right: 5px;
+@at-root .menu-category-button {
+  padding: 7px;
+  border: 1px solid $negro-a0;
+@at-root .menu-category-button-selected {
+  padding: 7px;
+@at-root .menu-category-button-hover {
+  background-color: red;
+  border-radius: 2px;
+@at-root .menu-category-button-greyed {
+  padding: 7px;
+  color: $gris-98abb2-a45;
+  border: 1px solid $negro-a0;
+@at-root .menu-category-button-label:ltr {
+  padding-left: 5px;
+@at-root .menu-category-button-label:rtl {
+  padding-right: 5px;
+@at-root .menu-selected-app-box {
+  padding-right: 30px;
+  padding-left: 28px;
+  text-align: right;
+  height: 30px;
+  &:rtl {
+    padding-top: 10px;
+    height: 30px;
+  }
+@at-root .menu-selected-app-title {
+  font-weight: bold;
+@at-root .menu-selected-app-description {
+  max-width: 150px;
+@at-root .menu-search-box:ltr {
+  padding-left: 30px;
+@at-root .menu-search-box-rtl {
+  padding-right: 30px;
+}}}}}}}}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (21 reglas)
+
+#menu-search-entry {
+  width: 250px;
+  min-height: 15px;
+  font-weight: normal;
+  caret-color: $gris-98abb2;
+}
+
+.menu-search-entry-icon {
+  icon-size: 1em;
+  color: $gris-98abb2;
+}

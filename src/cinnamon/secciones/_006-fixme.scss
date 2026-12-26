@@ -1,0 +1,52 @@
+// Sección «FIXME» de hades/cinnamon/cinnamon.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*FIXME*/
+.workspace-osd {
+  /*color: red;*/
+  text-shadow: black 5px 5px 5px;
+  font-weight: bold;
+  font-size: 48pt;
+}
+
+.notification-applet-padding {
+  padding: 0.5em 1em;
+}
+
+.notification-applet-container {
+  max-height: 100px;
+}
+
+.tile-preview,
+.tile-preview.snap,
+.tile-hud,
+.tile-hud.snap {
+  background-color: $calido-faa80f-a30;
+  border: 1px solid $acento;
+}
+
+.xkcd-box {
+  padding: 6px;
+  border: 0px;
+  background-color: $negro-a0;
+  border-radius: 0px;
+}
+
+.menu-category-button {
+  padding: 7px;
+  border: 1px solid $negro-a0;
+@at-root .menu-category-button-selected {
+  padding: 7px;
+  color: $texto-seleccion;
+  background-color: $acento;
+  border: 1px solid $borde-050508;
+@at-root .menu-category-button-hover {
+  background-color: $calido-faa80f-a30;
+  border-radius: 2px;
+}}} // fin del grupo encadenado con @at-root (3 reglas)

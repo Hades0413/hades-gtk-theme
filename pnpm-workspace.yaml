@@ -1,0 +1,4 @@
+# @parcel/watcher es una dependencia opcional de sass (solo para `sass --watch`);
+# no hace falta ejecutar su script de compilación.
+allowBuilds:
+  "@parcel/watcher": false
