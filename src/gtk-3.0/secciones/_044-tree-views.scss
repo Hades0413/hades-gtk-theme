@@ -1,0 +1,173 @@
+// Sección «Tree Views» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+ * Tree Views *
+ **************/
+treeview.view {
+  border-left-color: $gris-6e717d;
+  border-top-color: $fondo;
+@at-root * {
+  -gtktreeview-horizontal-separator: 4;
+  -gtktreeview-grid-line-width: 1;
+  -gtktreeview-grid-line-pattern: "";
+  -gtktreeview-tree-line-width: 1;
+  -gtktreeview-tree-line-pattern: "";
+  -gtktreeview-expander-size: 16;
+@at-root treeview.view:selected:focus,
+treeview.view:selected {
+  border-radius: 0;
+@at-root treeview.view:selected:backdrop,
+treeview.view:selected {
+  border-left-color: $color-e286e8;
+  border-top-color: $texto-a10;
+@at-root treeview.view:disabled {
+  color: $texto-inactivo;
+  &:selected {
+    color: $color-dc6ee4;
+  }
+  &:selected:backdrop {
+    color: $color-cc2cd8-a85;
+  }
+  &:backdrop {
+    color: $fondo-333955;
+  }
+@at-root treeview.view.separator {
+  min-height: 2px;
+  color: $fondo;
+  &:backdrop {
+    color: $fondo-a10;
+  }
+@at-root treeview.view:backdrop {
+  border-left-color: $fondo-424550;
+  border-top: $fondo;
+@at-root treeview.view:drop(active) {
+  border-style: solid none;
+  border-width: 1px;
+  border-color: $color-f34f4d;
+  &.after {
+    border-top-style: none;
+  }
+  &.before {
+    border-bottom-style: none;
+  }
+@at-root treeview.view.expander {
+  -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+  color: $gris-90939e;
+  &:dir(rtl) {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+  }
+  &:hover {
+    color: $texto;
+  }
+  &:selected {
+    color: $color-edb6f1;
+  }
+  &:selected:hover {
+    color: $texto-seleccion;
+  }
+  &:selected:backdrop {
+    color: $color-de77e5-a65;
+  }
+  &:checked {
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+  }
+  &:backdrop {
+    color: $fondo-545763;
+  }
+@at-root treeview.view.progressbar {
+  border: 1px solid $color-f34f4d;
+  border-radius: 4px;
+  background-color: $acento;
+  background-image: linear-gradient(to bottom, $acento, $color-f34f4d);
+  box-shadow: inset 0 1px $blanco-a15, 0 1px $negro-a10;
+  &:selected:focus, &:selected {
+    border-radius: 4px;
+    box-shadow: inset 0 1px $blanco-a5;
+    background-image: linear-gradient(to bottom, $fondo-base, $borde-050608);
+  }
+  &:selected:focus:backdrop, &:selected:backdrop {
+    border-color: $fondo-base-sin-foco;
+    background-color: $fondo-base-sin-foco;
+  }
+  &:backdrop {
+    border-color: $fondo-base-sin-foco;
+    background-image: none;
+    box-shadow: none;
+  }
+@at-root treeview.view.trough {
+  background-color: $texto-a10;
+  border-radius: 4px;
+  &:selected:focus, &:selected {
+    background-color: $color-f34f4d;
+    border-radius: 4px;
+  }
+@at-root treeview.view header button {
+  color: $gris-6e717d;
+  background-color: $fondo-base;
+  font-weight: bold;
+  text-shadow: none;
+  box-shadow: none;
+  &:hover {
+    color: $gris-999ca7;
+    box-shadow: none;
+    transition: none;
+  }
+  &:active {
+    color: $texto;
+    transition: none;
+  }
+  &:last-child:backdrop, &:last-child {
+    border-right-style: none;
+  }
+@at-root treeview.view button.dnd:active,
+treeview.view button.dnd:selected,
+treeview.view button.dnd:hover,
+treeview.view button.dnd,
+treeview.view header.button.dnd:active,
+treeview.view header.button.dnd:selected,
+treeview.view header.button.dnd:hover,
+treeview.view header.button.dnd {
+  padding: 0 6px;
+  transition: none;
+  background-image: none;
+  background-color: $acento;
+  color: $fondo-base;
+  border-radius: 0;
+  border-style: none;
+  box-shadow: inset 0 0 0 1px $fondo-base;
+  text-shadow: none;
+@at-root treeview.view acceleditor > label {
+  background-color: $acento;
+}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (14 reglas)
+
+treeview.view header button,
+treeview.view header button:hover,
+treeview.view header button:active {
+  padding: 0 6px;
+  border-radius: 0;
+  background-image: none;
+  text-shadow: none;
+  border-width: 1px;
+  border-style: none solid solid none;
+  border-color: $fondo;
+@at-root treeview.view header button:disabled {
+  border-color: $fondo;
+  background-image: none;
+@at-root treeview.view header button:backdrop {
+  border-color: $fondo;
+  border-style: none solid solid none;
+  color: $fondo-424550;
+  background-image: none;
+  background-color: $fondo-base-sin-foco;
+  &:disabled {
+    border-color: $fondo;
+    background-image: none;
+  }
+}}} // fin del grupo encadenado con @at-root (3 reglas)

@@ -1,0 +1,35 @@
+// Sección «Level bar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+* Level bar *
+*************/
+.source-list.view.level-bar,
+iconview.source-list.level-bar,
+.source-list.view.level-bar:selected,
+iconview.source-list.level-bar:selected,
+.source-list.view.level-bar:selected:focus,
+iconview.source-list.level-bar:selected:focus {
+  background: linear-gradient($fondo-333955, $fondo-333955);
+  border: 1px solid $negro-a14;
+  box-shadow: 0 1px 0 $negro-a25;
+  border-radius: 2px;
+@at-root .source-list.view.level-bar.fill-block,
+iconview.source-list.level-bar.fill-block {
+  border: none;
+@at-root .source-list.view.level-bar.fill-block,
+iconview.source-list.level-bar.fill-block,
+.source-list.view.level-bar.fill-block:hover,
+iconview.source-list.level-bar.fill-block:hover,
+.source-list.view.level-bar.fill-block:selected,
+iconview.source-list.level-bar.fill-block:selected,
+.source-list.view.level-bar.fill-block:selected:focus,
+iconview.source-list.level-bar.fill-block:selected:focus {
+  background: linear-gradient(to right, $color-c751fb, $color-6d44de);
+}}} // fin del grupo encadenado con @at-root (3 reglas)

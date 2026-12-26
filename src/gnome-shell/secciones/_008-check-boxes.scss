@@ -1,0 +1,23 @@
+// Sección «Check Boxes» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+
+/* Check Boxes */
+.check-box StBoxLayout {
+  spacing: 0.8em;
+@at-root .check-box StBin {
+  width: 24px;
+  height: 22px;
+  background-image: url("assets/checkbox-off.svg");
+@at-root .check-box:focus,
+.check-box:hover StBin {
+  background-image: url("assets/checkbox-off-focused.svg");
+@at-root .check-box:checked StBin {
+  background-image: url("assets/checkbox.svg");
+@at-root .check-box:focus:checked StBin {
+  background-image: url("assets/checkbox-focused.svg");
+}}}}} // fin del grupo encadenado con @at-root (5 reglas)

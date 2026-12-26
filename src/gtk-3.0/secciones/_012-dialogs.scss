@@ -1,0 +1,64 @@
+// Sección «Dialogs» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***********
+ * Dialogs *
+ ***********/
+messagedialog .titlebar:not(headerbar) {
+  background-color: $fondo-a95;
+@at-root messagedialog .titlebar {
+  min-height: 20px;
+  background-image: none;
+  background-color: $fondo-a95;
+  border-style: none;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+@at-root messagedialog.csd.background {
+  background-color: $fondo-a95;
+  color: $texto;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+@at-root messagedialog.csd .dialog-action-area button {
+  padding: 10px 14px;
+  border-radius: 0;
+  border-left-style: solid;
+  border-right-style: none;
+  border-bottom-style: none;
+  background-color: transparent;
+  color: $texto;
+  box-shadow: none;
+  &:hover {
+    background-color: $calido-faa80f-a60;
+    color: white;
+  }
+  &:first-child {
+    border-left-style: none;
+    border-bottom-left-radius: 4px;
+  }
+  &:last-child {
+    border-bottom-right-radius: 4px;
+  }
+  &.destructive-action, &.suggested-action {
+    color: white;
+  }
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+filechooser .dialog-action-box {
+  border-top: 1px solid $borde;
+  &:backdrop {
+    border-top-color: $borde-sin-foco;
+  }
+@at-root filechooser #pathbarbox {
+  border-bottom: 1px solid $fondo;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+filechooserbutton:drop(active) {
+  box-shadow: none;
+  border-color: transparent;
+}

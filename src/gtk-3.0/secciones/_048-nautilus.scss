@@ -1,0 +1,173 @@
+// Sección «Nautilus» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+ * Nautilus *
+ ************/
+.nautilus-window .frame *:selected,
+.nautilus-window .frame *:selected:backdrop {
+  background: transparent;
+  color: $acento;
+  & label {
+    color: $acento;
+  }
+@at-root .nautilus-window paned > separator {
+  background-image: none;
+@at-root .nautilus-window .sidebar {
+  background-color: transparent;
+  &:backdrop {
+    background-color: transparent;
+  }
+  & .list-row button {
+    border: none;
+    background-color: $fondo-12151f-a95;
+  }
+  & .list-row button:active {
+    background-color: $color-c50ed2-a75;
+  }
+  & .list-row:selected {
+    background-color: $color-c50ed2-a75;
+  }
+  & .list-row:selected:hover {
+    background-color: $calido-faa80f-a60;
+  }
+  & .list-row:hover {
+    background-color: $fondo-base-a50;
+  }
+  & .list-row:hover:active {
+    background-color: $calido-faa80f-a60;
+  }
+@at-root .nautilus-window.background {
+  background-color: $fondo-12151f-a95;
+  &:backdrop {
+    background-color: $fondo-12151f-a95;
+  }
+@at-root .nautilus-window notebook > stack:only-child {
+  background-color: $fondo-base;
+  &:backdrop {
+    background-color: $fondo-base-sin-foco;
+  }
+@at-root .nautilus-window searchbar {
+  border-top: 1px solid $negro-a12;
+@at-root .nautilus-window .searchbar-container {
+  margin-top: -1px;
+@at-root .nautilus-window .titlebar .search {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+  margin-top: 10px;
+  margin-bottom: 10px;
+@at-root .nautilus-window .titlebar .path-bar-box .dim-label,
+.nautilus-window .titlebar .path-bar-box label.separator,
+.nautilus-window .titlebar .path-bar-box .subtitle {
+  color: transparent;
+@at-root .nautilus-window .titlebar .path-bar-box widget > .text-button:last-child,
+.nautilus-window .titlebar .path-bar-box widget > .text-button:last-child:active,
+.nautilus-window .titlebar .path-bar-box widget > .text-button:last-child:checked,
+.nautilus-window .titlebar .path-bar-box button:active,
+.nautilus-window .titlebar .path-bar-box button:checked {
+  border-radius: 23px;
+  background: linear-gradient(to right, $acento, $color-8500f7);
+  box-shadow: 0px 0px 5px $color-c50ed2-a98;
+  color: white;
+  &:backdrop, &:backdrop label {
+    color: whitesmoke;
+  }
+@at-root .nautilus-window .titlebar .path-buttons-box .dim-label,
+.nautilus-window .titlebar .path-buttons-box label.separator,
+.nautilus-window .titlebar .path-buttons-box .subtitle {
+  color: transparent;
+@at-root .nautilus-window .titlebar .path-buttons-box button .horizontal .dim-label,
+.nautilus-window .titlebar .path-buttons-box button .horizontal label.separator,
+.nautilus-window .titlebar .path-buttons-box button .horizontal .subtitle {
+  color: $texto;
+@at-root .nautilus-window .titlebar .path-buttons-box button:hover .dim-label,
+.nautilus-window .titlebar .path-buttons-box button:hover label.separator,
+.nautilus-window .titlebar .path-buttons-box button:hover .subtitle,
+.nautilus-window .titlebar .path-buttons-box button:focus .dim-label,
+.nautilus-window .titlebar .path-buttons-box button:focus label.separator,
+.nautilus-window .titlebar .path-buttons-box button:focus .subtitle {
+  color: $acento;
+@at-root .nautilus-window .titlebar .path-buttons-box .current-dir label {
+  padding: 6px 12px;
+  border-radius: 23px;
+  background: linear-gradient(to right, $acento, $color-8500f7);
+  box-shadow: 0px 0px 5px $color-c50ed2-a98;
+  color: white;
+@at-root .nautilus-window .titlebar .linked:not(.path-bar) button:active,
+.nautilus-window .titlebar .linked:not(.path-bar) button:checked,
+.nautilus-window .titlebar .linked:not(.path-bar) button:active:backdrop,
+.nautilus-window .titlebar .linked:not(.path-bar) button:checked:backdrop {
+  background: transparent;
+  color: $acento;
+  box-shadow: none;
+  border: none;
+@at-root .nautilus-window .linked:not(.vertical) > entry {
+  border-radius: 10px;
+  margin-right: 5px;
+  &:focus {
+    border-color: $calido-faa80f-a60;
+  }
+}}}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (16 reglas)
+
+.nautilus-circular-button {
+  border-radius: 20px;
+  -gtk-outline-radius: 20px;
+}
+
+.disk-space-display {
+  border: 2px solid;
+  & .unknown {
+    background-color: $gris-888a85;
+    border-color: $fondo-555653;
+  }
+  & .used {
+    background-color: $gris-9fb0b9;
+    border-color: $gris-667f8c;
+  }
+  & .free {
+    background-color: $gris-d8d8d8;
+    border-color: $gris-a5a5a5;
+  }
+}
+
+.nautilus-desktop {
+  color: $texto;
+  & .nautilus-canvas-item {
+    border-radius: 5px;
+    color: $texto-seleccion;
+    text-shadow: 1px 1px $negro-a60;
+  }
+  & .nautilus-canvas-item:active {
+    color: $texto;
+    text-shadow: none;
+  }
+  & .nautilus-canvas-item:hover {
+    color: $texto;
+    text-shadow: none;
+  }
+  & .nautilus-canvas-item:selected {
+    color: $texto-seleccion;
+    text-shadow: none;
+  }
+@at-root .nautilus-desktop .nautilus-canvas-item .dim-label:selected,
+.nautilus-desktop .nautilus-canvas-item label.separator:selected,
+.nautilus-desktop .nautilus-canvas-item .titlebar .subtitle:selected,
+.titlebar .nautilus-desktop .nautilus-canvas-item .subtitle:selected,
+.nautilus-desktop .nautilus-canvas-item headerbar .subtitle:selected,
+headerbar .nautilus-desktop .nautilus-canvas-item .subtitle:selected {
+  color: $texto-seleccion;
+@at-root .nautilus-desktop .nautilus-list .dim-label:selected,
+.nautilus-desktop .nautilus-list label.separator:selected,
+.nautilus-desktop .nautilus-list .titlebar .subtitle:selected,
+.titlebar .nautilus-desktop .nautilus-list .subtitle:selected,
+.nautilus-desktop .nautilus-list headerbar .subtitle:selected,
+headerbar .nautilus-desktop .nautilus-list .subtitle:selected {
+  color: $texto-seleccion;
+}}} // fin del grupo encadenado con @at-root (3 reglas)

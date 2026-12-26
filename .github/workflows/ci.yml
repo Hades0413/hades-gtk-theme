@@ -34,6 +34,38 @@ jobs:
           HOME="${tmp_home}" XDG_DATA_HOME="" ./install.sh
           diff -r hades "${tmp_home}/.local/share/themes/hades"
 
+  compilar-scss:
+    name: Compilar SCSS y comprobar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Instalar pnpm (versión de packageManager en package.json)
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Instalar Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Instalar dependencias
+        run: pnpm install --frozen-lockfile
+
+      - name: Compilar src/ → hades/
+        run: pnpm build
+
+      # Falla si el CSS versionado no coincide con el que generan las fuentes SCSS.
+      - name: Comprobar que el CSS versionado está al día
+        run: git diff --exit-code hades/
+
+      - name: Comprobar el CSS contra la línea base (byte a byte)
+        run: python3 scripts/comparar-css.py --linea-base scripts/scss-linea-base.json
+
   shellcheck:
     name: ShellCheck
     runs-on: ubuntu-latest

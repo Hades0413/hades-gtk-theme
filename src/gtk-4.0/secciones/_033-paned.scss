@@ -1,0 +1,67 @@
+// Sección «Paned» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Paned *
+ *********/
+paned > separator {
+  min-width: 1px;
+  min-height: 1px;
+  -gtk-icon-source: none;
+  border-style: none;
+  background-color: transparent;
+  background-image: image($borde);
+  background-size: 1px 1px;
+  &:selected {
+    background-image: image($acento);
+  }
+  &:backdrop {
+    background-image: image($borde-sin-foco);
+  }
+  &.wide {
+    min-width: 5px;
+    min-height: 5px;
+    background-color: $fondo;
+    background-image: image($borde), image($borde);
+    background-size: 1px 1px, 1px 1px;
+  }
+  &.wide:backdrop {
+    background-color: $fondo;
+    background-image: image($borde-sin-foco), image($borde-sin-foco);
+  }
+@at-root paned.horizontal > separator {
+  background-repeat: repeat-y;
+  &:dir(ltr) {
+    margin: 0 -8px 0 0;
+    padding: 0 8px 0 0;
+    background-position: left;
+  }
+  &:dir(rtl) {
+    margin: 0 0 0 -8px;
+    padding: 0 0 0 8px;
+    background-position: right;
+  }
+  &.wide {
+    margin: 0;
+    padding: 0;
+    background-repeat: repeat-y, repeat-y;
+    background-position: left, right;
+  }
+@at-root paned.vertical > separator {
+  margin: 0 0 -8px 0;
+  padding: 0 0 8px 0;
+  background-repeat: repeat-x;
+  background-position: top;
+  &.wide {
+    margin: 0;
+    padding: 0;
+    background-repeat: repeat-x, repeat-x;
+    background-position: bottom, top;
+  }
+}}} // fin del grupo encadenado con @at-root (3 reglas)

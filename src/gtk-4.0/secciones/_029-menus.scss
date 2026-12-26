@@ -1,0 +1,137 @@
+// Sección «Menus» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Menus *
+ *********/
+menubar,
+.menubar {
+  background-color: $borde-0c0e14;
+  color: $texto;
+  padding: 0px;
+  box-shadow: inset 0 -1px $negro-a10;
+  & > item {
+    min-height: 16px;
+    padding: 4px 8px;
+  }
+  & > item:hover {
+    box-shadow: inset 0 -3px $acento;
+  }
+  & > item:disabled {
+    color: $texto-inactivo;
+    box-shadow: none;
+  }
+}
+
+menu,
+.menu,
+.context-menu {
+  font: initial;
+  margin: 4px;
+  padding: 2px 0px;
+  background: linear-gradient(to bottom, $fondo-base-sin-foco, $fondo-12151f);
+  border-radius: 5px;
+@at-root .csd menu,
+.csd .menu,
+.csd .context-menu {
+  border: none;
+@at-root menu:backdrop,
+.menu:backdrop,
+.context-menu:backdrop {
+  background-color: $fondo-191c2a;
+@at-root menu menuitem,
+.menu menuitem,
+.context-menu menuitem {
+  min-height: 17px;
+  min-width: 40px;
+  padding: 4px 6px;
+  text-shadow: none;
+  &:hover {
+    color: $texto-seleccion;
+    background-color: $acento;
+  }
+  &:disabled {
+    color: $texto-inactivo;
+  }
+  &:disabled:backdrop {
+    color: $fondo-333955;
+  }
+  &:backdrop, &:backdrop:hover {
+    color: $texto-inactivo;
+    background-color: transparent;
+  }
+  & arrow {
+    min-height: 16px;
+    min-width: 16px;
+  }
+  & arrow:dir(ltr) {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+    margin-left: 10px;
+  }
+  & arrow:dir(rtl) {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+    margin-right: 10px;
+  }
+  & label:dir(rtl), & label:dir(ltr) {
+    color: inherit;
+  }
+@at-root menu > arrow,
+.menu > arrow,
+.context-menu > arrow {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  min-height: 16px;
+  min-width: 16px;
+  padding: 4px;
+  background-color: $fondo-181b27;
+  border-radius: 0;
+  &.top {
+    margin-top: -6px;
+    border-bottom: 1px solid $fondo-292c39;
+    -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+  }
+  &.bottom {
+    margin-bottom: -6px;
+    border-top: 1px solid $fondo-292c39;
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+  }
+  &:hover {
+    background-color: $fondo-292c39;
+  }
+  &:backdrop {
+    background-color: $fondo-191c2a;
+  }
+  &:disabled {
+    color: transparent;
+    background-color: transparent;
+    border-color: transparent;
+  }
+}}}}} // fin del grupo encadenado con @at-root (5 reglas)
+
+menuitem accelerator {
+  color: #{"alpha(currentColor, 0.55)"};
+@at-root menuitem check,
+menuitem radio {
+  min-height: 16px;
+  min-width: 16px;
+  &:dir(ltr) {
+    margin-right: 7px;
+  }
+  &:dir(rtl) {
+    margin-left: 7px;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.csd.popup {
+  background: transparent;
+}

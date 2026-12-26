@@ -1,0 +1,192 @@
+// Sección «GtkSpinButton» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*****************
+ * GtkSpinButton *
+ *****************/
+spinbutton {
+  font-feature-settings: "tnum";
+  &:not(.vertical) {
+    padding: 0;
+    border-spacing: 0;
+    /* :not here just to bump specificity above that of the list button styling */
+  }
+@at-root spinbutton:not(.vertical) > text,
+.osd spinbutton:not(.vertical) > text {
+  min-width: 28px;
+  margin: 0;
+  background: none;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 6px;
+  &:backdrop:disabled {
+    background-color: transparent;
+  }
+@at-root spinbutton:not(.vertical) > button.image-button.up:not(.flat),
+spinbutton:not(.vertical) > button.image-button.down:not(.flat) {
+  min-height: 16px;
+  margin: 0;
+  padding-bottom: 0;
+  padding-top: 0;
+  color: $gris-b2b6c0;
+  background-image: none;
+  border-style: none none none solid;
+  border-color: $borde-a30;
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  &:dir(rtl) {
+    border-style: none solid none none;
+  }
+  &:hover {
+    color: $texto;
+    background-color: $borde-0c0e15;
+  }
+  &:disabled {
+    color: $texto-inactivo-a30;
+    background-color: transparent;
+  }
+  &:active {
+    background-color: $negro-a10;
+    box-shadow: inset 0 2px 3px -1px $negro-a20;
+  }
+  &:dir(ltr):last-child {
+    border-radius: 0 6px 6px 0;
+  }
+  &:dir(rtl):first-child {
+    border-radius: 6px 0 0 6px;
+  }
+@at-root .osd spinbutton:not(.vertical) > button.image-button.up:not(.flat),
+.osd spinbutton:not(.vertical) > button.image-button.down:not(.flat) {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: $texto-seleccion;
+  border-style: none none none solid;
+  border-color: $negro-a40;
+  border-radius: 0;
+  box-shadow: none;
+  -gtk-icon-shadow: 0 1px black;
+  &:dir(rtl) {
+    border-style: none solid none none;
+  }
+  &:hover {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $texto-seleccion;
+    border-color: $negro-a50;
+    background-color: $negro-a98;
+    -gtk-icon-shadow: 0 1px black;
+    box-shadow: none;
+  }
+  &:disabled {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $gris-87898d;
+    border-color: $negro-a50;
+    -gtk-icon-shadow: none;
+    box-shadow: none;
+  }
+  &:dir(ltr):last-child {
+    border-radius: 0 6px 6px 0;
+  }
+  &:dir(rtl):first-child {
+    border-radius: 6px 0 0 6px;
+  }
+@at-root spinbutton.vertical:disabled {
+  color: $texto-inactivo;
+@at-root spinbutton.vertical:drop(active) {
+  border-color: transparent;
+  box-shadow: none;
+@at-root spinbutton.vertical > text {
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0;
+  border-radius: 0;
+  & > selection {
+    background-color: $color-c50ed2-a60;
+    color: transparent;
+  }
+  & > selection:focus-within {
+    color: $texto;
+  }
+@at-root spinbutton.vertical > button {
+  min-height: 32px;
+  min-width: 32px;
+  padding: 0;
+  &.up {
+    border-bottom-style: none;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+  &.down {
+    border-top-style: none;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+@at-root .osd spinbutton.vertical > button:first-child {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $fondo-10131b-a98;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-272c42-a98, $fondo-272c42-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:active {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-1c1f2f-a98, $fondo-1c1f2f-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+@at-root treeview spinbutton:not(.vertical) {
+  min-height: 0;
+  border-style: none;
+  border-radius: 0;
+  & > text {
+    min-height: 0;
+    padding: 1px 2px;
+  }
+}}}}}}}}}} // fin del grupo encadenado con @at-root (10 reglas)

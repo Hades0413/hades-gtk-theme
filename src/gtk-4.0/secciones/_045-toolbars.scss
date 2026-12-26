@@ -1,0 +1,71 @@
+// Sección «Toolbars» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+ * Toolbars *
+ ************/
+toolbar,
+.inline-toolbar,
+searchbar > revealer > box {
+  padding: 4px;
+  background-color: $fondo;
+}
+
+toolbar {
+  padding: 4px 3px 3px 4px;
+@at-root .osd toolbar {
+  background-color: transparent;
+@at-root toolbar.osd {
+  padding: 13px;
+  border: none;
+  border-radius: 5px;
+  background-color: $fondo-10131b-a98;
+  &.left, &.right, &.top, &.bottom {
+    border-radius: 0;
+  }
+@at-root toolbar.horizontal separator {
+  margin: 0 7px 1px 6px;
+@at-root toolbar.vertical separator {
+  margin: 6px 1px 7px 0;
+@at-root toolbar:not(.inline-toolbar):not(.osd) switch,
+toolbar:not(.inline-toolbar):not(.osd) scale,
+toolbar:not(.inline-toolbar):not(.osd) entry,
+toolbar:not(.inline-toolbar):not(.osd) spinbutton,
+toolbar:not(.inline-toolbar):not(.osd) button {
+  margin-right: 1px;
+  margin-bottom: 1px;
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)
+
+.inline-toolbar {
+  padding: 3px;
+  border-width: 0 1px 1px;
+  border-radius: 0 0 5px 5px;
+}
+
+searchbar > revealer > box {
+  border-width: 0 0 1px;
+  padding: 5px;
+}
+
+.inline-toolbar,
+searchbar > revealer > box {
+  border-style: solid;
+  border-color: $borde;
+  background-color: $fondo-12151e;
+  &:backdrop {
+    border-color: $borde-sin-foco;
+    background-color: $fondo-12141e;
+    box-shadow: none;
+    transition: 200ms ease-out;
+  }
+}
+
+searchbar {
+  background: $fondo-base;
+}

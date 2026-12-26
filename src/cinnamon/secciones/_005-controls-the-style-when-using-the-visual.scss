@@ -1,0 +1,167 @@
+// Sección «Controls the style when using the "Visual representation" option» de hades/cinnamon/cinnamon.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Controls the style when using the "Visual representation" option */
+.workspace-graph {
+  padding: 3px;
+  spacing: 3px;
+}
+
+.workspace-graph .workspace {
+  border: 1px solid $negro-a40;
+  background-gradient-direction: none;
+  background-color: $negro-a20;
+}
+
+.workspace-graph .workspace:active {
+  border: 1px solid $acento;
+  background-gradient-direction: none;
+}
+
+.workspace-graph .workspace .windows {
+  -active-window-background: $fondo-2b3148;
+  -active-window-border: $negro-a80;
+  -inactive-window-background: $fondo-2b3148;
+  -inactive-window-border: $negro-a80;
+}
+
+.workspace-graph .workspace:active .windows {
+  -active-window-background: $fondo-353b58;
+  -active-window-border: $negro-a80;
+  -inactive-window-background: $fondo-base;
+  -inactive-window-border: $negro-a80;
+}
+
+.panel-launchers {
+  padding-left: 7px;
+  spacing: 2px;
+  & .launcher {
+    padding-left: 2px;
+    padding-right: 2px;
+    padding-bottom: 2px;
+    transition-duration: 200;
+  }
+  & .launcher:hover {
+    background-color: $gris-bac3cf-a10;
+  }
+  &.vertical {
+    padding-top: 2px;
+    padding-bottom: 2px;
+    padding-left: 0px;
+    padding-right: 0px;
+    spacing: 1px;
+  }
+  &.vertical .launcher {
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+}
+
+#overview-corner {
+  background-image: url("common-assets/misc/overview.png");
+  &:hover {
+    background-image: url("common-assets/misc/overview-hover.png");
+  }
+}
+
+.applet-separator {
+  padding: 1px 4px;
+@at-root .applet-separator-line {
+  width: 1px;
+  background: $blanco-a12;
+@at-root .applet-box {
+  padding-left: 3px;
+  padding-right: 3px;
+  color: $gris-98abb2;
+  text-shadow: none;
+  transition-duration: 100;
+  &.vertical {
+    padding: 3px 0;
+  }
+  &:hover {
+    color: $texto-seleccion;
+    background-color: $acento;
+  }
+  &:highlight {
+    background-image: none;
+    border-image: none;
+    background-color: $color-fc4138-a50;
+  }
+@at-root .applet-label {
+  font-weight: bold;
+  color: $gris-98abb2;
+@at-root .applet-label:hover,
+.applet-box:hover .applet-label {
+  color: $texto-seleccion;
+  text-shadow: none;
+@at-root .applet-icon {
+  color: $gris-98abb2;
+  icon-size: 22px;
+@at-root .applet-icon:hover,
+.applet-box:hover > .applet-icon {
+  color: $texto-seleccion;
+  text-shadow: none;
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)
+
+.user-icon {
+  width: 32px;
+  height: 32px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.user-label {
+  color: $gris-98abb2;
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0px;
+}
+
+.desklet {
+  color: $gris-bac3cf;
+  &:highlight {
+    background-color: $color-fc4138-a50;
+  }
+@at-root .desklet-with-borders {
+  border-image: url("common-assets/misc/bg.svg") 9 9 9 9;
+  color: $gris-bac3cf;
+  padding: 12px;
+  padding-bottom: 16px;
+  &:highlight {
+    background-color: $color-fc4138-a50;
+  }
+@at-root .desklet-with-borders-and-header {
+  border-image: url("common-assets/misc/desklet.svg") 9 9 9 9;
+  color: $gris-bac3cf;
+  border-radius: 0;
+  border-radius-topleft: 0;
+  border-radius-topright: 0;
+  padding: 12px;
+  padding-bottom: 17px;
+  &:highlight {
+    background-color: $color-fc4138-a50;
+  }
+@at-root .desklet-header {
+  border-image: url("common-assets/misc/desklet-header.svg") 9 9 9 9;
+  color: $gris-bac3cf;
+  font-size: 1em;
+  padding: 12px;
+  padding-bottom: 6px;
+@at-root .desklet-drag-placeholder {
+  border: 2px solid $acento;
+  background-color: $calido-faa80f-a30;
+}}}}} // fin del grupo encadenado con @at-root (5 reglas)
+
+.photoframe-box {
+  border-image: url("common-assets/misc/bg.svg") 9 9 9 9;
+  color: $gris-bac3cf;
+  padding: 12px;
+  padding-bottom: 16px;
+}

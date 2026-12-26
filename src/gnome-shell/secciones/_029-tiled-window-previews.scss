@@ -1,0 +1,20 @@
+// Sección «Tiled window previews» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/* Tiled window previews */
+.tile-preview {
+  background-color: $calido-faa80f-a50;
+  border: 1px solid $acento;
+}
+
+.tile-preview-left.on-primary {
+  border-radius: 2px 2px 0 0;
+}
+
+.tile-preview-right.on-primary {
+  border-radius: 0 2px 0 0;
+}
+
+.tile-preview-left.tile-preview-right.on-primary {
+  border-radius: 2px 2px 0 0;
+}

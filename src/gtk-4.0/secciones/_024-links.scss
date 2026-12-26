@@ -1,0 +1,68 @@
+// Sección «Links» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Links *
+ *********/
+*:link,
+button:link,
+button:visited {
+  color: $color-7cb7ff;
+@at-root *:link:visited,
+button:visited {
+  color: $color-7cb7ff-a50;
+@at-root *:selected *:link:visited,
+*:selected button:visited:link,
+*:selected button:visited {
+  color: $color-e79eec;
+@at-root *:link:hover,
+button:hover:link,
+button:hover:visited {
+  color: $color-afd3ff;
+@at-root *:selected *:link:hover,
+*:selected button:hover:link,
+*:selected button:hover:visited {
+  color: $gris-f8e6fa;
+@at-root *:link:active,
+button:active:link,
+button:active:visited {
+  color: $color-7cb7ff;
+@at-root *:selected *:link:active,
+*:selected button:active:link,
+*:selected button:active:visited {
+  color: $color-f3cef5;
+@at-root *:link:backdrop:backdrop:hover,
+button:backdrop:backdrop:hover:link,
+button:backdrop:backdrop:hover:visited,
+*:link:backdrop:backdrop:hover:selected,
+button:backdrop:backdrop:hover:selected:link,
+button:backdrop:backdrop:hover:selected:visited,
+*:link:backdrop,
+button:backdrop:link,
+button:backdrop:visited {
+  color: $acento;
+@at-root *:link:selected,
+button:selected:link,
+button:selected:visited,
+*:selected *:link,
+*:selected button:link,
+*:selected button:visited {
+  color: $color-f3cef5;
+}}}}}}}}} // fin del grupo encadenado con @at-root (9 reglas)
+
+button:link,
+button:visited {
+  text-shadow: none;
+  &:hover, &:active, &:checked {
+    text-shadow: none;
+  }
+  & > label {
+    text-decoration-line: underline;
+  }
+}

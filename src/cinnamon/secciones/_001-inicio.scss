@@ -1,0 +1,1177 @@
+// Sección «inicio» de hades/cinnamon/cinnamon.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+stage {
+  color: $gris-98abb2;
+}
+
+.label-shadow {
+  color: $negro-a0;
+}
+
+.menu #notification .notification-button,
+.menu #notification .notification-icon-button,
+.popup-menu #notification .notification-button,
+.popup-menu #notification .notification-icon-button,
+.sound-button {
+  min-height: 20px;
+  padding: 5px 32px;
+  transition-duration: 0;
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-98abb2;
+  background-color: $fondo-1c1f2e;
+  border: 1px solid $borde-050508;
+  box-shadow: inset 0 2px 4px $fondo-1c1f2e-a5;
+@at-root .menu #notification .notification-button,
+.menu #notification .notification-icon-button,
+.popup-menu #notification .notification-button,
+.popup-menu #notification .notification-icon-button,
+.sound-button,
+.menu #notification .notification-button:focus,
+.menu #notification .notification-icon-button:focus,
+.popup-menu #notification .notification-button:focus,
+.popup-menu #notification .notification-icon-button:focus,
+.sound-button:focus,
+.menu #notification .notification-button:hover,
+.menu #notification .notification-icon-button:hover,
+.popup-menu #notification .notification-button:hover,
+.popup-menu #notification .notification-icon-button:hover,
+.menu-favorites-button:hover,
+.menu-application-button-selected,
+.menu-category-button-selected,
+.sound-button:hover,
+.menu #notification .notification-button:hover:focus,
+.menu #notification .notification-icon-button:hover:focus,
+.popup-menu #notification .notification-button:hover:focus,
+.popup-menu #notification .notification-icon-button:hover:focus,
+.menu-favorites-button:focus:hover,
+.menu-application-button-selected:focus,
+.menu-category-button-selected:focus,
+.sound-button:hover:focus,
+.menu #notification .notification-button:active,
+.menu #notification .notification-icon-button:active,
+.popup-menu #notification .notification-button:active,
+.popup-menu #notification .notification-icon-button:active,
+.sound-button:active,
+.menu #notification .notification-button:active:focus,
+.menu #notification .notification-icon-button:active:focus,
+.popup-menu #notification .notification-button:active:focus,
+.popup-menu #notification .notification-icon-button:active:focus,
+.sound-button:active:focus,
+.menu #notification .notification-button:insensitive,
+.menu #notification .notification-icon-button:insensitive,
+.popup-menu #notification .notification-button:insensitive,
+.popup-menu #notification .notification-icon-button:insensitive,
+.sound-button:insensitive {
+  border-radius: 2px;
+@at-root .menu #notification .notification-button:focus,
+.menu #notification .notification-icon-button:focus,
+.popup-menu #notification .notification-button:focus,
+.popup-menu #notification .notification-icon-button:focus,
+.sound-button:focus {
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-98abb2;
+  background-color: $fondo-1c1f2e;
+  border: 1px solid $acento;
+  box-shadow: inset 0 2px 4px $fondo-1c1f2e-a5;
+@at-root .menu #notification .notification-button:hover,
+.menu #notification .notification-icon-button:hover,
+.popup-menu #notification .notification-button:hover,
+.popup-menu #notification .notification-icon-button:hover,
+.menu-favorites-button:hover,
+.menu-application-button-selected,
+.menu-category-button-selected,
+.sound-button:hover {
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-98abb2;
+  background-color: $fondo-252a3e;
+  border: 1px solid $borde-050508;
+  box-shadow: inset 0 2px 4px $fondo-252a3e-a5;
+@at-root .menu #notification .notification-button:hover:focus,
+.menu #notification .notification-icon-button:hover:focus,
+.popup-menu #notification .notification-button:hover:focus,
+.popup-menu #notification .notification-icon-button:hover:focus,
+.menu-favorites-button:focus:hover,
+.menu-application-button-selected:focus,
+.menu-category-button-selected:focus,
+.sound-button:hover:focus {
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-98abb2;
+  background-color: $fondo-1c1f2e;
+  border: 1px solid $acento;
+  box-shadow: inset 0 2px 4px $fondo-1c1f2e-a5;
+@at-root .menu #notification .notification-button:active,
+.menu #notification .notification-icon-button:active,
+.popup-menu #notification .notification-button:active,
+.popup-menu #notification .notification-icon-button:active,
+.sound-button:active,
+.menu #notification .notification-button:active:focus,
+.menu #notification .notification-icon-button:active:focus,
+.popup-menu #notification .notification-button:active:focus,
+.popup-menu #notification .notification-icon-button:active:focus,
+.sound-button:active:focus {
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $texto-seleccion;
+  background-color: $acento;
+  border: 1px solid $acento;
+  box-shadow: inset 0 2px 4px $acento;
+@at-root .menu #notification .notification-button:insensitive,
+.menu #notification .notification-icon-button:insensitive,
+.popup-menu #notification .notification-button:insensitive,
+.popup-menu #notification .notification-icon-button:insensitive,
+.sound-button:insensitive {
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-98abb2-a45;
+  border: 1px solid $borde-050508-a55;
+  background-color: $fondo-1c1f2e-a55;
+  box-shadow: inset 0 2px 4px $fondo-1c1f2e-a5;
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)
+
+.notification-button,
+.notification-icon-button,
+.modal-dialog-button-box .modal-dialog-button {
+  min-height: 20px;
+  padding: 5px 32px;
+  transition-duration: 0;
+  border-radius: 2px;
+  text-shadow: 0 1px $fondo-base-a0;
+  color: $gris-bac3cf;
+  border: 1px solid $negro-a40;
+  background-color: $fondo-39405e-a40;
+  &:hover {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $gris-bac3cf;
+    border: 1px solid $negro-a40;
+    background-color: $fondo-464f75-a50;
+  }
+  &:focus {
+    color: $acento;
+  }
+  &:active {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $texto-seleccion;
+    border: 1px solid $acento;
+    background-color: $acento;
+  }
+  &:insensitive {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $fondo-42464f;
+    border: 1px solid $negro-a40;
+    background-color: $fondo-39405e-a25;
+  }
+}
+
+.menu #notification StEntry,
+.popup-menu #notification StEntry,
+#menu-search-entry {
+  padding: 7px;
+  caret-size: 1px;
+  selection-background-color: $acento;
+  selected-color: $texto-seleccion;
+  transition-duration: 300ms;
+  border-radius: 3px;
+  color: $gris-98abb2;
+  background-color: $fondo-base;
+  border: 1px solid $borde-050508;
+  box-shadow: inset 0 2px 4px $fondo-base-a5;
+@at-root .menu #notification StEntry:focus,
+.popup-menu #notification StEntry:focus,
+#menu-search-entry:focus,
+.menu #notification StEntry:hover,
+.popup-menu #notification StEntry:hover,
+#menu-search-entry:hover {
+  color: $gris-98abb2;
+  background-color: $fondo-base;
+  border: 1px solid $acento;
+  box-shadow: inset 0 2px 4px $fondo-base-a5;
+@at-root .menu #notification StEntry:insensitive,
+.popup-menu #notification StEntry:insensitive,
+#menu-search-entry:insensitive {
+  color: $gris-98abb2-a45;
+  background-color: $fondo-base;
+  border-color: 1px solid $fondo-0e0f16;
+  box-shadow: inset 0 2px 4px $fondo-base-a5;
+@at-root .menu #notification StEntry StIcon.capslock-warning,
+.popup-menu #notification StEntry StIcon.capslock-warning,
+#menu-search-entry StIcon.capslock-warning {
+  icon-size: 16px;
+  warning-color: $calido-f27835;
+  padding: 0 4px;
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.notification StEntry {
+  padding: 7px;
+  caret-size: 1px;
+  caret-color: $gris-bac3cf;
+  selection-background-color: $acento;
+  selected-color: $texto-seleccion;
+  transition-duration: 300ms;
+  border-radius: 3px;
+  color: $gris-bac3cf;
+  background-color: $fondo-39405e-a40;
+  border: 1px solid $negro-a40;
+  box-shadow: inset 0 2px 4px $negro-a5;
+  &:focus {
+    color: $texto-seleccion;
+    background-color: $acento;
+    border: 1px solid $acento;
+    box-shadow: inset 0 2px 4px $negro-a5;
+  }
+  &:insensitive {
+    color: $gris-bac3cf-a55;
+    background-color: $fondo-39405e-a25;
+    border: 1px solid $negro-a40;
+    box-shadow: inset 0 2px 4px $negro-a5;
+  }
+}
+
+StScrollView.vfade {
+  -st-vfade-offset: 0px;
+@at-root StScrollView.hfade {
+  -st-hfade-offset: 0px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+StScrollBar {
+  padding: 8px;
+@at-root StScrollView StScrollBar {
+  min-width: 5px;
+  min-height: 5px;
+@at-root StScrollBar StBin#trough {
+  background-color: $fondo-base-a10;
+  border-radius: 8px;
+@at-root StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+  border-radius: 2px;
+  background-color: $fondo-4b555f;
+  border: 0px solid;
+  margin: 0px;
+  &:hover {
+    background-color: $fondo-3e4651;
+  }
+  &:active {
+    background-color: $acento;
+  }
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.separator {
+  -gradient-height: 1px;
+  -gradient-start: $negro-a0;
+  -gradient-end: $negro-a0;
+  -margin-horizontal: 1.5em;
+  height: 1em;
+}
+
+.popup-slider-menu-item,
+.slider {
+  -slider-height: 0.3em;
+  -slider-background-color: $fondo-222638;
+  -slider-border-color: $fondo-base-a30;
+  -slider-active-background-color: $acento;
+  -slider-active-border-color: $fondo-base-a30;
+  -slider-border-width: 1px;
+  -slider-handle-radius: 0.5em;
+  height: 1em;
+  min-width: 15em;
+  border: 0 solid transparent;
+  border-right-width: 1px;
+  border-left-width: 5px;
+@at-root .popup-menu-item:active .popup-slider-menu-item,
+.popup-menu-item:active .slider {
+  -slider-background-color: $negro-a20;
+  -slider-active-background-color: $texto-seleccion;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.check-box CinnamonGenericContainer {
+  spacing: 0.2em;
+  min-height: 30px;
+  padding-top: 2px;
+@at-root .check-box StLabel {
+  font-weight: normal;
+@at-root .check-box StBin {
+  width: 16px;
+  height: 16px;
+  background-image: url("dark-assets/checkbox/checkbox-unchecked.svg");
+@at-root .check-box:focus StBin {
+  background-image: url("dark-assets/checkbox/checkbox-unchecked-focused.svg");
+@at-root .check-box:checked StBin {
+  background-image: url("dark-assets/checkbox/checkbox-checked.svg");
+@at-root .check-box:focus:checked StBin {
+  background-image: url("dark-assets/checkbox/checkbox-checked-focused.svg");
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)
+
+.radiobutton CinnamonGenericContainer {
+  spacing: 0.2em;
+  height: 26px;
+  padding-top: 2px;
+@at-root .radiobutton StLabel {
+  padding-top: 4px;
+  font-size: 0.9em;
+  box-shadow: none;
+@at-root .radiobutton StBin {
+  width: 16px;
+  height: 16px;
+  background-image: url("dark-assets/checkbox/checkbox-unchecked.svg");
+@at-root .radiobutton:focus StBin {
+  background-image: url("dark-assets/checkbox/checkbox-unchecked-focused.svg");
+@at-root .radiobutton:checked StBin {
+  background-image: url("dark-assets/checkbox/checkbox-checked.svg");
+@at-root .radiobutton:focus:checked StBin {
+  background-image: url("dark-assets/checkbox/checkbox-checked-focused.svg");
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)
+
+.toggle-switch {
+  width: 50px;
+  height: 20px;
+  background-size: contain;
+  background-image: url("dark-assets/switch/switch-off.svg");
+  &:checked {
+    background-image: url("dark-assets/switch/switch-on.svg");
+  }
+@at-root .popup-menu-item:active .toggle-switch {
+  background-image: url("common-assets/switch/switch-off-selected.svg");
+  &:checked {
+    background-image: url("common-assets/switch/switch-on-selected.svg");
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.cinnamon-link {
+  color: $color-7cb7ff;
+  text-decoration: underline;
+  &:hover {
+    color: $color-afd3ff;
+  }
+}
+
+#Tooltip {
+  border-radius: 3px;
+  padding: 5px 12px;
+  background-color: $fondo-0e1018;
+  color: $gris-bac3cf;
+  font-size: 1em;
+  font-weight: normal;
+  text-align: center;
+}
+
+.menu,
+.popup-menu,
+.popup-combo-menu {
+  color: $gris-98abb2;
+  background-color: $fondo-0e1018;
+  border-radius: 5px;
+  border: 1px solid $borde-050508;
+@at-root .menu-arrow,
+.popup-menu-arrow {
+  icon-size: 16px;
+@at-root .menu .popup-sub-menu,
+.popup-menu .popup-sub-menu,
+.popup-combo-menu .popup-sub-menu {
+  background-gradient-direction: none;
+  box-shadow: none;
+  background-color: $borde-0b0c12;
+  & .popup-menu-item:ltr {
+    padding-right: 0em;
+  }
+  & .popup-menu-item:rtl {
+    padding-left: 0em;
+  }
+  & StScrollBar {
+    padding: 4px;
+  }
+  & StScrollBar StBin#trough, & StScrollBar StBin#vhandle {
+    border-width: 0;
+  }
+@at-root .menu .popup-menu-content,
+.popup-menu .popup-menu-content,
+.popup-combo-menu .popup-menu-content {
+  padding: 1em 0em 1em 0em;
+@at-root .menu .popup-menu-item,
+.popup-menu .popup-menu-item,
+.popup-combo-menu .popup-menu-item {
+  padding: 0.4em 1.75em;
+  spacing: 1em;
+  &:active {
+    color: $texto-seleccion;
+    background-color: transparent;
+    border-image: url("common-assets/menu/menu-hover.svg") 9 9 1 1;
+  }
+  &:insensitive {
+    color: $gris-98abb2-a50;
+    background: none;
+  }
+@at-root .menu .popup-inactive-menu-item,
+.popup-menu .popup-inactive-menu-item,
+.popup-combo-menu .popup-inactive-menu-item {
+  color: $gris-98abb2;
+  &:insensitive {
+    color: $gris-98abb2-a45;
+  }
+@at-root .menu .popup-menu-item:active .popup-inactive-menu-item,
+.popup-menu .popup-menu-item:active .popup-inactive-menu-item,
+.popup-combo-menu .popup-menu-item:active .popup-inactive-menu-item {
+  color: $texto-seleccion;
+@at-root .menu-icon,
+.popup-menu-icon {
+  icon-size: 16px;
+}}}}}}}} // fin del grupo encadenado con @at-root (8 reglas)
+
+.popup-menu-boxpointer {
+  -arrow-border-radius: 3px;
+  -arrow-background-color: $negro-a0;
+  -arrow-border-width: 1px;
+  -arrow-border-color: $negro-a0;
+  -arrow-base: 0;
+  -arrow-rise: 0;
+}
+
+.popup-combo-menu {
+  padding: 10px 1px;
+}
+
+.popup-combobox-item {
+  spacing: 1em;
+}
+
+.popup-separator-menu-item {
+  -gradient-height: 2px;
+  -gradient-start: transparent;
+  -gradient-end: transparent;
+  -margin-horizontal: 1.5em;
+  height: 1em;
+}
+
+.popup-alternating-menu-item:alternate {
+  font-weight: normal;
+}
+
+.popup-device-menu-item {
+  spacing: 0.5em;
+}
+
+.popup-subtitle-menu-item {
+  font-weight: normal;
+}
+
+.nm-menu-item-icons {
+  spacing: 0.5em;
+}
+
+#panel {
+  height: 28px;
+  width: 32px;
+  font-weight: 700;
+  background-color: $fondo-0e1018;
+  color: $gris-98abb2;
+  &:highlight {
+    border-image: none;
+    background-color: $color-fc4138-a50;
+  }
+@at-root #panelLeft {
+  spacing: 4px;
+  &:dnd {
+    background-gradient-direction: vertical;
+    background-gradient-start: $color-ff0000-a5;
+    background-gradient-end: $color-ff0000-a20;
+  }
+  &:ltr {
+    padding-right: 4px;
+  }
+  &:rtl {
+    padding-left: 4px;
+  }
+  &.vertical {
+    padding: 0;
+  }
+  &.vertical:ltr {
+    padding-right: 0px;
+  }
+  &.vertical:rtl {
+    padding-left: 0px;
+  }
+@at-root #panelRight:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: $color-0000ff-a5;
+  background-gradient-end: $color-0000ff-a20;
+@at-root #panelRight:ltr {
+  padding-left: 4px;
+  spacing: 0px;
+@at-root #panelRight:rtl {
+  padding-right: 4px;
+  spacing: 0px;
+@at-root #panelRight.vertical {
+  padding: 0;
+  &:ltr {
+    padding-right: 0px;
+  }
+  &:rtl {
+    padding-left: 0px;
+  }
+@at-root #panelCenter {
+  spacing: 4px;
+  &:dnd {
+    background-gradient-direction: vertical;
+    background-gradient-start: $color-00ff00-a5;
+    background-gradient-end: $color-00ff00-a20;
+  }
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)
+
+.panel-top,
+.panel-bottom,
+.panel-left,
+.panel-right {
+  color: $gris-98abb2;
+  font-size: 1em;
+  padding: 0px;
+@at-root .panel-dummy {
+  background-color: $color-fc4138-a50;
+  &:entered {
+    background-color: $color-fc4138-a60;
+  }
+@at-root .panel-status-button {
+  border-width: 0;
+  -natural-hpadding: 3px;
+  -minimum-hpadding: 3px;
+  font-weight: bold;
+  color: white;
+  height: 22px;
+@at-root .panel-button {
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 2px;
+  font-weight: bold;
+  color: green;
+  transition-duration: 100;
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.system-status-icon {
+  icon-size: 16px;
+  padding: 0 1px;
+}
+
+#overview {
+  spacing: 12px;
+}
+
+.window-caption {
+  background-color: $fondo-0e1018;
+  border: 1px solid $fondo-0e1018;
+  color: $gris-bac3cf;
+  spacing: 25px;
+  border-radius: 2px;
+  font-size: 9pt;
+  padding: 5px 8px;
+  -cinnamon-caption-spacing: 4px;
+  &#selected {
+    background-color: $acento;
+    color: $texto-seleccion;
+    border: 1px solid $acento;
+    spacing: 25px;
+  }
+}
+
+.expo-workspaces-name-entry,
+.expo-workspaces-name-entry#selected {
+  height: 15px;
+  border-radius: 2px;
+  font-size: 9pt;
+  padding: 5px 8px;
+  -cinnamon-caption-spacing: 4px;
+  color: $gris-bac3cf;
+  background-color: $fondo-39405e-a40;
+  border: 1px solid $negro-a40;
+  box-shadow: inset 0 2px 4px $negro-a5;
+  &:focus {
+    border: 1px solid $acento;
+    background-color: $acento;
+    color: $texto-seleccion;
+    font-style: italic;
+    transition-duration: 300;
+    selection-background-color: $texto-seleccion;
+    selected-color: $acento;
+  }
+}
+
+.expo-workspace-thumbnail-frame {
+  border: 4px solid $blanco-a0;
+  background-color: $blanco-a0;
+  border-radius: 2px;
+  &#active {
+    border: 4px solid $acento;
+    background-color: black;
+    border-radius: 2px;
+  }
+}
+
+.expo-background {
+  background-color: $fondo-0e1018;
+}
+
+.workspace-thumbnails {
+  spacing: 26px;
+@at-root .workspace-thumbnails-background,
+.workspace-thumbnails-background:rtl {
+  padding: 8px;
+@at-root .workspace-add-button {
+  background-image: url("common-assets/misc/add-workspace.svg");
+  height: 200px;
+  width: 35px;
+  transition-duration: 100;
+  &:hover {
+    background-image: url("common-assets/misc/add-workspace-hover.svg");
+    transition-duration: 100;
+  }
+  &:active {
+    background-image: url("common-assets/misc/add-workspace-active.svg");
+    transition-duration: 100;
+  }
+@at-root .workspace-overview-background-shade {
+  background-color: $negro-a50;
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.workspace-close-button,
+.window-close {
+  background-image: url("common-assets/misc/close.svg");
+  background-size: 26px;
+  height: 26px;
+  width: 26px;
+  -cinnamon-close-overlap: 10px;
+  &:hover {
+    background-image: url("common-assets/misc/close-hover.svg");
+    background-size: 26px;
+    height: 26px;
+    width: 26px;
+  }
+  &:active {
+    background-image: url("common-assets/misc/close-active.svg");
+    background-size: 26px;
+    height: 26px;
+    width: 26px;
+  }
+}
+
+.window-close-area {
+  background-image: url("common-assets/misc/trash-icon.svg");
+  height: 120px;
+  width: 400px;
+}
+
+.about-content {
+  width: 550px;
+  height: 250px;
+  spacing: 8px;
+  padding-bottom: 10px;
+@at-root .about-title {
+  font-size: 2em;
+  font-weight: bold;
+@at-root .about-uuid {
+  font-size: 10px;
+  color: $gris-888888-corto;
+@at-root .about-icon {
+  padding-right: 20px;
+  padding-bottom: 14px;
+@at-root .about-scrollBox {
+  border: 1px solid $borde-050508;
+  border-radius: 2px;
+  background-color: $fondo-base;
+  padding: 4px;
+  padding-right: 0;
+  border-radius: 0;
+@at-root .about-scrollBox-innerBox {
+  padding: 1.2em;
+  spacing: 1.2em;
+@at-root .about-description {
+  padding-top: 4px;
+  padding-bottom: 16px;
+@at-root .about-version {
+  padding-left: 7px;
+  font-size: 10px;
+  color: $gris-888888-corto;
+}}}}}}}} // fin del grupo encadenado con @at-root (8 reglas)
+
+.calendar {
+  spacing-rows: 0;
+  spacing-columns: 0;
+}
+
+.calendar-main-box {
+  margin: 0 0.8em 0.5em 0.8em;
+}
+
+.calendar-events-main-box {
+  height: 300px;
+  margin-right: 0.5em;
+  padding: 0.5em;
+  min-width: 350px;
+  border: 1px solid $borde-050508;
+  background-color: $fondo-base;
+}
+
+.calendar-events-no-events-button {
+  margin: 6px 0 6px 0;
+  padding: 6px;
+  &:hover {
+    background-color: $acento;
+  }
+  &:hover .calendar-events-no-events-icon, &:hover .calendar-events-no-events-label {
+    color: $texto-seleccion;
+  }
+}
+
+.calendar-events-no-events-icon,
+.calendar-events-no-events-label {
+  font-weight: bold;
+  color: $gris-98abb2;
+  text-align: center;
+}
+
+.calendar-events-date-label {
+  padding: 0.1em 0.1em 0.5em 0.1em;
+  color: $gris-98abb2;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-events-event-container {
+  padding: 0;
+}
+
+.calendar-event-button {
+  border: 1px solid $negro-a0;
+  & .calendar-event-time-past {
+    color: $gris-98abb2-a40;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 0.2em;
+  }
+  & .calendar-event-time-present {
+    color: $gris-98abb2;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 0.2em;
+  }
+  & .calendar-event-time-present:all-day {
+    color: $acento;
+  }
+  & .calendar-event-time-future {
+    color: $gris-98abb2;
+    font-weight: bold;
+    text-align: left;
+    margin-bottom: 0.2em;
+  }
+  & .calendar-event-summary {
+    color: $gris-98abb2;
+    text-align: left;
+    width: 200px;
+  }
+  & .calendar-event-countdown {
+    text-align: right;
+    margin-bottom: 0.6em;
+    color: $gris-98abb2;
+  }
+  & .calendar-event-countdown:soon {
+    font-weight: bold;
+  }
+  & .calendar-event-countdown:imminent {
+    font-weight: bold;
+    color: $calido-f27835;
+  }
+  & .calendar-event-countdown:current {
+    font-weight: bold;
+    color: $acento;
+  }
+  &:hover {
+    background-color: $acento;
+    border: 1px solid $borde-050508;
+  }
+  &:hover .calendar-event-time-past, &:hover .calendar-event-time-present, &:hover .calendar-event-time-future, &:hover .calendar-event-summary {
+    color: $texto-seleccion;
+  }
+  &:hover .calendar-event-countdown {
+    text-align: right;
+    margin-bottom: 0.6em;
+    color: $texto-seleccion;
+  }
+  &:hover .calendar-event-countdown:soon {
+    font-weight: bold;
+  }
+  &:hover .calendar-event-countdown:imminent {
+    font-weight: bold;
+  }
+  &:hover .calendar-event-countdown:current {
+    font-weight: bold;
+  }
+}
+
+.calendar-event-color-strip {
+  width: 2px;
+}
+
+.calendar-today-home-button {
+  padding: 6px;
+}
+
+.calendar-today-day-label {
+  font-size: 1.75em;
+  color: $gris-98abb2;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 0.1em;
+}
+
+.calendar-today-date-label {
+  font-size: 1.1em;
+  color: $gris-98abb2;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-today-home-button-enabled {
+  padding: 6px;
+  &:hover {
+    background-color: $acento;
+  }
+  &:hover .calendar-today-day-label {
+    color: $texto-seleccion;
+  }
+  &:hover .calendar-today-date-label {
+    color: $texto-seleccion;
+  }
+}
+
+.calendar-month-label {
+  color: $gris-98abb2;
+  font-weight: bold;
+  padding: 8px 0;
+}
+
+.calendar-change-month-back,
+.calendar-change-month-forward {
+  width: 16px;
+  height: 16px;
+}
+
+.calendar-change-month-back {
+  background-image: url("common-assets/misc/calendar-arrow-left.svg");
+  &:focus, &:hover {
+    background-image: url("common-assets/misc/calendar-arrow-left-hover.svg");
+  }
+  &:active {
+    background-image: url("common-assets/misc/calendar-arrow-left.svg");
+  }
+  &:rtl {
+    background-image: url("common-assets/misc/calendar-arrow-right.svg");
+  }
+  &:rtl:focus, &:rtl:hover {
+    background-image: url("common-assets/misc/calendar-arrow-right-hover.svg");
+  }
+  &:rtl:active {
+    background-image: url("common-assets/misc/calendar-arrow-right.svg");
+  }
+}
+
+.calendar-change-month-forward {
+  background-image: url("common-assets/misc/calendar-arrow-right.svg");
+  &:focus, &:hover {
+    background-image: url("common-assets/misc/calendar-arrow-right-hover.svg");
+  }
+  &:active {
+    background-image: url("common-assets/misc/calendar-arrow-right.svg");
+  }
+  &:rtl {
+    background-image: url("common-assets/misc/calendar-arrow-left.svg");
+  }
+  &:rtl:focus, &:rtl:hover {
+    background-image: url("common-assets/misc/calendar-arrow-left-hover.svg");
+  }
+  &:rtl:active {
+    background-image: url("common-assets/misc/calendar-arrow-left.svg");
+  }
+}
+
+.calendar-day-event-dot-box {
+  margin-top: 1.7em;
+  max-rows: 1;
+}
+
+.calendar-day-event-dot {
+  margin: 1px;
+  border-radius: 2px;
+  width: 4px;
+  height: 4px;
+}
+
+.calendar-day-base {
+  font-size: 1em;
+  text-align: center;
+  width: 2.2em;
+  height: 2.2em;
+  padding: 0.1em;
+  &:hover {
+    font-weight: bold;
+    color: $texto-seleccion;
+    background-color: $acento;
+  }
+}
+
+.calendar-day-heading {
+  color: $gris-98abb2-a85;
+  margin-top: 1em;
+  font-size: 1.05em;
+}
+
+.calendar-day {
+  border-width: 0;
+  color: $gris-98abb2-a90;
+}
+
+.calendar-day-top {
+  border-top-width: 0;
+}
+
+.calendar-day-left {
+  border-left-width: 0;
+}
+
+.calendar-nonwork-day {
+  color: $gris-98abb2;
+  background-color: transparent;
+  font-weight: bold;
+}
+
+.calendar-today {
+  color: $gris-98abb2;
+  background-color: $color-c50ed2-a40;
+  border-width: 0;
+  &:selected {
+    font-weight: bold;
+  }
+}
+
+.calendar-not-today {
+  color: $gris-98abb2;
+  &:selected {
+    font-weight: bold;
+    background-color: $gris-98abb2-a40;
+  }
+  &:selected:hover {
+    font-weight: bold;
+    color: $gris-98abb2;
+  }
+}
+
+.calendar-other-month-day {
+  color: $gris-98abb2-a30;
+  opacity: 1;
+}
+
+.calendar-other-month-day:hover {
+  color: $texto-seleccion;
+  opacity: 1;
+}
+
+.calendar-week-number {
+  color: $gris-98abb2-a85;
+  font-size: 0.8em;
+  margin-top: 0.8em;
+}
+
+#notification {
+  border-radius: 3px;
+  border-image: url("common-assets/misc/bg.svg") 9 9 9 9;
+  padding: 13px;
+  spacing-rows: 10px;
+  spacing-columns: 10px;
+  margin-from-right-edge-of-screen: 20px;
+  width: 34em;
+  color: $gris-bac3cf;
+@at-root .menu #notification,
+.popup-menu #notification {
+  border-image: url("dark-assets/misc/message.svg") 9 9 9 9;
+@at-root .menu #notification,
+.menu #notification.multi-line-notification,
+.popup-menu #notification,
+.popup-menu #notification.multi-line-notification {
+  color: $gris-98abb2;
+@at-root .menu #notification .notification-button,
+.menu #notification .notification-icon-button,
+.popup-menu #notification .notification-button,
+.popup-menu #notification .notification-icon-button {
+  padding: 5px;
+@at-root #notification.multi-line-notification {
+  padding-bottom: 13px;
+  color: $gris-bac3cf;
+@at-root #notification-scrollview {
+  max-height: 10em;
+  & > .top-shadow, & > .bottom-shadow {
+    height: 1em;
+  }
+  &:ltr > StScrollBar {
+    padding-left: 6px;
+  }
+  &:rtl > StScrollBar {
+    padding-right: 6px;
+  }
+@at-root #notification-body {
+  spacing: 5px;
+@at-root #notification-actions {
+  spacing: 10px;
+}}}}}}}} // fin del grupo encadenado con @at-root (8 reglas)
+
+.notification-with-image {
+  min-height: 159px;
+  color: $gris-bac3cf;
+@at-root .notification-button,
+.notification-icon-button {
+  padding: 5px;
+@at-root .notification-icon-button > StIcon {
+  icon-size: 36px;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+#altTabPopup {
+  padding: 8px;
+  spacing: 16px;
+}
+
+.switcher-list {
+  color: $gris-bac3cf;
+  background: none;
+  border: none;
+  border-image: url("common-assets/misc/bg.svg") 9 9 9 9;
+  border-radius: 3px;
+  padding: 20px;
+  & > StBoxLayout {
+    padding: 4px;
+  }
+@at-root .switcher-list-item-container {
+  spacing: 8px;
+@at-root .switcher-list .item-box {
+  padding: 8px;
+  border-radius: 2px;
+  &:outlined {
+    padding: 8px;
+    border: 1px solid $acento;
+  }
+  &:selected {
+    color: $texto-seleccion;
+    background-color: $acento;
+    border: 0px solid $acento;
+  }
+@at-root .switcher-list .thumbnail {
+  width: 256px;
+@at-root .switcher-list .thumbnail-box {
+  padding: 2px;
+  spacing: 4px;
+@at-root .switcher-list .separator {
+  width: 1px;
+  background: $blanco-a20;
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)
+
+.switcher-arrow {
+  border-color: $negro-a0;
+  color: $gris-bac3cf;
+  &:highlighted {
+    border-color: $negro-a0;
+    color: $gris-98abb2;
+  }
+}
+
+.thumbnail-scroll-gradient-left {
+  background-color: $negro-a0;
+  border-radius: 24px;
+  border-radius-topright: 0px;
+  border-radius-bottomright: 0px;
+  width: 60px;
+}
+
+.thumbnail-scroll-gradient-right {
+  background-color: $negro-a0;
+  border-radius: 24px;
+  border-radius-topleft: 0px;
+  border-radius-bottomleft: 0px;
+  width: 60px;
+}
+
+.ripple-box {
+  width: 104px;
+  height: 104px;
+  background-image: url("common-assets/misc/corner-ripple.svg");
+  background-size: contain;
+}
+
+.lightbox {
+  background-color: $negro-a40;
+}
+
+.flashspot {
+  background-color: white;
+}
+
+.modal-dialog {
+  color: $gris-98abb2;
+  background-color: $fondo-base-a0;
+  border: none;
+  border-image: url("dark-assets/misc/modal.svg") 9 9 9 67;
+  padding: 0 5px 6px 5px;
+  & > StBoxLayout:first-child {
+    padding: 20px 10px 10px 10px;
+  }
+@at-root .modal-dialog-button-box {
+  spacing: 0;
+  margin: 0px;
+  padding: 14px 10px;
+  background: none;
+  border: none;
+  border-image: url("dark-assets/misc/button-box.svg") 9 9 9 9;
+  & .modal-dialog-button {
+    padding-top: 0;
+    padding-bottom: 0;
+    height: 30px;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.run-dialog {
+  padding: 0px 15px 10px 15px;
+  border-image: url("common-assets/misc/bg.svg") 9 9 9 9;
+  & > * {
+    padding: 0;
+  }
+@at-root .run-dialog-label {
+  font-size: 0;
+  font-weight: bold;
+  color: $gris-bac3cf;
+  padding-bottom: 0;
+@at-root .run-dialog-error-label {
+  color: $color-fc4138;
+@at-root .run-dialog-error-box {
+  padding-top: 15px;
+  spacing: 5px;
+@at-root .run-dialog-completion-box {
+  padding-left: 15px;
+  font-size: 10px;
+@at-root .run-dialog-entry {
+  width: 21em;
+  padding: 7px;
+  border-radius: 3px;
+  caret-color: $gris-bac3cf;
+  selected-color: $texto-seleccion;
+  selection-background-color: $acento;
+  color: $gris-bac3cf;
+  background-color: $fondo-39405e-a40;
+  border: 1px solid $negro-a40;
+  box-shadow: inset 0 2px 4px $negro-a5;
+  &:focus {
+    color: $texto-seleccion;
+    background-color: $acento;
+    border: 1px solid $acento;
+    box-shadow: inset 0 2px 4px $negro-a5;
+  }
+@at-root .run-dialog .modal-dialog-button-box {
+  border: none;
+  box-shadow: none;
+  background: none;
+  background-gradient-direction: none;
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)

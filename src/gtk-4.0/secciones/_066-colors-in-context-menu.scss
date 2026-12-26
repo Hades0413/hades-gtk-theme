@@ -1,0 +1,110 @@
+// Sección «Colors in context menu» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************************
+ * Colors in context menu *
+**************************/
+checkbutton.color-button {
+  border: 1px solid $borde;
+  border-radius: 100px;
+  background-clip: border-box;
+  padding: 0;
+  margin: 2px 1px;
+  & > check {
+    -gtk-icon-source: none;
+    background: none;
+    margin-right: 0;
+    padding: 2px;
+  }
+  &.none > check {
+    background-color: transparent;
+    border-radius: 100px;
+    -gtk-icon-source: -gtk-icontheme("close-symbolic");
+  }
+}
+
+radiobutton.color-button > radio {
+  -gtk-icon-source: none;
+  margin-right: 0;
+  border: 1px solid $negro-a15;
+  border-radius: 100px;
+  background-clip: border-box;
+@at-root radiobutton.color-button:active > radio {
+  border: 1px solid $negro-a35;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.color-button check,
+.color-button check:checked,
+.color-button radio,
+.color-button radio:checked {
+  background-image: none;
+  border: 1px solid $negro-a20;
+  border-radius: 50%;
+  color: $fondo-base;
+  -gtk-icon-source: -gtk-icontheme("check-active-symbolic");
+@at-root .color-button.red check,
+.color-button.red radio,
+.color-button.strawberry check,
+.color-button.strawberry radio {
+  background-color: #{"@STRAWBERRY_300"};
+  -gtk-icon-shadow: #{"0 1px 1px @STRAWBERRY_500"};
+@at-root .color-button.orange check,
+.color-button.orange radio {
+  background-color: #{"@ORANGE_300"};
+  -gtk-icon-shadow: #{"0 1px 1px @ORANGE_500"};
+@at-root .color-button.yellow check,
+.color-button.yellow radio,
+.color-button.banana check,
+.color-button.banana radio {
+  background-color: #{"@BANANA_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @BANANA_700"};
+@at-root .color-button.green check,
+.color-button.green radio,
+.color-button.lime check,
+.color-button.lime radio {
+  background-color: #{"@LIME_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @LIME_700"};
+@at-root .color-button.blue check,
+.color-button.blue radio,
+.color-button.blueberry check,
+.color-button.blueberry radio {
+  background-color: #{"@BLUEBERRY_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @BLUEBERRY_700"};
+@at-root .color-button.purple check,
+.color-button.purple radio,
+.color-button.grape check,
+.color-button.grape radio {
+  background-color: #{"@GRAPE_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @GRAPE_700"};
+@at-root .color-button.brown check,
+.color-button.brown radio,
+.color-button.cocoa check,
+.color-button.cocoa radio {
+  background-color: #{"@COCOA_300"};
+  -gtk-icon-shadow: #{"0 1px 1px @COCOA_500"};
+@at-root .color-button.mint check,
+.color-button.mint radio {
+  background-color: #{"@MINT_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @MINT_700"};
+@at-root .color-button.pink check,
+.color-button.pink radio,
+.color-button.bubblegum check,
+.color-button.bubblegum radio {
+  background-color: #{"@BUBBLEGUM_500"};
+  -gtk-icon-shadow: #{"0 1px 1px @BUBBLEGUM_700"};
+@at-root .color-button.slate check,
+.color-button.slate radio {
+  background-color: #{"@SLATE_300"};
+  -gtk-icon-shadow: #{"0 1px 1px @SLATE_500"};
+@at-root .color-button.auto radio {
+  background-image: url("assets/color-button-auto.png");
+  background-position: -1px -1px;
+  background-repeat: no-repeat;
+  background-size: calc(100% + 2px);
+}}}}}}}}}}}} // fin del grupo encadenado con @at-root (12 reglas)

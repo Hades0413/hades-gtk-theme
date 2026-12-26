@@ -1,0 +1,32 @@
+// Sección «Pathbars» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+
+/************
+ * Pathbars *
+ ************/
+.path-bar button.text-button,
+.path-bar button.image-button,
+.path-bar button {
+  padding-left: 4px;
+  padding-right: 4px;
+@at-root .path-bar button.text-button.image-button label {
+  padding-left: 0;
+  padding-right: 0;
+@at-root .path-bar button.text-button.image-button label:last-child,
+.path-bar button label:last-child {
+  padding-right: 8px;
+@at-root .path-bar button.text-button.image-button label:first-child,
+.path-bar button label:first-child {
+  padding-left: 8px;
+@at-root .path-bar button image {
+  padding-left: 4px;
+  padding-right: 4px;
+@at-root .path-bar button.slider-button {
+  padding-left: 0;
+  padding-right: 0;
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)

@@ -1,0 +1,251 @@
+// Sección «Notebooks» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*************
+ * Notebooks *
+ *************/
+notebook > header {
+  padding: 1px;
+  border-color: transparent;
+  border-width: 1px;
+  background-color: $fondo-10121a;
+  &:backdrop {
+    border-color: $borde-sin-foco;
+    background-color: $fondo;
+  }
+  & tabs {
+    margin: 0px;
+  }
+  &.top {
+    border-bottom-style: solid;
+  }
+  &.top > tabs {
+    margin-bottom: -2px;
+  }
+  &.top > tabs > tab:backdrop {
+    box-shadow: none;
+  }
+  &.top > tabs > tab:checked {
+    background: linear-gradient(to right, $color-5800e2, $color-ff00e6) left bottom $fondo-141620 no-repeat;
+    background-size: 100% 2px;
+    border: 0;
+  }
+  &.bottom {
+    border-top-style: solid;
+  }
+  &.bottom > tabs {
+    margin-top: -2px;
+  }
+  &.bottom > tabs > tab:backdrop {
+    box-shadow: none;
+  }
+  &.bottom > tabs > tab:checked {
+    background: linear-gradient(to right, $color-5800e2, $color-ff00e6) left bottom $fondo-141620 no-repeat;
+    background-size: 100% 2px;
+    border: 0;
+  }
+  &.left {
+    border-right-style: solid;
+  }
+  &.left > tabs {
+    margin-right: -2px;
+  }
+  &.left > tabs > tab:backdrop {
+    box-shadow: none;
+  }
+  &.left > tabs > tab:checked {
+    background: linear-gradient(to bottom, $color-5800e2, $color-ff00e6) left bottom $fondo-141620 no-repeat;
+    background-size: 2px 100%;
+    border: 0;
+  }
+  &.right {
+    border-left-style: solid;
+  }
+  &.right > tabs {
+    margin-left: -2px;
+  }
+  &.right > tabs > tab:backdrop {
+    box-shadow: none;
+  }
+  &.right > tabs > tab:checked {
+    background: linear-gradient(to bottom, $color-5800e2, $color-ff00e6) left bottom $fondo-141620 no-repeat;
+    background-size: 2px 100%;
+    border: 0;
+  }
+  &.top > tabs > arrow {
+    border-top-style: none;
+  }
+  &.bottom > tabs > arrow {
+    border-bottom-style: none;
+  }
+  &.top > tabs > arrow, &.bottom > tabs > arrow {
+    margin-left: -5px;
+    margin-right: -5px;
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+  &.top > tabs > arrow.down, &.bottom > tabs > arrow.down {
+    -gtk-icon-source: -gtk-icontheme("pan-start-symbolic");
+  }
+  &.top > tabs > arrow.up, &.bottom > tabs > arrow.up {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+  }
+  &.left > tabs > arrow {
+    border-left-style: none;
+  }
+  &.right > tabs > arrow {
+    border-right-style: none;
+  }
+  &.left > tabs > arrow, &.right > tabs > arrow {
+    margin-top: -5px;
+    margin-bottom: -5px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  &.left > tabs > arrow.down, &.right > tabs > arrow.down {
+    -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+  }
+  &.left > tabs > arrow.up, &.right > tabs > arrow.up {
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+  }
+  & > tabs > arrow {
+    min-height: 14px;
+    min-width: 14px;
+    border-radius: 0;
+  }
+  & > tabs > arrow:hover:not(:active):not(:backdrop) {
+    background-clip: padding-box;
+    background-image: none;
+    background-color: $blanco-a30;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  & > tabs > arrow:disabled {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+  & tab {
+    min-height: 24px;
+    min-width: 24px;
+    padding: 1px 12px;
+    outline-offset: -5px;
+    color: $texto-inactivo;
+    font-weight: normal;
+    border-width: 1px;
+    border-color: transparent;
+  }
+  & tab:hover {
+    color: $gris-989ca6;
+  }
+  & tab:hover.reorderable-page {
+    border-color: $borde-a30;
+    background-color: $fondo-a20;
+  }
+  & tab:backdrop {
+    color: $fondo-4a4d59;
+  }
+  & tab:backdrop.reorderable-page {
+    border-color: transparent;
+    background-color: transparent;
+  }
+  & tab:checked {
+    color: $texto;
+  }
+  & tab:checked.reorderable-page {
+    border-color: $borde-a50;
+    background-color: $fondo-a50;
+  }
+  & tab:checked.reorderable-page:hover {
+    background-color: $fondo-a70;
+  }
+  & tab:backdrop:checked {
+    color: $texto-inactivo;
+  }
+  & tab:backdrop:checked.reorderable-page {
+    border-color: $borde-sin-foco;
+    background-color: $fondo-base-sin-foco;
+  }
+  & tab button.flat {
+    padding: 0;
+    margin-top: 4px;
+    margin-bottom: 4px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+  & tab button.flat:hover {
+    background: transparent;
+    box-shadow: none;
+    color: $color-ed254e;
+  }
+  & tab button.flat, & tab button.flat:backdrop {
+    color: #{"alpha(currentColor, 0.3)"};
+  }
+  &.top tabs, &.bottom tabs {
+    padding-left: 0px;
+    padding-right: 0px;
+  }
+  &.top tabs:not(:only-child), &.bottom tabs:not(:only-child) {
+    margin-left: 0.5px;
+    margin-right: 0.5px;
+  }
+  &.top tabs:not(:only-child):first-child, &.bottom tabs:not(:only-child):first-child {
+    margin-left: -1px;
+  }
+  &.top tabs:not(:only-child):last-child, &.bottom tabs:not(:only-child):last-child {
+    margin-right: -1px;
+  }
+  &.top tabs tab, &.bottom tabs tab {
+    margin-left: 0.5px;
+    margin-right: 0.5px;
+  }
+  &.top tabs tab.reorderable-page, &.bottom tabs tab.reorderable-page {
+    border-style: none solid;
+  }
+  &.left tabs, &.right tabs {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+  &.left tabs:not(:only-child), &.right tabs:not(:only-child) {
+    margin-top: 3px;
+    margin-bottom: 3px;
+  }
+  &.left tabs:not(:only-child):first-child, &.right tabs:not(:only-child):first-child {
+    margin-top: -1px;
+  }
+  &.left tabs:not(:only-child):last-child, &.right tabs:not(:only-child):last-child {
+    margin-bottom: -1px;
+  }
+  &.left tabs tab, &.right tabs tab {
+    margin-top: 4px;
+    margin-bottom: 4px;
+  }
+  &.left tabs tab.reorderable-page, &.right tabs tab.reorderable-page {
+    border-style: solid none;
+  }
+  &.top tab {
+    padding-bottom: 3px;
+  }
+  &.bottom tab {
+    padding-top: 3px;
+  }
+  & button {
+    margin-top: 1px;
+    margin-bottom: 1px;
+    padding: 1px 1px;
+  }
+@at-root notebook > stack:not(:only-child) {
+  background-color: $fondo-base;
+  &:backdrop {
+    background-color: $fondo-base-sin-foco;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)

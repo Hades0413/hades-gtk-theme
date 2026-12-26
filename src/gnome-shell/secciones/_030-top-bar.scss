@@ -1,0 +1,347 @@
+// Sección «TOP BAR» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* TOP BAR */
+#panel {
+  background-gradient-direction: none;
+  background-color: $fondo-a95;
+  /* transition from solid to transparent */
+  transition-duration: 500ms;
+  font-weight: bold;
+  height: 1.86em;
+  padding: 0px 0px;
+  &.unlock-screen, &.login-screen, &.lock-screen {
+    background-color: transparent;
+  }
+  & #panelLeft, & #panelCenter {
+    spacing: 4px;
+  }
+  & .panel-corner {
+    -panel-corner-radius: 0px;
+    -panel-corner-background-color: $negro-a20;
+    -panel-corner-border-width: 2px;
+    -panel-corner-border-color: transparent;
+  }
+  & .panel-corner:active, & .panel-corner:overview, & .panel-corner:focus {
+    -panel-corner-border-color: $calido-e7a43e;
+  }
+  & .panel-corner.lock-screen, & .panel-corner.login-screen, & .panel-corner.unlock-screen {
+    -panel-corner-radius: 0;
+    -panel-corner-background-color: transparent;
+    -panel-corner-border-color: transparent;
+  }
+  & .panel-button {
+    -natural-hpadding: 12px;
+    -minimum-hpadding: 6px;
+    font-weight: bold;
+    color: white;
+    text-shadow: 0px 0px 2px $negro-a90;
+    transition-duration: 100ms;
+  }
+  & .panel-button .app-menu-icon {
+    -st-icon-style: symbolic;
+    margin-left: 4px;
+    margin-right: 4px;
+  }
+  & .panel-button .system-status-icon, & .panel-button .app-menu-icon > StIcon, & .panel-button .popup-menu-arrow {
+    icon-shadow: 0px 0px 2px $negro-a90;
+  }
+  & .panel-button:hover {
+    background: $fondo-292f45-a95;
+    color: white;
+    transition-duration: 200ms;
+  }
+  & .panel-button:active, & .panel-button:overview, & .panel-button:focus, & .panel-button:checked {
+    box-shadow: none;
+    background-gradient-start: $acento !important;
+    background-gradient-end: $color-e1dd8f !important;
+    background-gradient-direction: horizontal;
+    color: $gris-f7f7f7;
+    text-shadow: 0px 0px 2px $fondo-5c5c5c-a90;
+    transition-duration: 200ms;
+  }
+  & .panel-button:active .system-status-icon, & .panel-button:active .app-menu-icon > StIcon, & .panel-button:active .popup-menu-arrow, & .panel-button:overview .system-status-icon, & .panel-button:overview .app-menu-icon > StIcon, & .panel-button:overview .popup-menu-arrow, & .panel-button:focus .system-status-icon, & .panel-button:focus .app-menu-icon > StIcon, & .panel-button:focus .popup-menu-arrow, & .panel-button:checked .system-status-icon, & .panel-button:checked .app-menu-icon > StIcon, & .panel-button:checked .popup-menu-arrow {
+    icon-shadow: 0px 0px 2px $negro-a90;
+  }
+  & .panel-button:active > .system-status-icon, & .panel-button:overview > .system-status-icon, & .panel-button:focus > .system-status-icon, & .panel-button:checked > .system-status-icon {
+    icon-shadow: red 0 2px 2px;
+  }
+  & .panel-button .system-status-icon {
+    icon-size: 1.09em;
+    padding: 0 5px;
+  }
+@at-root .unlock-screen #panel .panel-button,
+.login-screen #panel .panel-button,
+.lock-screen #panel .panel-button {
+  color: $gris-e0e2e7;
+  &:focus, &:hover, &:active {
+    color: $gris-e0e2e7;
+  }
+@at-root #panel .panel-button.clock-display:active,
+#panel .panel-button.clock-display:overview,
+#panel .panel-button.clock-display:focus,
+#panel .panel-button.clock-display:checked {
+  box-shadow: none;
+  & .clock {
+    box-shadow: none;
+  }
+@at-root #panel .panel-status-indicators-box,
+#panel .panel-status-menu-box {
+  spacing: 2px;
+@at-root #panel .power-status.panel-status-indicators-box {
+  spacing: 0;
+@at-root #panel .screencast-indicator {
+  color: $calido-f47d49;
+@at-root #panel.solid {
+  background-color: $fondo;
+  /* transition from transparent to solid */
+  transition-duration: 300ms;
+  & .panel-corner {
+    -panel-corner-background-color: black;
+  }
+  & .system-status-icon, & .app-menu-icon > StIcon, & .popup-menu-arrow {
+    icon-shadow: none;
+  }
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)
+
+#calendarArea {
+  padding: 0.75em 1em;
+}
+
+.calendar {
+  margin-bottom: 1em;
+}
+
+.calendar,
+.world-clocks-button,
+.weather-button,
+.events-button {
+  background: transparent;
+  border: none;
+}
+
+.calendar,
+.datemenu-today-button,
+.datemenu-displays-box,
+.message-list-sections {
+  margin: 0 1.5em;
+}
+
+.datemenu-calendar-column {
+  spacing: 0.5em;
+}
+
+.datemenu-displays-section {
+  padding-bottom: 3em;
+}
+
+.datemenu-displays-box {
+  spacing: 1em;
+}
+
+.datemenu-calendar-column {
+  border: 0 solid transparent;
+  background: $fondo-171926;
+  &:ltr {
+    border-left-width: 1px;
+  }
+  &:rtl {
+    border-right-width: 1px;
+  }
+}
+
+.datemenu-today-button,
+.world-clocks-button,
+.weather-button,
+.events-section-title,
+.message-list-section-title,
+.events-button {
+  border-radius: 4px;
+  color: $texto;
+  padding: 0.4em;
+}
+
+.message-list-section-list:ltr {
+  padding-left: 0.4em;
+}
+
+.message-list-section-list:rtl {
+  padding-right: 0.4em;
+}
+
+.datemenu-today-button:hover,
+.datemenu-today-button:focus,
+.world-clocks-button:hover,
+.world-clocks-button:focus,
+.weather-button:hover,
+.weather-button:focus,
+.events-section-title:hover,
+.events-section-title:focus,
+.message-list-section-title:hover,
+.message-list-section-title:focus,
+.events-button:hover,
+.events-button:focus {
+  background-color: $fondo-222638;
+@at-root .datemenu-today-button:active,
+.world-clocks-button:active,
+.weather-button:active,
+.events-section-title:active,
+.message-list-section-title:active,
+.events-button:active {
+  color: white;
+  background-color: $acento;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.datemenu-today-button .date-label {
+  font-size: 1.5em;
+}
+
+.world-clocks-header,
+.weather-header,
+.events-section-title,
+.message-list-section-title,
+.events-title {
+  color: $gris-a6acbb;
+  font-weight: bold;
+}
+
+.events-button .event-time {
+  color: $gris-b7bcc8;
+}
+
+.world-clocks-grid {
+  spacing-rows: 0.4em;
+}
+
+.weather-box {
+  spacing: 0.4em;
+}
+
+.calendar-month-label {
+  color: $gris-b5bac6;
+  font-weight: bold;
+  padding: 8px 0;
+}
+
+.pager-button {
+  color: white;
+  background-color: transparent;
+  width: 32px;
+  border-radius: 4px;
+  &:hover, &:focus {
+    background-color: $texto-a5;
+  }
+  &:active {
+    background-color: $fondo-base-a5;
+  }
+}
+
+.calendar-change-month-back {
+  background-image: url("assets/calendar-arrow-left.svg");
+  &:rtl {
+    background-image: url("assets/calendar-arrow-right.svg");
+  }
+}
+
+.calendar-change-month-forward {
+  background-image: url("assets/calendar-arrow-right.svg");
+  &:rtl {
+    background-image: url("assets/calendar-arrow-left.svg");
+  }
+}
+
+.calendar-change-month-back StIcon,
+.calendar-change-month-forward StIcon {
+  color: $gris-b5bac6;
+}
+
+.calendar-day-base {
+  font-size: 80%;
+  text-align: center;
+  width: 2.4em;
+  height: 2.4em;
+  padding: 0.1em;
+  margin: 2px;
+  border-radius: 1.4em;
+  color: $texto;
+  &:hover, &:focus {
+    background-color: $fondo-222638;
+  }
+  &:active, &:selected {
+    color: $gris-f7f7f7;
+    background-color: $acento;
+    background-gradient-start: $acento !important;
+    background-gradient-end: $color-e1dd8f !important;
+    background-gradient-direction: horizontal;
+    border-color: black;
+  }
+  &.calendar-day-heading {
+    color: $gris-a6acbb;
+    margin-top: 1em;
+    font-size: 70%;
+  }
+}
+
+.calendar-day {
+  border-width: 0;
+}
+
+.calendar-day-top {
+  border-top-width: 1px;
+}
+
+.calendar-day-left {
+  border-left-width: 1px;
+}
+
+.calendar-nonwork-day {
+  color: $gris-6e717d;
+}
+
+.calendar-today {
+  font-weight: bold;
+  border: 1px solid transparent;
+  background-color: $acento;
+  color: $gris-f7f7f7;
+  &:hover, &:focus {
+    background-color: $calido-f79d17;
+    color: $gris-f7f7f7;
+  }
+  &:active, &:selected {
+    background-color: $acento;
+    color: $gris-f7f7f7;
+  }
+  &:active:hover, &:active:focus, &:selected:hover, &:selected:focus {
+    background-color: $calido-f79d17;
+    color: $gris-f7f7f7;
+  }
+}
+
+.calendar-day-with-events {
+  color: $gris-e0e2e7;
+  font-weight: bold;
+  background-image: url("assets/calendar-today.svg");
+}
+
+.calendar-other-month-day {
+  color: $gris-6e717d;
+  opacity: 0.5;
+}
+
+.calendar-week-number {
+  font-size: 70%;
+  font-weight: bold;
+  width: 2.3em;
+  height: 1.8em;
+  border-radius: 2px;
+  padding: 0.5em 0 0;
+  margin: 6px;
+  background-color: $texto-a30;
+  color: $fondo-base;
+}

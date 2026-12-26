@@ -1,0 +1,144 @@
+// Sección «OVERVIEW» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* OVERVIEW */
+#overview {
+  spacing: 24px;
+}
+
+#overview.cosmic-solid-bg {
+  background-color: $fondo-base !important;
+}
+
+.overview-controls {
+  padding-bottom: 32px;
+}
+
+.window-picker {
+  -horizontal-spacing: 16px;
+  -vertical-spacing: 16px;
+  padding: 0 16px 16px;
+  &.external-monitor {
+    padding: 16px;
+  }
+}
+
+.window-clone-border {
+  border: 4px solid $calido-faa80f-a30;
+  border-radius: 0px;
+  box-shadow: inset 0 0 0 1px $blanco-a30;
+}
+
+.window-caption {
+  spacing: 20px;
+  color: white;
+  background-color: $fondo-base-a65;
+  border-radius: 2px;
+  padding: 4px 8px;
+}
+
+.search-entry {
+  width: 320px;
+  padding: 9px;
+  border-radius: 100px;
+  border: none;
+  color: $texto;
+  background-color: $fondo-base-a60;
+  box-shadow: 0 1px 2px $negro-a10;
+  &:focus {
+    border-width: 0;
+    color: $texto;
+    background-color: $fondo-base-a80;
+    box-shadow: 0 1px 2px $negro-a15;
+  }
+  & .search-entry-icon {
+    icon-size: 1em;
+    padding: 0 4px;
+    color: $texto-a70;
+  }
+  &:hover, &:focus {
+    background-color: $fondo-base-a80;
+  }
+  &:hover .search-entry-icon, &:focus .search-entry-icon {
+    color: $texto;
+  }
+}
+
+.search-provider-icon:focus,
+.list-search-result:focus,
+.search-provider-icon:hover,
+.list-search-result:hover,
+.search-provider-icon:selected,
+.list-search-result:selected {
+  background-color: $texto-a10;
+  transition-duration: 200ms;
+@at-root .search-provider-icon:active,
+.list-search-result:active,
+.search-provider-icon:checked,
+.list-search-result:checked {
+  background-color: $borde-050508-a85;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+#searchResultsBin {
+  max-width: 1000px;
+}
+
+#searchResultsContent {
+  padding-left: 20px;
+  padding-right: 20px;
+  spacing: 16px;
+}
+
+.search-section {
+  spacing: 16px;
+}
+
+.search-section-content {
+  background-color: transparent;
+  border-radius: 0;
+  border: none;
+  box-shadow: none;
+  spacing: 32px;
+}
+
+.list-search-results {
+  spacing: 3px;
+}
+
+.search-section-separator {
+  height: 2px;
+  background-color: $fondo-2f354e;
+}
+
+.list-search-result-content {
+  spacing: 30px;
+}
+
+.list-search-result-title {
+  color: white;
+  spacing: 12px;
+}
+
+.list-search-result-description {
+  color: $blanco-a50;
+}
+
+.list-search-provider-details {
+  width: 150px;
+  color: white;
+  margin-top: 0.24em;
+}
+
+.list-search-provider-content {
+  spacing: 20px;
+}
+
+.search-provider-icon {
+  padding: 15px;
+}

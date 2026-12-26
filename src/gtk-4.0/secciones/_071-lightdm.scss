@@ -1,0 +1,214 @@
+// Sección «LightDm» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***********
+ * LightDm *
+ ***********/
+#panel_window {
+  background-color: $fondo-base;
+  color: white;
+  font-weight: bold;
+  box-shadow: inset 0 -1px $borde-0b0c12;
+  & .menubar, & .menubar > .menuitem menubar, & menubar > menuitem {
+    background-color: transparent;
+    color: white;
+    font-weight: bold;
+  }
+  & .menubar .menuitem:disabled, & menubar menuitem:disabled {
+    color: $blanco-a50;
+  }
+  & .menubar .menuitem:disabled GtkLabel, & menubar menuitem:disabled GtkLabel {
+    color: inherit;
+  }
+  & .menubar .menuitem:disabled label, & menubar menuitem:disabled label {
+    color: inherit;
+  }
+  & .menubar .menu > .menuitem, & menubar menu > menuitem {
+    font-weight: normal;
+  }
+}
+
+#login_window,
+#shutdown_dialog,
+#restart_dialog {
+  font-weight: normal;
+  border-style: none;
+  background-color: transparent;
+  color: $texto;
+}
+
+#content_frame {
+  padding-bottom: 14px;
+  background-color: $fondo;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+  border: solid $negro-a10;
+  border-width: 1px 1px 0 1px;
+}
+
+#content_frame button {
+  font-weight: normal;
+  color: $texto;
+  background-color: $fondo-202435;
+  text-shadow: none;
+  &:hover {
+    color: $texto;
+    outline-color: $texto-a30;
+    background-color: $fondo-base;
+    text-shadow: none;
+  }
+  &:active, &:checked {
+    color: $texto;
+    outline-color: $texto-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:disabled {
+    color: $texto-marcador;
+    outline-color: $texto-a30;
+    background-color: $fondo-inactivo;
+    text-shadow: none;
+  }
+}
+
+#buttonbox_frame {
+  padding-top: 20px;
+  padding-bottom: 0px;
+  border-style: none;
+  background-color: $borde-0c0e14;
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  border: solid $negro-a10;
+  border-width: 0 1px 1px 1px;
+}
+
+#buttonbox_frame button {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $fondo-10131b-a98;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-272c42-a98, $fondo-272c42-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:active, &:checked {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-1c1f2f-a98, $fondo-1c1f2f-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+}
+
+#login_window #user_combobox {
+  color: $texto;
+  font-size: 13px;
+  & .menu, & menu {
+    font-weight: normal;
+  }
+}
+
+#user_image {
+  padding: 3px;
+  border-radius: 2px;
+}
+
+#greeter_infobar {
+  border-bottom-width: 0;
+  font-weight: bold;
+}
+
+.nemo-window .places-treeview .view.cell:hover,
+.nemo-window .places-treeview iconview.cell:hover,
+.nemo-window .places-treeview iconview.cell:hover {
+  background: $fondo-10131b-a70;
+@at-root .nemo-window .places-treeview .view.cell:selected,
+.nemo-window .places-treeview iconview.cell:selected,
+.nemo-window .places-treeview iconview.cell:selected {
+  background: $acento;
+@at-root .nemo-window .sidebar {
+  color: $gris-98abb2;
+  background-color: $fondo;
+  & .view, & iconview, & .iconview, & row {
+    background-color: transparent;
+  }
+@at-root .nemo-window .nemo-window-pane widget.entry {
+  background-clip: padding-box;
+  min-height: 28px;
+  padding: 5px;
+  color: $texto;
+  border: 1px solid $borde;
+  border-radius: 3px;
+  box-shadow: inset 0 1px $negro-a90, inset 1px 0 $negro-a96, inset -1px 0 $negro-a96, inset 0 -1px $negro-a98, 0 1px $blanco-a60;
+  &:selected {
+    background-color: $acento;
+    color: $texto-seleccion;
+  }
+@at-root .nemo-window toolbar.primary-toolbar {
+  margin-bottom: -1px;
+  background: $borde-0c0e14;
+  & button {
+    color: $gris-8b8b8b;
+    text-shadow: none;
+    box-shadow: none;
+    background: transparent;
+    border: none;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    min-height: 24px;
+  }
+  & button:hover {
+    background: transparent;
+    color: $acento;
+  }
+  & button:selected, & button:active, & button:checked {
+    border-radius: 23px;
+    background: linear-gradient(to right, $acento, $color-8500f7);
+    box-shadow: 0px 0px 5px $color-c50ed2-a98;
+    color: white;
+  }
+@at-root .nemo-window .nemo-inactive-pane .view,
+.nemo-window .nemo-inactive-pane iconview,
+.nemo-window .nemo-inactive-pane iconview {
+  background-color: $fondo-141722;
+}}}}}} // fin del grupo encadenado con @at-root (6 reglas)
+
+.caja-notebook .frame {
+  border-width: 0 0 1px;
+@at-root .caja-notebook .entry {
+  background: $fondo;
+  color: $texto;
+  border-color: $borde;
+  &:selected {
+    background: $acento;
+    color: $texto-seleccion;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)

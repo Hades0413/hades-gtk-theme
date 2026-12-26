@@ -1,0 +1,39 @@
+// Sección «Popovers» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***************
+ * Popovers   *
+ ***************/
+popover.background {
+  padding: 2px;
+  border-radius: 5px;
+  background: linear-gradient(to bottom, $fondo-base-sin-foco, $fondo-12151f);
+  box-shadow: 0 4px 6px $borde;
+@at-root .csd popover.background,
+popover.background {
+  border: 1px solid $borde;
+@at-root popover.background:backdrop {
+  background-color: $fondo;
+  box-shadow: none;
+@at-root popover.background > list,
+popover.background > .view,
+popover.background > iconview,
+popover.background > toolbar {
+  border-style: none;
+  background-color: transparent;
+@at-root .csd popover.background.touch-selection,
+.csd popover.background.magnifier,
+popover.background.touch-selection,
+popover.background.magnifier {
+  border: 1px solid $blanco-a10;
+@at-root popover.background separator {
+  margin: 3px;
+@at-root popover.background list separator {
+  margin: 0px;
+}}}}}}} // fin del grupo encadenado con @at-root (7 reglas)

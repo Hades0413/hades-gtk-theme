@@ -1,0 +1,55 @@
+// Sección «Modal Dialogs» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Modal Dialogs */
+.headline {
+  font-size: 110%;
+}
+
+.lightbox {
+  background-color: black;
+}
+
+.flashspot {
+  background-color: white;
+}
+
+.modal-dialog {
+  border: none;
+  border-radius: 2px;
+  color: $texto;
+  background-color: $fondo-0e1018-a95;
+  box-shadow: 0 2px 4px 2px $negro-a20;
+  & .modal-dialog-content-box {
+    padding: 24px;
+  }
+  & .run-dialog-entry {
+    width: 20em;
+    margin-bottom: 6px;
+  }
+  & .run-dialog-error-box {
+    color: $calido-c97e0e;
+    padding-top: 16px;
+    spacing: 6px;
+  }
+  & .run-dialog-button-box {
+    padding-top: 1em;
+  }
+  & .run-dialog-label {
+    font-size: 11pt;
+    font-weight: bold;
+    color: $gris-a6acbb;
+    padding-bottom: 0.4em;
+  }
+}
+
+.mount-dialog-subject,
+.end-session-dialog-subject {
+  font-size: 13pt;
+}

@@ -1,0 +1,338 @@
+// Sección «Context menu (at the moment only for favorites)» de hades/cinnamon/cinnamon.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Context menu (at the moment only for favorites) */
+.info-osd {
+  text-align: center;
+  font-weight: bold;
+  spacing: 1em;
+  padding: 16px;
+  color: $gris-98abb2;
+  border-image: url("common-assets/misc/osd.svg") 9 9 9 9;
+}
+
+.osd-window {
+  text-align: center;
+  font-weight: bold;
+  spacing: 1em;
+  padding: 20px;
+  margin: 32px;
+  min-width: 64px;
+  min-height: 64px;
+  color: $gris-98abb2;
+  background: none;
+  border: none;
+  border-radius: 5px;
+  border-image: url("common-assets/misc/osd.svg") 9 9 9 9;
+  & .osd-monitor-label {
+    font-size: 3em;
+  }
+  & .level {
+    padding: 0;
+    height: 4px;
+    background-color: $negro-a50;
+    border-radius: 2px;
+    color: $acento;
+  }
+  & .level-bar {
+    background-color: $acento;
+  }
+}
+
+.window-list-box {
+  spacing: 6px;
+  padding-left: 10px;
+  padding-top: 1px;
+  &.vertical {
+    spacing: 2px;
+    padding-left: 0px;
+    padding-right: 0px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+  &:highlight {
+    background-color: $color-fc4138-a50;
+  }
+@at-root .window-list-item-label {
+  font-weight: bold;
+  width: 15em;
+  min-width: 5px;
+@at-root .window-list-item-box {
+  font-weight: bold;
+  background-image: none;
+  padding-top: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+  transition-duration: 100;
+  color: $texto-seleccion-a60;
+  &.top, &.bottom {
+    border-bottom-width: 2px;
+  }
+  &.top StLabel, &.bottom StLabel {
+    padding-left: 2px;
+  }
+  &.right {
+    padding-left: 0px;
+    padding-right: 0px;
+    border-right-width: 2px;
+  }
+  &.right StBin {
+    padding-right: 0;
+  }
+  &.left {
+    padding-left: 0px;
+    padding-right: 0px;
+    border-left-width: 2px;
+  }
+  &.left StBin {
+    padding-left: 1px;
+  }
+  &:hover, &:groupfocus {
+    color: $texto-seleccion;
+    background-color: $texto-seleccion-a10;
+  }
+  &:active, &:checked, &:focus, &:running {
+    color: $texto-seleccion;
+    border-color: $acento;
+    background-color: $texto-seleccion-a10;
+  }
+  & .progress {
+    background-color: $calido-faa80f-a80;
+  }
+@at-root .window-list-item-demands-attention {
+  background-gradient-direction: vertical;
+  background-gradient-start: $color-f04a50;
+  background-gradient-end: $color-f04a50;
+@at-root .window-list-preview {
+  spacing: 6px;
+  color: $gris-98abb2;
+  border: 1px solid $borde-050508;
+  background-color: $fondo-base;
+  border-radius: 3px;
+  padding: 6px 12px 12px 12px;
+  font-size: 1em;
+}}}}} // fin del grupo encadenado con @at-root (5 reglas)
+
+.grouped-window-list-item-label {
+  font-weight: bold;
+  width: 15em;
+  min-width: 5px;
+@at-root .grouped-window-list-item-box {
+  text-align: left;
+  font-weight: bold;
+  background-image: none;
+  padding-top: 0;
+  padding-left: 8px;
+  padding-right: 8px;
+  transition-duration: 100;
+  color: $texto-seleccion-a60;
+  &.top, &.bottom {
+    border-bottom-width: 2px;
+  }
+  &.top StLabel, &.bottom StLabel {
+    padding-left: 2px;
+  }
+  &.right {
+    padding-left: 0px;
+    padding-right: 0px;
+    border-right-width: 2px;
+  }
+  &.right StBin {
+    padding-right: 0;
+  }
+  &.left {
+    padding-left: 0px;
+    padding-right: 0px;
+    border-left-width: 2px;
+  }
+  &.left StBin {
+    padding-left: 1px;
+  }
+  &:active, &:checked {
+    color: $texto-seleccion;
+    border-color: $fondo-485178;
+  }
+  &:hover, &:active:hover, &:focus, &:active:focus, &:focus:hover, &:active:focus:hover {
+    color: $texto-seleccion;
+    border-color: $acento;
+  }
+  & .progress {
+    background-color: $calido-faa80f-a80;
+  }
+@at-root .grouped-window-list-item-demands-attention {
+  background-gradient-direction: vertical;
+  background-gradient-start: $color-f04a50;
+  background-gradient-end: $color-f04a50;
+@at-root .grouped-window-list-thumbnail-label {
+  padding-left: 4px;
+@at-root .grouped-window-list-number-label {
+  z-index: 99;
+  color: $gris-98abb2;
+@at-root .grouped-window-list-badge {
+  border-radius: 256px;
+  background-color: $fondo-0e1018;
+@at-root .grouped-window-list-button-label {
+  padding-left: 4px;
+@at-root .grouped-window-list-thumbnail-alert {
+  background: $color-ff3434-a30;
+@at-root .grouped-window-list-thumbnail-menu {
+  color: $gris-98abb2;
+  border: 1px solid $borde-050508;
+  background-color: $fondo-base;
+  border-radius: 3px;
+  padding: 0px;
+  & > StBoxLayout {
+    padding: 4px;
+  }
+  & .item-box {
+    padding: 10px;
+    border-radius: 2px;
+    spacing: 4px;
+  }
+  & .item-box:outlined {
+    padding: 8px;
+    border: 1px solid $acento;
+  }
+  & .item-box:selected {
+    border: 1px solid $acento;
+  }
+  & .thumbnail {
+    width: 256px;
+  }
+  & .separator {
+    width: 1px;
+    background: $blanco-a20;
+  }
+}}}}}}}}} // fin del grupo encadenado con @at-root (9 reglas)
+
+.sound-button {
+  width: 22px;
+  height: 13px;
+  padding: 8px;
+@at-root .sound-button-container {
+  padding-right: 3px;
+  padding-left: 3px;
+@at-root .sound-button StIcon {
+  icon-size: 1.4em;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.sound-track-infos {
+  padding: 5px;
+@at-root .sound-track-info {
+  padding-top: 2px;
+  padding-bottom: 2px;
+  & StIcon {
+    icon-size: 16px;
+  }
+  & StLabel {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+@at-root .sound-track-box {
+  padding-left: 15px;
+  padding-right: 15px;
+  max-width: 220px;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.sound-seek-box {
+  padding-left: 15px;
+  & StLabel {
+    padding-top: 2px;
+  }
+  & StIcon {
+    icon-size: 16px;
+  }
+}
+
+.sound-seek-slider {
+  width: 140px;
+}
+
+.sound-volume-menu-item {
+  padding: 0.4em 1.75em;
+  & StIcon {
+    icon-size: 1.14em;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+.sound-playback-control {
+  padding: 5px 10px 10px 10px;
+}
+
+.sound-player {
+  padding: 0 4px;
+  & > StBoxLayout:first-child {
+    padding: 5px 10px 12px 10px;
+    spacing: 0.5em;
+  }
+  & > StBoxLayout:first-child StButton:small {
+    width: 16px;
+    height: 8px;
+    padding: 1px;
+  }
+  & > StBoxLayout:first-child StButton:small StIcon {
+    icon-size: 12px;
+  }
+@at-root .sound-player-generic-coverart {
+  background: $negro-a20;
+@at-root .sound-player-overlay {
+  width: 290px;
+  height: 70px;
+  padding: 15px;
+  spacing: 0.5em;
+  background: $borde-050508-a90;
+  border: 0px solid black;
+  border-bottom: 1px;
+  color: $gris-bac3cf;
+  & StButton {
+    width: 22px;
+    height: 13px;
+    padding: 5px;
+    color: $gris-bac3cf;
+    border-radius: 2px;
+    border: 1px solid $fondo-0e1018-a0;
+  }
+  & StButton StIcon {
+    icon-size: 16px;
+  }
+  & StButton:hover {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $gris-bac3cf;
+    border: 1px solid $negro-a40;
+    background-color: $fondo-464f75-a50;
+  }
+  & StButton:active {
+    text-shadow: 0 1px $fondo-base-a0;
+    color: $texto-seleccion;
+    background-color: $acento;
+    border: 1px solid $acento;
+    box-shadow: inset 0 2px 4px $acento;
+  }
+  & StBoxLayout {
+    padding-top: 2px;
+  }
+@at-root .sound-player .slider {
+  height: 0.5em;
+  padding: 0;
+  border: none;
+  -slider-height: 0.5em;
+  -slider-background-color: $fondo-0e1018;
+  -slider-border-color: $negro-a0;
+  -slider-active-background-color: $acento;
+  -slider-active-border-color: $negro-a0;
+  -slider-border-width: 0px;
+  -slider-handle-radius: 0px;
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+#workspaceSwitcher {
+  spacing: 0px;
+  padding: 3px;
+}

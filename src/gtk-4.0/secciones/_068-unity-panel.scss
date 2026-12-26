@@ -1,0 +1,106 @@
+// Sección «Unity Panel» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+* Unity Panel *
+***************/
+UnityPanelWidget,
+.unity-panel {
+  background-color: $gris-d5d5d5;
+  color: $fondo-31363d;
+}
+
+UnityPanelWidget:backdrop,
+.unity-panel:backdrop {
+  color: $fondo-1a1d21;
+}
+
+.unity-panel.menuitem,
+.unity-panel .menuitem {
+  border-width: 0 1px;
+  color: $fondo-31363d;
+}
+
+.unity-panel.menubar,
+.unity-panel .menubar {
+  color: $fondo-31363d;
+}
+
+.unity-panel.menu.menubar,
+.unity-panel .menu .menubar {
+  background-color: $gris-d5d5d5;
+  color: $fondo-31363d;
+}
+
+.unity-panel.menubar:backdrop,
+.unity-panel .menubar *:backdrop {
+  color: $texto-inactivo;
+}
+
+.unity-panel.menubar.menuitem,
+.unity-panel.menubar .menuitem {
+  padding: 3px 5px;
+  border-width: 1px;
+  border-style: solid;
+  border: none;
+  background: none;
+  color: $fondo-31363d;
+  box-shadow: none;
+}
+
+.unity-panel.menubar.menuitem:hover,
+.unity-panel.menubar .menuitem:hover {
+  border-radius: 0;
+  background-color: $gris-ebebeb;
+  color: $fondo-31363d;
+  box-shadow: none;
+}
+
+.unity-panel.menubar .menuitem *:hover {
+  color: white;
+  box-shadow: none;
+}
+
+.unity-panel.menubar .menuitem.separator,
+.unity-panel.menubar.menuitem.separator {
+  border: none;
+  color: $borde;
+}
+
+/* Force Quit */
+SheetStyleDialog.unity-force-quit {
+  background-color: $fondo-base;
+}
+
+@keyframes playbackmenuitem_spinner {
+  to {
+    -gtk-icon-transform: rotate(1turn);
+  }
+}
+.menu IdoPlaybackMenuItem.menuitem:active {
+  -gtk-icon-source: -gtk-icontheme("process-working-symbolic");
+  animation: playbackmenuitem_spinner 1s infinite linear;
+  color: $acento;
+}
+
+MsdOsdWindow.background.osd {
+  border-radius: 2px;
+  border: 1px solid $borde;
+  & .progressbar {
+    background-color: $acento;
+    border: none;
+    border-color: $acento;
+    border-radius: 5px;
+  }
+  & .trough {
+    background-color: $borde-07080b-a98;
+    border: none;
+    border-radius: 5px;
+  }
+}

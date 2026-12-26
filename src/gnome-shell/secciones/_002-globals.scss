@@ -1,0 +1,8 @@
+// Sección «GLOBALS» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/* GLOBALS */
+stage {
+  font-size: 10pt;
+  color: $texto;
+}

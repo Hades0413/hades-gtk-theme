@@ -1,0 +1,173 @@
+// Sección «Scrollbars» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+ * Scrollbars *
+ **************/
+scrollbar {
+  background-color: $fondo-171a27;
+  transition: 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+@at-root * {
+  -gtkscrollbar-has-backward-stepper: false;
+  -gtkscrollbar-has-forward-stepper: false;
+@at-root scrollbar.top {
+  border-bottom: 1px solid $borde;
+@at-root scrollbar.bottom {
+  border-top: 1px solid $borde;
+@at-root scrollbar.left {
+  border-right: 1px solid $borde;
+@at-root scrollbar.right {
+  border-left: 1px solid $borde;
+@at-root scrollbar:backdrop {
+  background-color: $fondo-10131b;
+  border-color: $borde-sin-foco;
+  transition: 200ms ease-out;
+@at-root scrollbar slider {
+  min-width: 6px;
+  min-height: 6px;
+  margin: -1px;
+  border: 4px solid transparent;
+  border-radius: 8px;
+  background-clip: padding-box;
+  background-color: $gris-7e818c;
+  &:hover {
+    background-color: $gris-a0a4af;
+  }
+  &:hover:active {
+    background-color: $calido-f7ae41;
+  }
+  &:backdrop {
+    background-color: $fondo-393c47;
+  }
+  &:disabled {
+    background-color: transparent;
+  }
+@at-root scrollbar.fine-tune slider {
+  min-width: 4px;
+  min-height: 4px;
+@at-root scrollbar.fine-tune.horizontal slider {
+  border-width: 5px 4px;
+@at-root scrollbar.fine-tune.vertical slider {
+  border-width: 4px 5px;
+@at-root scrollbar.overlay-indicator:not(.dragging):not(.hovering) {
+  border-color: transparent;
+  opacity: 0.4;
+  background-color: transparent;
+  & slider {
+    margin: 0;
+    min-width: 3px;
+    min-height: 3px;
+    background-color: $texto;
+    border: 1px solid black;
+  }
+  & button {
+    min-width: 5px;
+    min-height: 5px;
+    background-color: $texto;
+    background-clip: padding-box;
+    border-radius: 100%;
+    border: 1px solid black;
+    -gtk-icon-source: none;
+  }
+  &.horizontal slider {
+    margin: 0 2px;
+    min-width: 40px;
+  }
+  &.horizontal button {
+    margin: 1px 2px;
+    min-width: 5px;
+  }
+  &.vertical slider {
+    margin: 2px 0;
+    min-height: 40px;
+  }
+  &.vertical button {
+    margin: 2px 1px;
+    min-height: 5px;
+  }
+@at-root scrollbar.overlay-indicator.dragging,
+scrollbar.overlay-indicator.hovering {
+  opacity: 0.8;
+@at-root scrollbar.horizontal slider {
+  min-width: 40px;
+@at-root scrollbar.vertical slider {
+  min-height: 40px;
+@at-root scrollbar button {
+  padding: 0;
+  min-width: 12px;
+  min-height: 12px;
+  border-style: none;
+  border-radius: 0;
+  transition-property: min-height, min-width, color;
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: $gris-7e818c;
+  &:hover {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $gris-a0a4af;
+  }
+  &:active, &:checked {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $calido-f7ae41;
+  }
+  &:disabled {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $gris-7e818c-a20;
+  }
+  &:backdrop {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $fondo-393c47;
+  }
+  &:backdrop:disabled {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $fondo-393c47-a20;
+  }
+@at-root scrollbar.vertical button.down {
+  -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+@at-root scrollbar.vertical button.up {
+  -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+@at-root scrollbar.horizontal button.down {
+  -gtk-icon-source: -gtk-icontheme("pan-right-symbolic");
+@at-root scrollbar.horizontal button.up {
+  -gtk-icon-source: -gtk-icontheme("pan-left-symbolic");
+}}}}}}}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (20 reglas)
+
+treeview ~ scrollbar.vertical {
+  border-top: 1px solid $borde;
+  margin-top: -1px;
+}

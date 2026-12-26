@@ -1,0 +1,67 @@
+// Sección «Lists» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Lists *
+ *********/
+list,
+listview {
+  color: $texto;
+  background-color: $fondo-base;
+  border-color: $borde;
+  &:backdrop {
+    background-color: $fondo-base-sin-foco;
+    border-color: $borde-sin-foco;
+  }
+  &.horizontal row.separator, &.separators.horizontal > row:not(.separator) {
+    border-left: 1px solid $borde;
+  }
+  &:not(.horizontal) row.separator, &.separators:not(.horizontal) > row:not(.separator) {
+    border-bottom: 1px solid $borde;
+  }
+}
+
+row:hover {
+  transition: none;
+@at-root row:backdrop {
+  transition: 200ms ease-out;
+@at-root row.activatable.has-open-popup,
+row.activatable:hover {
+  background-color: $texto-a5;
+@at-root row.activatable:active {
+  box-shadow: inset 0 2px 2px -2px $negro-a20;
+@at-root row.activatable:backdrop:hover {
+  background-color: transparent;
+@at-root row.activatable:selected:active {
+  box-shadow: inset 0 2px 3px -1px $negro-a50;
+@at-root row.activatable:selected.has-open-popup,
+row.activatable:selected:hover {
+  background-color: $calido-faa80f-a50;
+@at-root row.activatable:selected:backdrop {
+  background-color: $color-c50ed2-a60;
+}}}}}}}} // fin del grupo encadenado con @at-root (8 reglas)
+
+columnview > listview > row {
+  padding: 0;
+  & > cell {
+    padding: 0px 6px;
+  }
+  & > cell:not(:first-child) {
+    border-left: 1px solid transparent;
+  }
+@at-root columnview.column-separators > listview > row > cell {
+  border-left-color: $borde;
+@at-root columnview.data-table > listview > row > cell {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+treeexpander {
+  border-spacing: 4px;
+}

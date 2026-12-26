@@ -1,0 +1,48 @@
+{
+  "descripcion": "Línea base de los CSS de hades/ antes de migrar a SCSS. El CSS que genera `pnpm build` debe coincidir byte a byte con estos sha256.",
+  "reglas": "bloques `selector { … }` (sin contar las at-reglas que los contienen)",
+  "archivos": {
+    "hades/cinnamon/cinnamon-dark.css": {
+      "sha256": "a03b5083dfbc83119123203f6afee82c93f8b1cd038a3a4cf3d982d2f9e0e52f",
+      "lineas": 2116,
+      "reglas": 401,
+      "bytes": 47824
+    },
+    "hades/cinnamon/cinnamon.css": {
+      "sha256": "feea60bf6eb2a8e1b396a5db4ca8559527f828516ad9d6c0524050ea338898b3",
+      "lineas": 2116,
+      "reglas": 401,
+      "bytes": 47819
+    },
+    "hades/gnome-shell/gnome-shell.css": {
+      "sha256": "d5e4b62fb65c5d582c595301d33cc5b1fec71f755382feca3af17c36369345d9",
+      "lineas": 2715,
+      "reglas": 512,
+      "bytes": 53365
+    },
+    "hades/gtk-3.0/gtk-dark.css": {
+      "sha256": "ce3fef152c81df7015fb4080a8a54934b6a44f32de30dba64653d75fece1ab69",
+      "lineas": 9379,
+      "reglas": 1421,
+      "bytes": 242023
+    },
+    "hades/gtk-3.0/gtk.css": {
+      "sha256": "797702b1b10fb56cc33b5dd65359b1d9dd18032d66cce7bc430a02d4f1288b2a",
+      "lineas": 9379,
+      "reglas": 1421,
+      "bytes": 242018
+    },
+    "hades/gtk-4.0/gtk-dark.css": {
+      "sha256": "0f83922d2b71118c64962b1fc54a332afb82bd214b4e499ed56ed092a96430ca",
+      "lineas": 10027,
+      "reglas": 1497,
+      "bytes": 263199
+    },
+    "hades/gtk-4.0/gtk.css": {
+      "sha256": "4375707300eb21626cbbdd8cb4d41ac450f9920e51c0e59166709a14ab8e10d7",
+      "lineas": 10027,
+      "reglas": 1497,
+      "bytes": 263194
+    }
+  }
+}

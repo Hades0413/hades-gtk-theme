@@ -1,0 +1,21 @@
+// Sección «Cards» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*********
+ * Cards *
+ *********/
+.deck {
+  background-color: $borde-07080b;
+}
+
+.card {
+  background-color: $fondo-base;
+  border: none;
+  box-shadow: 0 0 0 1px $negro-a5, 0 3px 3px $negro-a20;
+  transition: all 150ms ease-in-out;
+}
+
+.card.collapsed {
+  background-color: $fondo-0e1018;
+  box-shadow: 0 0 0 1px $negro-a5, 0 1px 2px $negro-a20;
+}

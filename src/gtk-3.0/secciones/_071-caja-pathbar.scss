@@ -1,0 +1,81 @@
+// Sección «Caja pathbar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+* Caja pathbar *
+**************/
+.caja-navigation-window paned,
+.caja-navigation-window .primary-toolbar {
+  background: $borde-0c0e14;
+}
+
+.caja-navigation-window .primary-toolbar button,
+.caja-navigation-window .primary-toolbar button:backdrop,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button),
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root .caja-navigation-window .primary-toolbar button:hover,
+.caja-navigation-window .primary-toolbar button:active,
+.caja-navigation-window .primary-toolbar button:backdrop:active,
+.caja-navigation-window .primary-toolbar button:backdrop:checked,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):hover,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):active,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:active,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:checked {
+  background: $acento;
+  box-shadow: none;
+@at-root .caja-navigation-window .primary-toolbar button:hover,
+.caja-navigation-window .primary-toolbar button:hover label,
+.caja-navigation-window .primary-toolbar button:active,
+.caja-navigation-window .primary-toolbar button:active label,
+.caja-navigation-window .primary-toolbar button:backdrop:active,
+.caja-navigation-window .primary-toolbar button:backdrop:active label,
+.caja-navigation-window .primary-toolbar button:backdrop:checked,
+.caja-navigation-window .primary-toolbar button:backdrop:checked label,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):hover,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):hover label,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):active,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):active label,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:active,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:active label,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:checked,
+.caja-navigation-window .vertical button.image-button.toggle:not(.text-button):backdrop:checked label {
+  color: $texto-seleccion;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.caja-pathbar button {
+  color: $gris-8b8b8b;
+  text-shadow: none;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  margin-top: 7px;
+  margin-bottom: 7px;
+  &:hover {
+    color: $acento;
+  }
+  &:checked {
+    border-radius: 23px;
+    background: linear-gradient(to right, $acento, $color-8500f7);
+    box-shadow: 0px 0px 5px $color-c50ed2-a98;
+    color: white;
+  }
+  &:backdrop:disabled {
+    color: $texto-a20;
+    background-color: transparent;
+    border-radius: 0;
+    text-shadow: none;
+    box-shadow: none;
+  }
+}

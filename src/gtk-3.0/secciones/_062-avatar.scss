@@ -1,0 +1,11 @@
+// Sección «Avatar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*********
+* Avatar *
+*********/
+.avatar {
+  border: 1px solid $negro-a23;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px $blanco-a5, inset 0 1px 0 0 $blanco-a45, inset 0 -1px 0 0 $blanco-a15, 0 1px 3px $negro-a12, 0 1px 2px $negro-a23;
+}

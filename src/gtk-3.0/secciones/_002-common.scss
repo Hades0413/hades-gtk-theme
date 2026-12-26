@@ -1,0 +1,23 @@
+// Sección «Common» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*********
+* Common *
+*********/
+* {
+  padding: 0;
+  -gtktoolbutton-icon-spacing: 4;
+  -gtktextview-error-underline-color: $error;
+  -gtkscrolledwindow-scrollbar-spacing: 0;
+  -gtktoolitemgroup-expander-size: 11;
+  -gtkwidget-text-handle-width: 20;
+  -gtkwidget-text-handle-height: 24;
+  -gtkdialog-button-spacing: 4;
+  -gtkdialog-action-area-border: 0;
+  outline-color: $texto-a30;
+  outline-style: dashed;
+  outline-offset: -3px;
+  outline-width: 1px;
+  -gtk-outline-radius: 2px;
+  -gtk-secondary-caret-color: $acento;
+}

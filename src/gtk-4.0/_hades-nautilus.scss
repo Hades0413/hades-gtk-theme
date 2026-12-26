@@ -1,0 +1,37 @@
+// Reglas añadidas a mano al final de hades/gtk-4.0/gtk.css, después de la línea
+// `sourceMappingURL` del CSS que generó Sass. scripts/build.mjs las compila aparte y las
+// añade tras esa línea, como estaban.
+
+/* ═══════════════════════════════════════════════════════════════════════
+   Nautilus (46): «* { padding: 0 }» de este tema se aplica con prioridad de
+   usuario y anula los rellenos propios de Nautilus (vista de iconos y de lista
+   pegadas a los bordes). Se restauran los valores de Nautilus; sin colores.
+   ═══════════════════════════════════════════════════════════════════════ */
+.nautilus-grid-view gridview {
+  padding: 18px;
+@at-root .nautilus-grid-view #NautilusViewCell,
+.nautilus-list-view #NautilusViewCell {
+  padding: 6px;
+@at-root .nautilus-list-view.compact #NautilusViewCell {
+  padding-top: 3px;
+  padding-bottom: 3px;
+@at-root .nautilus-list-view columnview {
+  padding-left: 24px;
+  padding-right: 24px;
+  & > listview {
+    padding-top: 16px;
+    padding-bottom: 24px;
+  }
+@at-root .nautilus-list-view menubutton.fts-snippet > button {
+  padding: 2px 12px;
+@at-root .nautilus-list-view menubutton.fts-snippet > popover > * {
+  padding: 18px;
+@at-root .floating-bar {
+  padding: 3px;
+@at-root .search-information {
+  padding: 2px;
+@at-root .cutout {
+  padding: 2px;
+@at-root label.encrypted_zip {
+  padding-right: 22px;
+}}}}}}}}}} // fin del grupo encadenado con @at-root (10 reglas)

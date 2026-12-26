@@ -1,0 +1,183 @@
+// Sección «Sidebar» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***********
+ * Sidebar *
+ ***********/
+.sidebar {
+  border-style: none;
+  border-width: 0;
+  background-color: $fondo-171a27;
+  & .frame {
+    border: none;
+  }
+@at-root stacksidebar.sidebar:dir(ltr) list,
+stacksidebar.sidebar.left list,
+stacksidebar.sidebar.left:dir(rtl) list,
+.sidebar:dir(ltr),
+.sidebar.left,
+.sidebar.left:dir(rtl) {
+  border-right: none;
+  border-left-style: none;
+@at-root stacksidebar.sidebar:dir(rtl) list .sidebar:dir(rtl),
+stacksidebar.sidebar.right list .sidebar:dir(rtl),
+.sidebar.right {
+  border-left: 1px solid $borde;
+  border-right-style: none;
+@at-root .sidebar:backdrop {
+  background-color: $fondo-base;
+  border-color: $borde-sin-foco;
+@at-root .sidebar row {
+  padding: 8px 12px;
+  transition: all 0.12s ease-in;
+  & label {
+    color: $gris-98abb2;
+  }
+  &:selected {
+    color: $texto-seleccion;
+  }
+  &:selected:backdrop {
+    color: $texto-seleccion-a50;
+    background: $color-c50ed2-a60;
+  }
+  &:selected:backdrop label {
+    color: $texto-seleccion;
+  }
+  &:selected label {
+    color: $texto-seleccion;
+  }
+@at-root .sidebar.source-list {
+  background: $fondo;
+  padding: 4px 0px;
+@at-root .sidebar.source-list.view,
+iconview.sidebar.source-list {
+  transition: all 0.12s ease-in;
+  &:selected {
+    background-color: $acento;
+    color: $texto-seleccion;
+  }
+  &:selected:active {
+    box-shadow: inset 0 2px 3px -1px $negro-a50;
+  }
+@at-root .sidebar.source-list.view:selected.has-open-popup,
+iconview.sidebar.source-list:selected.has-open-popup,
+.sidebar.source-list.view:selected:hover,
+iconview.sidebar.source-list:selected:hover {
+  background-color: $calido-faa80f-a60;
+@at-root .sidebar.source-list.view:selected:backdrop,
+iconview.sidebar.source-list:selected:backdrop {
+  background-color: $color-c50ed2-a60;
+@at-root .sidebar.source-list.view:hover,
+iconview.sidebar.source-list:hover,
+.sidebar.source-list.view iconview.source-list:hover,
+iconview.sidebar.source-list iconview.source-list:hover {
+  background-color: $negro-a13;
+@at-root paned .sidebar.left,
+paned .sidebar.right,
+paned .sidebar.left:dir(rtl),
+paned .sidebar:dir(rtl),
+paned .sidebar:dir(ltr),
+paned .sidebar {
+  border-style: none;
+  border-color: $borde;
+}}}}}}}}}}} // fin del grupo encadenado con @at-root (11 reglas)
+
+stacksidebar row {
+  padding: 10px 4px;
+  & > label {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  &.needs-attention > label {
+    background-size: 6px 6px, 0 0;
+  }
+}
+
+/*******************************************************************/
+/*                  PLACESSIDEBAR                                  */
+/*******************************************************************/
+/*--*/
+placessidebar.sidebar,
+.nautilus-window .navigation-sidebar {
+  background-color: transparent;
+  background-image: linear-gradient(to right, $fondo-171e27 40px, $fondo 35px, $fondo 36px, $fondo 36px, $fondo 99%, $fondo 100%);
+  & row.sidebar-row {
+    margin: 0;
+    border-radius: 0;
+    padding: 2px 11px;
+  }
+  & row.sidebar-row label {
+    color: $texto;
+    padding-left: 8px;
+  }
+  & row.sidebar-row.sidebar-row .sidebar-icon {
+    margin-left: -14px;
+    margin-right: 12px;
+    padding-left: 14px;
+    padding-right: 12px;
+    color: $gris-9ecfa2;
+  }
+  & row.sidebar-row:hover {
+    transition: all 300ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    color: $negro-a76;
+    background-color: transparent;
+    /*rgba(65,67,75,0.4); */
+    background-image: linear-gradient(to right, $fondo-1b232d 40px, $fondo-202435 40px, $fondo-202435 97%);
+  }
+  & row.sidebar-row:selected {
+    color: $blanco-a93_8;
+    background-color: transparent;
+    background-image: linear-gradient(to right, $acento 40px, $fondo-41434b-a0 36px, $fondo-41434b-a0 97%);
+  }
+  & row.sidebar-row:selected label {
+    color: $acento;
+  }
+  & row.sidebar-row:selected:backdrop {
+    color: $texto-seleccion-a50;
+    background-color: transparent;
+    background-image: linear-gradient(to right, $color-c50ed2-a60 40px, $fondo-41434b-a0 36px, $fondo-41434b-a0 97%);
+  }
+  & row.sidebar-row:selected:backdrop label {
+    color: $color-c50ed2-a60;
+  }
+  & row.sidebar-row:selected:backdrop .sidebar-icon {
+    color: $texto-seleccion-a50;
+    -gtk-icon-shadow: 0 1px $texto-seleccion-a30;
+  }
+  & row.sidebar-row:selected .sidebar-icon {
+    -gtk-icon-shadow: 0 1px $blanco-a80;
+    color: inherit;
+  }
+  & row.sidebar-row.sidebar-new-bookmark-row, & row.sidebar-row.sidebar-new-bookmark-row label, & row.sidebar-row.sidebar-new-bookmark-row .sidebar-icon {
+    color: $calido-f9dc5c;
+  }
+  & row.sidebar-row:drop(active):not(:disabled) {
+    box-shadow: inset 0 1px $color-71f79f, inset 0 -1px $color-71f79f;
+  }
+  & row.sidebar-row:drop(active):not(:disabled), & row.sidebar-row:drop(active):not(:disabled) label, & row.sidebar-row:drop(active):not(:disabled) image {
+    color: $color-71f79f;
+  }
+  & row.sidebar-row:drop(active):not(:disabled):selected {
+    background: $color-71f79f;
+  }
+  & row.sidebar-row:drop(active):not(:disabled):selected, & row.sidebar-row:drop(active):not(:disabled):selected label, & row.sidebar-row:drop(active):not(:disabled):selected image {
+    color: $texto-seleccion;
+  }
+  & list {
+    background-color: transparent;
+  }
+  & list:backdrop {
+    background-color: transparent;
+  }
+}
+
+.bottom-bar button {
+  background-color: $fondo;
+  border-radius: 0px;
+}

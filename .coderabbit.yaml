@@ -20,28 +20,47 @@ reviews:
       - main
 
   path_filters:
+    # CSS generado por `pnpm build` desde src/ (se revisan las fuentes SCSS, no el resultado)
+    - "!hades/**/*.css"
+    - "!pnpm-lock.yaml"
     - "!**/*.png"
     - "!**/*.svg"
     - "!**/thumbnail.png"
 
   path_instructions:
-    - path: "hades/gnome-shell/**/*.css"
+    - path: "src/**/*.scss"
+      instructions: |
+        Fuentes SCSS del tema (Dart Sass). El CSS de hades/ se genera con `pnpm build` y debe
+        salir idéntico byte a byte al versionado (lo comprueba la CI): todo cambio en src/ debe ir
+        con su CSS regenerado. Colores solo como variables de src/_palette.scss, sin literales
+        sueltos. No reordenar reglas ni secciones (en CSS el orden importa). Las construcciones de
+        GTK/St que Sass evaluaría (@nombre, alpha(), mix()…) van escapadas como cadena #{"…"}.
+        Los `@at-root` encadenados y los `&` reproducen el agrupado sin líneas en blanco del CSS
+        original: no son un error de estilo.
+    - path: "src/gnome-shell/**/*.scss"
       instructions: |
         Hoja de estilos de GNOME Shell (St/Clutter, no CSS web): solo propiedades que St
         soporta. El tema se usa en GNOME 46; los selectores deben existir en esa versión.
         Cambios de estructura (márgenes, formas) sin alterar la paleta salvo que el PR lo diga.
-    - path: "hades/gtk-{3.0,4.0}/**/*.css"
+    - path: "src/gtk-{3.0,4.0}/**/*.scss"
       instructions: |
-        CSS de GTK 3 / GTK 4 (libadwaita). Mantener sincronizadas las variantes gtk.css y
-        gtk-dark.css cuando el cambio aplique a ambas. Sin rutas absolutas a assets.
-    - path: "hades/{gtk-2.0,metacity-1,xfwm4,cinnamon}/**"
+        CSS de GTK 3 / GTK 4 (libadwaita). gtk.css y gtk-dark.css se generan de la misma fuente.
+        Sin rutas absolutas a assets.
+    - path: "{src/cinnamon/**,hades/{gtk-2.0,metacity-1,xfwm4,cinnamon}/**}"
       instructions: "Componentes heredados de Sweet: cambios mínimos y referencias a assets que existan."
     - path: "{install.sh,scripts/**/*.sh}"
       instructions: |
         Bash con `set -euo pipefail`, variables entre comillas, sin sudo, instalación solo en
         el directorio del usuario y idempotente.
     - path: "scripts/**/*.py"
-      instructions: "Validador del tema: solo biblioteca estándar, mensajes claros y código de salida distinto de 0 si falla."
+      instructions: |
+        Scripts del tema (validador, comparar-css, medir-carga): solo biblioteca estándar
+        (medir-carga.py usa además PyGObject del sistema), mensajes claros y código de salida
+        distinto de 0 si falla.
+    - path: "scripts/**/*.mjs"
+      instructions: |
+        Compilación con Dart Sass y Prettier fijados en package.json (pnpm, nunca npm). Cualquier
+        cambio debe seguir generando hades/ idéntico byte a byte a la línea base.
     - path: "**/*.md"
       instructions: "Documentación en español. Si cambia el tema, actualizar CHANGELOG.md (sección «Sin publicar»)."
     - path: ".github/workflows/**"

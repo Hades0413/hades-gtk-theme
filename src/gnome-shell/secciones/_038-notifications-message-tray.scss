@@ -1,0 +1,175 @@
+// Sección «NOTIFICATIONS & MESSAGE TRAY» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* NOTIFICATIONS & MESSAGE TRAY */
+.url-highlighter {
+  link-color: $calido-f7ae41;
+}
+
+.notification-banner {
+  font-size: 11pt;
+  width: 34em;
+  margin: 5px;
+  border-radius: 3px;
+  color: white;
+  background-color: $fondo-base;
+  border: 1px solid $fondo-12151e;
+  box-shadow: 0 1px 4px black;
+  &:hover {
+    background-color: $fondo-base-a96;
+  }
+  &:focus {
+    background-color: $fondo-base-a96;
+  }
+  & * {
+    color: $texto;
+  }
+  & .notification-icon {
+    padding: 5px;
+  }
+  & .notification-content {
+    padding: 5px;
+    spacing: 5px;
+  }
+  & .secondary-icon {
+    icon-size: 1.09em;
+  }
+  & .notification-actions {
+    background-color: $fondo-141722;
+    padding-top: 2px;
+    spacing: 1px;
+  }
+  & .notification-button {
+    padding: 5px;
+    background-color: $fondo-base-a90;
+    box-shadow: none;
+    border: none;
+  }
+  & .notification-button:first-child {
+    border-radius: 0 0 0 3px;
+  }
+  & .notification-button:last-child {
+    border-radius: 0 0 3px 0;
+  }
+  & .notification-button:hover, & .notification-buttonfocus {
+    background-color: $fondo-141722;
+    color: $acento;
+  }
+}
+
+.summary-source-counter {
+  font-size: 10pt;
+  font-weight: bold;
+  height: 1.6em;
+  width: 1.6em;
+  -shell-counter-overlap-x: 3px;
+  -shell-counter-overlap-y: 3px;
+  background-color: $acento;
+  color: $gris-f7f7f7;
+  border: 2px solid $texto;
+  box-shadow: 0 2px 2px $negro-a50;
+  border-radius: 0.9em;
+}
+
+.secondary-icon {
+  icon-size: 1.09em;
+}
+
+.chat-body {
+  spacing: 5px;
+}
+
+.chat-response {
+  margin: 5px;
+}
+
+.chat-log-message {
+  color: $gris-a6acbb;
+}
+
+.chat-new-group {
+  padding-top: 1em;
+}
+
+.chat-received {
+  padding-left: 4px;
+  &:rtl {
+    padding-left: 0px;
+    padding-right: 4px;
+  }
+}
+
+.chat-sent {
+  padding-left: 18pt;
+  color: $gris-989fb0;
+  &:rtl {
+    padding-left: 0;
+    padding-right: 18pt;
+  }
+}
+
+.chat-meta-message {
+  padding-left: 4px;
+  font-size: 9pt;
+  font-weight: bold;
+  color: $gris-8991a5;
+  &:rtl {
+    padding-left: 0;
+    padding-right: 4px;
+  }
+}
+
+.hotplug-transient-box {
+  spacing: 6px;
+  padding: 2px 72px 2px 12px;
+}
+
+.hotplug-notification-item {
+  padding: 2px 10px;
+  &:focus {
+    padding: 1px 71px 1px 11px;
+  }
+}
+
+.hotplug-notification-item-icon {
+  icon-size: 24px;
+  padding: 2px 5px;
+}
+
+.hotplug-resident-box {
+  spacing: 8px;
+}
+
+.hotplug-resident-mount {
+  spacing: 8px;
+  border-radius: 4px;
+  &:hover {
+    background-color: $fondo-base-a30;
+  }
+}
+
+.hotplug-resident-mount-label {
+  color: inherit;
+  padding-left: 6px;
+}
+
+.hotplug-resident-mount-icon {
+  icon-size: 24px;
+  padding-left: 6px;
+}
+
+.hotplug-resident-eject-icon {
+  icon-size: 16px;
+}
+
+.hotplug-resident-eject-button {
+  padding: 7px;
+  border-radius: 5px;
+  color: pink;
+}

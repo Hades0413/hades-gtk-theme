@@ -1,0 +1,12 @@
+// Sección «Gedit» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*********
+ * Gedit *
+ *********/
+.gedit-search-slider {
+  padding: 4px;
+  border-radius: 0 0 3px 3px;
+  border: 0;
+  background-color: $fondo;
+}

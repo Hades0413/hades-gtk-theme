@@ -1,0 +1,342 @@
+// Sección «Header bars» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***************
+ * Header bars *
+ ***************/
+.titlebar:not(headerbar),
+.titlebar,
+headerbar {
+  padding: 0px 13px;
+  min-height: 34px;
+  background: $borde-0c0e14;
+  color: $texto;
+  border-radius: 0;
+@at-root .titlebar:backdrop,
+headerbar:backdrop {
+  border-color: $borde-sin-foco;
+  transition: 200ms ease-out;
+@at-root .titlebar .title,
+headerbar .title {
+  font-weight: bold;
+  padding-left: 12px;
+  padding-right: 12px;
+@at-root .titlebar .subtitle,
+headerbar .subtitle {
+  font-size: smaller;
+  padding-left: 12px;
+  padding-right: 12px;
+@at-root .titlebar entry,
+headerbar entry {
+  min-height: 24px;
+@at-root .titlebar button,
+headerbar button {
+  color: $gris-8b8b8b;
+  text-shadow: none;
+  box-shadow: none;
+  background: transparent;
+  border: none;
+  min-height: 14px;
+  margin-top: 5px;
+  margin-bottom: 5px;
+  box-shadow: none;
+  &.image-button {
+    padding: 3px 4px;
+  }
+  &.suggested-action {
+    box-shadow: none;
+    border: none;
+    background-image: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+  }
+  &.suggested-action:disabled, &.suggested-action:disabled:backdrop, &.suggested-action:backdrop {
+    border: none;
+    background-image: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+  }
+  &.suggested-action:disabled:hover, &.suggested-action:disabled:active, &.suggested-action:disabled:checked, &.suggested-action:disabled:backdrop:hover, &.suggested-action:disabled:backdrop:active, &.suggested-action:disabled:backdrop:checked, &.suggested-action:backdrop:hover, &.suggested-action:backdrop:active, &.suggested-action:backdrop:checked {
+    border: none;
+    background-image: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+  }
+  &.appmenu {
+    background: transparent;
+  }
+  &.appmenu:backdrop {
+    background: transparent;
+  }
+  &:hover, &:active, &:checked {
+    background-color: transparent;
+    color: $acento;
+    box-shadow: none;
+    border: none;
+  }
+  &:backdrop, &:disabled, &:backdrop:disabled {
+    color: $texto-a20;
+    background-color: transparent;
+    border-radius: 0;
+    text-shadow: none;
+    box-shadow: none;
+    border: none;
+  }
+  &:backdrop:hover, &:backdrop:active, &:backdrop:checked {
+    background-color: transparent;
+    color: $acento;
+    box-shadow: none;
+  }
+  &:backdrop:hover label, &:backdrop:active label, &:backdrop:checked label {
+    color: $acento;
+  }
+  &.suggested-action {
+    font-weight: bold;
+    min-height: 24px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-weight: normal;
+    color: white;
+    background-color: $fondo-202435;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  &.suggested-action:hover {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &.suggested-action:active {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &.suggested-action:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &.suggested-action:disabled label {
+    color: $blanco-a50;
+  }
+  &.suggested-action:backdrop {
+    color: $blanco-a40;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+    border-radius: 3px;
+  }
+  &.suggested-action:backdrop:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &.destructive-action {
+    font-weight: bold;
+    min-height: 24px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    border-radius: 4px;
+    font-weight: normal;
+    color: white;
+    background-color: $fondo-202435;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  &.destructive-action:hover {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &.destructive-action:active {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &.destructive-action:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &.destructive-action:disabled label {
+    color: $blanco-a50;
+  }
+  &.destructive-action:backdrop {
+    color: $blanco-a40;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+    border-radius: 3px;
+  }
+  &.destructive-action:backdrop:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &.titlebutton {
+    color: transparent;
+    box-shadow: none;
+    border: none;
+    background-color: transparent;
+    background-image: none;
+    background-repeat: no-repeat;
+  }
+  &.titlebutton:hover, &.titlebutton:active, &.titlebutton:checked, &.titlebutton:backdrop, &.titlebutton:backdrop:hover, &.titlebutton * {
+    color: transparent;
+    box-shadow: none;
+    background-color: transparent;
+  }
+@at-root .titlebar .linked > button,
+.titlebar headerbar .linked > button,
+.titlebar .linked > button:active,
+.titlebar .linked > button:checked,
+.titlebar .linked > button:hover,
+.titlebar .linked > button:backdrop,
+headerbar .titlebar .linked > button,
+.titlebar headerbar .linked > button,
+headerbar .linked > button,
+headerbar .titlebar .linked > button:active,
+.titlebar headerbar .linked > button:active,
+headerbar .linked > button:active,
+headerbar .titlebar .linked > button:checked,
+.titlebar headerbar .linked > button:checked,
+headerbar .linked > button:checked,
+headerbar .titlebar .linked > button:hover,
+.titlebar headerbar .linked > button:hover,
+headerbar .titlebar .linked > button:backdrop,
+.titlebar headerbar .linked > button:backdrop,
+headerbar .linked > button:hover,
+headerbar .linked > button:backdrop {
+  border-radius: 23px;
+  border-right-style: none;
+  border: none;
+  box-shadow: none;
+  margin: 10px 0px;
+  min-height: 20px;
+  transition: all 0.1s ease-in;
+@at-root .titlebar .linked > button:only-child,
+.titlebar headerbar .linked > button:only-child,
+headerbar .titlebar .linked > button:only-child,
+headerbar .linked > button:only-child {
+  border-radius: 13px;
+  border-style: none;
+@at-root .titlebar .linked > button:active,
+headerbar .linked > button:active {
+  background: linear-gradient(to right, $acento, $color-8500f7);
+  color: snow;
+@at-root .titlebar .linked > button:checked,
+headerbar .linked > button:checked {
+  border-radius: 23px;
+  background: linear-gradient(to right, $acento, $color-8500f7);
+  box-shadow: 0px 0px 5px $color-c50ed2-a98;
+  color: snow;
+  &:backdrop {
+    color: $gris-ffe6e6;
+  }
+  &:backdrop label {
+    color: $gris-ffe6e6;
+  }
+@at-root .selection-mode.titlebar button:backdrop.flat:active,
+.selection-mode.titlebar button:backdrop.flat:checked,
+.selection-mode.titlebar button:backdrop:active,
+.selection-mode.titlebar button:backdrop:checked,
+headerbar.selection-mode button:backdrop.flat:active,
+headerbar.selection-mode button:backdrop.flat:checked,
+headerbar.selection-mode button:backdrop:active,
+headerbar.selection-mode button:backdrop:checked {
+  border-color: $color-f34f4d;
+  & label {
+    color: $color-c50ed2-a60;
+  }
+@at-root .tiled .titlebar,
+.maximized .titlebar,
+.tiled headerbar.titlebar,
+.maximized headerbar.titlebar {
+  box-shadow: inset 0 -1px $negro-a10;
+@at-root .tiled .titlebar:backdrop,
+.tiled .titlebar,
+.maximized .titlebar:backdrop,
+.maximized .titlebar,
+.tiled headerbar:backdrop,
+.tiled headerbar,
+.maximized headerbar:backdrop,
+.maximized headerbar {
+  border-radius: 0;
+@at-root .default-decoration.titlebar,
+headerbar.default-decoration {
+  padding: 5px 4px;
+  min-height: 20px;
+  & button.titlebutton {
+    min-height: 20px;
+    min-width: 20px;
+    margin: 0;
+    padding: 0;
+  }
+}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (14 reglas)
+
+headerbar entry,
+headerbar spinbutton,
+headerbar separator {
+  margin-top: 5px;
+  margin-bottom: 5px;
+@at-root headerbar switch {
+  margin-top: 10px;
+  margin-bottom: 10px;
+@at-root headerbar separator {
+  background: transparent;
+@at-root headerbar viewswitcher > box.horizontal > button.radio,
+headerbar switcher > box.horizontal > button.radio {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  & image {
+    margin-left: 7px;
+  }
+  & label {
+    margin-right: 7px;
+  }
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.background:not(.tiled):not(.maximized) .titlebar {
+  box-shadow: inset 0 1px $blanco-a10, inset 0 -1px $negro-a10;
+@at-root .background:not(.tiled):not(.maximized) .titlebar:backdrop,
+.background:not(.tiled):not(.maximized) .titlebar {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+window:not(.tiled):not(.maximized) separator:first-child + headerbar:backdrop,
+window:not(.tiled):not(.maximized) separator:first-child + headerbar,
+window:not(.tiled):not(.maximized) headerbar:first-child:backdrop,
+window:not(.tiled):not(.maximized) headerbar:first-child {
+  border-top-left-radius: 4px;
+@at-root window:not(.tiled):not(.maximized) headerbar:last-child:backdrop,
+window:not(.tiled):not(.maximized) headerbar:last-child {
+  border-top-right-radius: 4px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+window {
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+}
+
+window.csd > .titlebar:not(headerbar) {
+  padding: 0;
+  background-color: transparent;
+  background-image: none;
+  border-style: none;
+  border-color: transparent;
+  box-shadow: none;
+@at-root .titlebar:not(headerbar) > separator,
+.titlebar:not(headerbar) > separator:backdrop {
+  background: $borde-0c0e14;
+}} // fin del grupo encadenado con @at-root (2 reglas)
