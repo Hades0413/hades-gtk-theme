@@ -187,7 +187,10 @@ def criterio_1(a: bytes, b: bytes) -> tuple[bool, str]:
         detalle = f"uno es prefijo del otro (fin de archivo en el byte {limite + 1})"
     else:
         detalle = f"primer byte distinto: {pos + 1}, línea {linea}"
-    return False, f"DISTINTO: sha256 {ha} ≠ {hb}; {detalle}; tamaños {len(a)} y {len(b)} bytes"
+    return (
+        False,
+        f"DISTINTO: sha256 {ha} ≠ {hb}; {detalle}; tamaños {len(a)} y {len(b)} bytes",
+    )
 
 
 def _lineas_normalizadas(texto: str) -> list[tuple[int, str]]:
@@ -227,7 +230,9 @@ def criterio_3(a: str, b: str) -> tuple[bool, list[str]]:
     rb, sb = analizar_css(b)
     salida: list[str] = []
     if sa != sb:
-        for linea in difflib.unified_diff(sa, sb, "original", "generado", lineterm="", n=0):
+        for linea in difflib.unified_diff(
+            sa, sb, "original", "generado", lineterm="", n=0
+        ):
             salida.append(f"  sentencias: {linea}")
     ka = [(r.clave, tuple(r.declaraciones)) for r in ra]
     kb = [(r.clave, tuple(r.declaraciones)) for r in rb]
@@ -237,7 +242,9 @@ def criterio_3(a: str, b: str) -> tuple[bool, list[str]]:
             continue
         for k in range(i1, i2):
             r = ra[k]
-            salida.append(f"  regla falta/cambia (original línea {r.linea}): {r.clave[:120]}")
+            salida.append(
+                f"  regla falta/cambia (original línea {r.linea}): {r.clave[:120]}"
+            )
             if op == "replace" and j1 + (k - i1) < j2:
                 otra = rb[j1 + (k - i1)]
                 for linea in difflib.unified_diff(
@@ -247,7 +254,9 @@ def criterio_3(a: str, b: str) -> tuple[bool, list[str]]:
                         salida.append(f"      {linea}")
         for k in range(j1, j2):
             r = rb[k]
-            salida.append(f"  regla sobra/cambia (generado línea {r.linea}): {r.clave[:120]}")
+            salida.append(
+                f"  regla sobra/cambia (generado línea {r.linea}): {r.clave[:120]}"
+            )
     if len(ra) != len(rb):
         salida.append(f"  número de reglas: original {len(ra)}, generado {len(rb)}")
     return not salida, salida
@@ -275,7 +284,9 @@ def comparar(original: Path, generado: Path, criterio_aceptado: int) -> bool:
     ta, tb = a.decode("utf-8"), b.decode("utf-8")
     ok2, dif2 = criterio_2(ta, tb)
     estado2 = "idéntico" if ok2 else f"DISTINTO ({len(dif2)} líneas)"
-    print(f"  criterio 2 (línea a línea, sin espacios finales ni líneas en blanco): {estado2}")
+    print(
+        f"  criterio 2 (línea a línea, sin espacios finales ni líneas en blanco): {estado2}"
+    )
     _imprimir_limitado(dif2)
     ok3, dif3 = criterio_3(ta, tb)
     print(f"  criterio 3 (regla a regla): {'idéntico' if ok3 else 'DISTINTO'}")
@@ -310,7 +321,9 @@ def generar_linea_base(destino: Path) -> int:
         "reglas": "bloques `selector { … }` (sin contar las at-reglas que los contienen)",
         "archivos": archivos,
     }
-    destino.write_text(json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    destino.write_text(
+        json.dumps(datos, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
     print(f"Línea base guardada en {destino} ({len(archivos)} archivos)")
     return 0
 
@@ -334,10 +347,12 @@ def comprobar_linea_base(origen: Path) -> int:
             fallos += 1
             print(f"✗ {ruta}: " + "; ".join(diferencias))
         else:
-            print(f"✓ {ruta}: idéntico byte a byte ({h.lineas} líneas, {h.reglas} reglas)")
-    sobrantes = {
-        p.relative_to(RAIZ).as_posix() for p in css_del_tema(TEMA)
-    } - set(datos["archivos"])
+            print(
+                f"✓ {ruta}: idéntico byte a byte ({h.lineas} líneas, {h.reglas} reglas)"
+            )
+    sobrantes = {p.relative_to(RAIZ).as_posix() for p in css_del_tema(TEMA)} - set(
+        datos["archivos"]
+    )
     for ruta in sorted(sobrantes):
         print(f"✗ {ruta}: no está en la línea base")
         fallos += 1
@@ -355,9 +370,13 @@ def comprobar_linea_base(origen: Path) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p = argparse.ArgumentParser(
+        description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
+    )
     p.add_argument("archivos", nargs="*", type=Path, help="ORIGINAL GENERADO")
-    p.add_argument("--directorios", nargs=2, type=Path, metavar=("ORIGINAL", "GENERADO"))
+    p.add_argument(
+        "--directorios", nargs=2, type=Path, metavar=("ORIGINAL", "GENERADO")
+    )
     p.add_argument("--linea-base", type=Path, metavar="JSON")
     p.add_argument("--generar-linea-base", type=Path, metavar="JSON")
     p.add_argument(

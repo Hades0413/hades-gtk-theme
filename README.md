@@ -141,11 +141,45 @@ releen los archivos; las apps GTK 4 / libadwaita hay que cerrarlas y abrirlas.
   `url()` / `@import` de los CSS de GTK 3 y GTK 4 apunte a un archivo existente.
   Las referencias rotas heredadas de Sweet-Dark están listadas en
   `scripts/known-missing-refs.txt`.
-- La CI ejecuta esa validación, prueba `install.sh`, lo analiza con ShellCheck y
+- La CI ejecuta esa validación, prueba `install.sh`, compila el SCSS y comprueba que el
+  CSS versionado coincide con el generado y con la línea base, lo analiza con ShellCheck y
   busca secretos con Gitleaks.
 - Al publicar una etiqueta `vX.Y.Z` (que debe existir en `CHANGELOG.md`), el
   workflow de release genera `hades-gtk-theme.tar.xz` y `SHA256SUMS` y los
   adjunta a la release de GitHub.
+
+### Desarrollo con SCSS
+
+Los CSS de GTK 3, GTK 4, GNOME Shell y Cinnamon se generan desde las fuentes SCSS de
+[`src/`](src); **no edites a mano los `.css` de `hades/`**. El CSS generado se sigue
+versionando en `hades/`, así que el enlace de desarrollo y la release no cambian.
+
+```bash
+mise exec -- pnpm install     # una vez: Dart Sass y Prettier, versiones fijadas
+# edita src/… (colores en src/_palette.scss)
+mise exec -- pnpm build       # src/ → hades/
+scripts/recargar.sh           # para verlo en el escritorio
+mise exec -- pnpm check       # compila aparte y compara con hades/ y con la línea base
+```
+
+| Fuente | Genera |
+| ------ | ------ |
+| `src/_palette.scss` | todos los colores del tema, uno por variable |
+| `src/gtk-3.0/gtk.scss` + `secciones/` | `hades/gtk-3.0/gtk.css` y `gtk-dark.css` |
+| `src/gtk-4.0/gtk.scss` + `secciones/` + `_hades-nautilus.scss` | `hades/gtk-4.0/gtk.css` y `gtk-dark.css` |
+| `src/gnome-shell/gnome-shell.scss` + `secciones/` + `_hades-ajustes-rapidos.scss` | `hades/gnome-shell/gnome-shell.css` |
+| `src/cinnamon/cinnamon.scss` + `secciones/` | `hades/cinnamon/cinnamon.css` y `cinnamon-dark.css` |
+
+- Cada parcial de `secciones/` es una sección del CSS, en el mismo orden: en CSS el orden
+  importa, no lo cambies.
+- `scripts/build.mjs` compila con Dart Sass y pasa el resultado por Prettier 2.8.8 (el CSS
+  original tenía ese formato). Detalles de la migración en
+  [`docs/migracion-scss.md`](docs/migracion-scss.md).
+- `scripts/comparar-css.py` compara dos CSS byte a byte, línea a línea y regla a regla.
+- `mise exec -- pnpm bench` mide el tiempo de carga del CSS de GTK 3 y GTK 4
+  (`scripts/medir-carga.py`, con el Python del sistema y PyGObject).
+- Si cambias el aspecto a propósito, regenera la línea base:
+  `python3 scripts/comparar-css.py --generar-linea-base scripts/scss-linea-base.json`.
 
 ## Créditos
 

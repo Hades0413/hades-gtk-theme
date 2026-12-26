@@ -7,6 +7,20 @@ y este proyecto se adhiere al [Versionado Semántico](https://semver.org/lang/es
 
 ## [Unreleased]
 
+### Cambiado
+- El CSS de GTK 3, GTK 4, GNOME Shell y Cinnamon se genera desde fuentes SCSS en `src/`
+  (`pnpm build`, con Dart Sass y Prettier fijados): una paleta con los 421 colores del tema
+  y un parcial por sección. El CSS generado es **idéntico byte a byte** al anterior, así que
+  el aspecto no cambia. Se sigue versionando en `hades/`. Detalles en
+  `docs/migracion-scss.md`.
+
+### Añadido
+- `scripts/comparar-css.py`: compara dos CSS byte a byte, línea a línea y regla a regla, y
+  comprueba `hades/` contra la línea base (`scripts/scss-linea-base.json`).
+- `scripts/medir-carga.py` (`pnpm bench`): tiempo de análisis del CSS de GTK 3 y GTK 4.
+- CI: job «Compilar SCSS y comprobar», que falla si el CSS versionado no coincide con el
+  que generan las fuentes o con la línea base.
+
 ### Corregido
 - GNOME Shell: el menú de ajustes rápidos (GNOME 43+) no tenía margen a los lados
   porque heredaba `padding: 15px 0` de los menús; ahora tiene 18 px como en GNOME 46.
