@@ -4,8 +4,8 @@
 [![Release](https://img.shields.io/github/v/release/Hades0413/hades-gtk-theme?label=release)](https://github.com/Hades0413/hades-gtk-theme/releases/latest)
 [![Licencia: GPL-3.0](https://img.shields.io/badge/licencia-GPL--3.0-blue.svg)](hades/LICENSE)
 
-Tema GTK oscuro y personal llamado **hades**, basado en
-[Sweet-Dark](https://github.com/EliverLara/Sweet) de Eliver Lara.
+Tema GTK oscuro y personal **hades**, creado y mantenido por
+[Hades0413](https://github.com/Hades0413).
 
 ## Contenido
 
@@ -139,7 +139,7 @@ releen los archivos; las apps GTK 4 / libadwaita hay que cerrarlas y abrirlas.
 
 - `scripts/validate_theme.py` verifica la estructura del tema y que cada
   `url()` / `@import` de los CSS de GTK 3 y GTK 4 apunte a un archivo existente.
-  Las referencias rotas heredadas de Sweet-Dark están listadas en
+  Las referencias rotas conocidas están listadas en
   `scripts/known-missing-refs.txt`.
 - La CI ejecuta esa validación, prueba `install.sh`, compila el SCSS y comprueba que el
   CSS versionado coincide con el generado y con la línea base, lo analiza con ShellCheck y
@@ -181,14 +181,10 @@ mise exec -- pnpm check       # compila aparte y compara con hades/ y con la lí
 - Si cambias el aspecto a propósito, regenera la línea base:
   `python3 scripts/comparar-css.py --generar-linea-base scripts/scss-linea-base.json`.
 
-## Créditos
+## Créditos y licencia
 
-Este tema es un trabajo derivado de **[Sweet](https://github.com/EliverLara/Sweet)**
-(variante Sweet-Dark), creado por [Eliver Lara](https://github.com/EliverLara)
-y distribuido bajo la licencia GPL-3.0. Todo el mérito del diseño original es
-de su autor y de los contribuidores de Sweet.
+© Hades0413. Distribuido bajo la licencia **GNU General Public License v3.0**; consulta
+[`hades/LICENSE`](hades/LICENSE).
 
-## Licencia
-
-Distribuido bajo la licencia **GNU General Public License v3.0**, igual que el
-proyecto original. Consulta el archivo [`hades/LICENSE`](hades/LICENSE).
+Deriva de [Sweet](https://github.com/EliverLara/Sweet) de Eliver Lara (GPL-3.0), modificado
+por Hades0413.
