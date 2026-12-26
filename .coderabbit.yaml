@@ -1,0 +1,65 @@
+# Revisión automática de CodeRabbit (https://docs.coderabbit.ai/reference/configuration).
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: es-ES
+tone_instructions: "Directo y técnico, en español neutro. Explica el porqué y propone el cambio concreto."
+
+reviews:
+  profile: chill
+  request_changes_workflow: false
+  high_level_summary: true
+  poem: false
+  review_status: true
+  collapse_walkthrough: true
+  sequence_diagrams: false
+  in_progress_fortune: false
+
+  auto_review:
+    enabled: true
+    drafts: false
+    base_branches:
+      - main
+
+  path_filters:
+    - "!**/*.png"
+    - "!**/*.svg"
+    - "!**/thumbnail.png"
+
+  path_instructions:
+    - path: "hades/gnome-shell/**/*.css"
+      instructions: |
+        Hoja de estilos de GNOME Shell (St/Clutter, no CSS web): solo propiedades que St
+        soporta. El tema se usa en GNOME 46; los selectores deben existir en esa versión.
+        Cambios de estructura (márgenes, formas) sin alterar la paleta salvo que el PR lo diga.
+    - path: "hades/gtk-{3.0,4.0}/**/*.css"
+      instructions: |
+        CSS de GTK 3 / GTK 4 (libadwaita). Mantener sincronizadas las variantes gtk.css y
+        gtk-dark.css cuando el cambio aplique a ambas. Sin rutas absolutas a assets.
+    - path: "hades/{gtk-2.0,metacity-1,xfwm4,cinnamon}/**"
+      instructions: "Componentes heredados de Sweet: cambios mínimos y referencias a assets que existan."
+    - path: "{install.sh,scripts/**/*.sh}"
+      instructions: |
+        Bash con `set -euo pipefail`, variables entre comillas, sin sudo, instalación solo en
+        el directorio del usuario y idempotente.
+    - path: "scripts/**/*.py"
+      instructions: "Validador del tema: solo biblioteca estándar, mensajes claros y código de salida distinto de 0 si falla."
+    - path: "**/*.md"
+      instructions: "Documentación en español. Si cambia el tema, actualizar CHANGELOG.md (sección «Sin publicar»)."
+    - path: ".github/workflows/**"
+      instructions: "Permisos mínimos, acciones fijadas por SHA y nada de secretos en registros."
+
+  tools:
+    shellcheck:
+      enabled: true
+    ruff:
+      enabled: true
+    gitleaks:
+      enabled: true
+    actionlint:
+      enabled: true
+    markdownlint:
+      enabled: true
+    yamllint:
+      enabled: true
+
+chat:
+  auto_reply: true
