@@ -1,0 +1,140 @@
+// Sección «colores con nombre de GTK» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*$selected_bg_color: #00e8c6;06d6a0*/
+/* GTK NAMED COLORS
+   ----------------
+   use responsibly! */
+/* widget text/foreground color */
+@define-color theme_fg_color #{$texto-mayus};
+/* text color for entries, views and content in general */
+@define-color theme_text_color #{$texto-mayus};
+/* widget base background color */
+@define-color theme_bg_color #{$fondo};
+/* text widgets and the like base background color */
+@define-color theme_base_color #{$fondo-base};
+/* base background color of selections */
+@define-color theme_selected_bg_color #{$acento};
+/* text/foreground color of selections */
+@define-color theme_selected_fg_color #{$texto-seleccion};
+/* base background color of disabled widgets */
+@define-color insensitive_bg_color #{$fondo-inactivo};
+/* text foreground color of disabled widgets */
+@define-color insensitive_fg_color #{$texto-inactivo};
+/* disabled text widgets and the like base background color */
+@define-color insensitive_base_color #{$fondo-base};
+/* widget text/foreground color on backdrop windows */
+@define-color theme_unfocused_fg_color #{$texto-inactivo};
+/* text color for entries, views and content in general on backdrop windows */
+@define-color theme_unfocused_text_color #{$texto-mayus};
+/* widget base background color on backdrop windows */
+@define-color theme_unfocused_bg_color #{$fondo};
+/* text widgets and the like base background color on backdrop windows */
+@define-color theme_unfocused_base_color #{$fondo-base-sin-foco};
+/* base background color of selections on backdrop windows */
+@define-color theme_unfocused_selected_bg_color #{$acento};
+/* text/foreground color of selections on backdrop windows */
+@define-color theme_unfocused_selected_fg_color #{$texto-seleccion};
+/* widgets main borders color */
+@define-color borders #{$borde};
+/* widgets main borders color on backdrop windows */
+@define-color unfocused_borders #{$borde-sin-foco};
+/* these are pretty self explicative */
+@define-color warning_color #{$aviso};
+@define-color error_color #{$error};
+@define-color success_color #{$exito};
+@define-color fg_color #{$texto-mayus};
+@define-color text_color #{$texto-mayus};
+@define-color bg_color #{$fondo};
+@define-color base_color #{$fondo-base};
+@define-color selected_bg_color #{$acento};
+@define-color selected_fg_color #{$texto-seleccion};
+@define-color unfocused_fg_color #{$texto-inactivo};
+@define-color unfocused_text_color #{$texto-mayus};
+@define-color unfocused_bg_color #{$fondo};
+@define-color unfocused_base_color #{$fondo-base-sin-foco};
+@define-color unfocused_selected_bg_color #{$acento};
+@define-color unfocused_selected_fg_color #{$texto-seleccion};
+/* these colors are exported for the window manager and shouldn't be used in applications,
+read if you used those and something break with a version upgrade you're on your own... */
+@define-color wm_title shade(#{$texto-mayus}, 1.8);
+@define-color wm_unfocused_title #{$texto-inactivo};
+@define-color wm_highlight #{"" + $negro-a0};
+@define-color wm_borders_edge #{$blanco-a10};
+@define-color wm_bg_a shade(#{$fondo}, 1.2);
+@define-color wm_bg_b #{$fondo};
+@define-color wm_shadow alpha(black, 0.35);
+@define-color wm_border alpha(black, 0.18);
+@define-color wm_button_hover_color_a shade(#{$fondo}, 1.3);
+@define-color wm_button_hover_color_b #{$fondo};
+@define-color wm_button_active_color_a shade(#{$fondo}, 0.85);
+@define-color wm_button_active_color_b shade(#{$fondo}, 0.89);
+@define-color wm_button_active_color_c shade(#{$fondo}, 0.9);
+@define-color content_view_bg #{$fondo-base};
+@define-color text_view_bg #{$fondo-base};
+@define-color budgie_tasklist_indicator_color #{$acento};
+@define-color budgie_tasklist_indicator_color_active #{$acento};
+@define-color placeholder_text_color #{$texto-marcador};
+@define-color STRAWBERRY_100 #{$fresa-100};
+@define-color STRAWBERRY_300 #{$fresa-300};
+@define-color STRAWBERRY_500 #{$fresa-500};
+@define-color STRAWBERRY_700 #{$fresa-700};
+@define-color STRAWBERRY_900 #{$fresa-900};
+@define-color ORANGE_100 #{$naranja-100};
+@define-color ORANGE_300 #{$naranja-300};
+@define-color ORANGE_500 #{$naranja-500};
+@define-color ORANGE_700 #{$naranja-700};
+@define-color ORANGE_900 #{$naranja-900};
+@define-color BANANA_100 #{$platano-100};
+@define-color BANANA_300 #{$platano-300};
+@define-color BANANA_500 #{$platano-500};
+@define-color BANANA_700 #{$platano-700};
+@define-color BANANA_900 #{$platano-900};
+@define-color LIME_100 #{$lima-100};
+@define-color LIME_300 #{$lima-300};
+@define-color LIME_500 #{$lima-500};
+@define-color LIME_700 #{$lima-700};
+@define-color LIME_900 #{$lima-900};
+@define-color MINT_100 #{$menta-100};
+@define-color MINT_300 #{$menta-300};
+@define-color MINT_500 #{$menta-500};
+@define-color MINT_700 #{$menta-700};
+@define-color MINT_900 #{$menta-900};
+@define-color BLUEBERRY_100 #{$arandano-100};
+@define-color BLUEBERRY_300 #{$arandano-300};
+@define-color BLUEBERRY_500 #{$arandano-500};
+@define-color BLUEBERRY_700 #{$arandano-700};
+@define-color BLUEBERRY_900 #{$arandano-900};
+@define-color BUBBLEGUM_100 #{$chicle-100};
+@define-color BUBBLEGUM_300 #{$chicle-300};
+@define-color BUBBLEGUM_500 #{$chicle-500};
+@define-color BUBBLEGUM_700 #{$chicle-700};
+@define-color BUBBLEGUM_900 #{$chicle-900};
+@define-color GRAPE_100 #{$uva-100};
+@define-color GRAPE_300 #{$uva-300};
+@define-color GRAPE_500 #{$uva-500};
+@define-color GRAPE_700 #{$uva-700};
+@define-color GRAPE_900 #{$uva-900};
+@define-color COCOA_100 #{$cacao-100};
+@define-color COCOA_300 #{$cacao-300};
+@define-color COCOA_500 #{$cacao-500};
+@define-color COCOA_700 #{$cacao-700};
+@define-color COCOA_900 #{$cacao-900};
+@define-color SILVER_100 #{$plata-100};
+@define-color SILVER_300 #{$plata-300};
+@define-color SILVER_500 #{$plata-500};
+@define-color SILVER_700 #{$plata-700};
+@define-color SILVER_900 #{$plata-900};
+@define-color SLATE_100 #{$pizarra-100};
+@define-color SLATE_300 #{$pizarra-300};
+@define-color SLATE_500 #{$pizarra-500};
+@define-color SLATE_700 #{$pizarra-700};
+@define-color SLATE_900 #{$pizarra-900};
+@define-color BLACK_100 #{$negro-100-corto};
+@define-color BLACK_300 #{$negro-300};
+@define-color BLACK_500 #{$negro-500-corto};
+@define-color BLACK_700 #{$negro-700};
+@define-color BLACK_900 #{"" + $negro-corto};
+/*****************
+* Drawing mixins *
+*****************/

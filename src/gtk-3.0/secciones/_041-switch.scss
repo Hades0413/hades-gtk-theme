@@ -1,0 +1,67 @@
+// Sección «Switch» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**********
+ * Switch *
+ **********/
+switch {
+  font-size: 1px;
+  font-weight: bold;
+  outline-offset: -4px;
+  transition: all 200ms ease-in;
+  border: 1px solid $borde;
+  border-radius: 14px;
+  color: transparent;
+  padding: 2.3px 0px;
+  background: linear-gradient(to right, $fondo-1e2233, $fondo-1e2233);
+  &:disabled {
+    background-color: $fondo-inactivo;
+  }
+  &:backdrop {
+    background-color: $fondo;
+    transition: 200ms ease-out;
+  }
+  &:backdrop:disabled {
+    background-color: $fondo-inactivo;
+  }
+  &:active, &:checked {
+    background: linear-gradient(to right, $color-f7005a, $color-fadd00);
+  }
+  &:active slider, &:checked slider {
+    background: $blanco-corto;
+  }
+  &:active:backdrop, &:checked:backdrop {
+    background: linear-gradient(to right, $color-de0051, $color-e1c600);
+  }
+  &:active:backdrop slider:backdrop, &:checked:backdrop slider:backdrop {
+    box-shadow: none;
+    background-color: $fondo-base-a90;
+    border: none;
+  }
+  & slider {
+    padding: 2px;
+    margin: 0 2.3px;
+    min-width: 12px;
+    min-height: 12px;
+    border-radius: 100%;
+    transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background-color: $fondo-151723;
+  }
+  & slider:backdrop {
+    padding: 2px;
+    box-shadow: none;
+    background-color: $fondo-base;
+  }
+  & trough:active, & trough:checked {
+    background-color: $acento;
+  }
+  & trough:active:backdrop, & trough:checked:backdrop {
+    background-color: $color-c50ed2-a60;
+  }
+}

@@ -1,0 +1,35 @@
+// Sección «Floating Bar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/****************
+ * Floating Bar *
+ ****************/
+.floating-bar {
+  background-color: $fondo;
+  border-width: 1px;
+  border-style: solid solid none;
+  border-color: $borde;
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 1px $blanco-a10;
+  &.bottom.left {
+    border-left-style: none;
+    border-top-left-radius: 0;
+  }
+  &.bottom.right {
+    border-right-style: none;
+    border-top-right-radius: 0;
+  }
+  & > button {
+    padding: 4px;
+  }
+  &:backdrop {
+    background-color: $fondo;
+    border-color: $borde-sin-foco;
+  }
+}

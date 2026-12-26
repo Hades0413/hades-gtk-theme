@@ -1,0 +1,32 @@
+// Sección «Gala» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/********
+ * Gala *
+ *******/
+.gala-notification {
+  border-width: 0;
+  border-radius: 2px;
+  color: white;
+  border: 1px solid $fondo-base;
+  background-color: $fondo-base;
+  & .title, & .label {
+    color: $texto;
+  }
+}
+
+.gala-button {
+  padding: 3px;
+  color: $fondo-base;
+  border: none;
+  border-radius: 50%;
+  background-image: linear-gradient(to bottom, $gris-7e7e7e, $fondo-3e3e3e);
+  box-shadow: inset 0 0 0 1px $blanco-a98, inset 0 1px 0 0 $blanco-a93, inset 0 -1px 0 0 $blanco-a99, 0 0 0 1px $negro-a60, 0 3px 6px $negro-a84, 0 3px 6px $negro-a77;
+  text-shadow: 0 1px 1px $negro-a40;
+}

@@ -1,0 +1,27 @@
+// Sección «App Notifications» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********************
+ * App Notifications *
+ *********************/
+.app-notification,
+.app-notification.frame {
+  padding: 10px;
+  border-radius: 0 0 5px 5px;
+  background-color: $fondo-10131b-a98;
+  background-image: linear-gradient(to bottom, $negro-a20, transparent 2px);
+  background-clip: padding-box;
+  &:backdrop {
+    background-image: none;
+    transition: 200ms ease-out;
+  }
+  & border {
+    border: none;
+  }
+}

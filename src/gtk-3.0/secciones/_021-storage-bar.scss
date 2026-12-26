@@ -1,0 +1,55 @@
+// Sección «Storage Bar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+* Storage Bar *
+**************/
+.storage-bar .trough {
+  border: none;
+  box-shadow: 0 1px 0 0 $negro-a10;
+  background-image: none;
+  background-color: transparent;
+  padding: 8px 6px;
+@at-root .storage-bar .fill-block {
+  background-color: $calido-f9dc5c;
+  border: none;
+  box-shadow: inset 0 1px 0 0 $negro-a10, inset 0 -1px 0 0 $negro-a10;
+  transition: all 200ms ease-in-out;
+  padding: 8px 6px;
+  &:first-child {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    border-left-width: 1px;
+    box-shadow: inset 0 1px 0 0 $negro-a10, inset 1px 0 0 $negro-a10, inset 0 -1px 0 0 $negro-a10;
+  }
+  &:last-child {
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    box-shadow: inset 0 1px 0 0 $negro-a10, inset -1px 0 0 $negro-a10, inset 0 -1px 0 0 $negro-a10;
+  }
+  &.empty-block {
+    background-color: $fondo-base;
+  }
+  &.app {
+    background-color: $color-7cb7ff;
+  }
+  &.audio {
+    background-color: $calido-ff6a00;
+  }
+  &.photo {
+    background-color: $color-ed254e;
+  }
+  &.video {
+    background-color: $color-c74ded;
+  }
+  & .legend {
+    padding: 12px;
+    border-radius: 4px;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)

@@ -1,0 +1,138 @@
+// Sección «Calendar events» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*******************
+ * Calendar events *
+********************/
+.color-light.timed label {
+  color: $texto;
+  opacity: 1;
+@at-root .week-view .color-light.timed label,
+.color-light label,
+.year-view .color-light:not(.timed) label {
+  color: $fondo;
+  opacity: 1;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.xfce4-panel {
+  border-radius: 0;
+  &.panel {
+    background-color: $fondo-base;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+}
+
+#tasklist-button {
+  color: $blanco-a80;
+  border-radius: 0;
+  border: none;
+  background-color: $fondo-base-a0;
+  &:hover {
+    color: white;
+    background-color: $negro-a17;
+  }
+  &:checked {
+    color: white;
+    background-color: $negro-a25;
+    box-shadow: inset 0 -2px $acento;
+  }
+}
+
+.xfce4-panel.panel button.flat:not(.open_group) {
+  color: white;
+  border-radius: 0;
+  border: none;
+  background-color: $fondo-base-a0;
+@at-root .xfce4-panel.panel button.flat:hover:not(.open_group) {
+  border: none;
+  background-color: $fondo-2b3148;
+@at-root .xfce4-panel.panel button.flat:active:not(.open_group),
+.xfce4-panel.panel button.flat:checked:not(.open_group) {
+  color: $texto-seleccion;
+  border-bottom: 2px solid $acento;
+  background-color: $fondo-212638;
+  & label, & image {
+    color: inherit;
+  }
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+#whiskermenu-window button {
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  font-weight: normal;
+  padding: 2px;
+  margin: 1px 0px;
+  &:hover, &:checked {
+    background-color: $acento;
+  }
+}
+
+/* thunar */
+.thunar toolbar {
+  background-color: $borde-0c0e14;
+}
+
+/* buttons in toolbar */
+.thunar toolbar.horizontal button image {
+  -gtk-icon-transform: scale(0.72);
+}
+
+/* path-bar of thunar */
+window.thunar toolbar#location-toolbar > toolitem > widget > widget.linked.path-bar > button.toggle.path-bar-button,
+.thunar toolbar .path-bar-button {
+  margin-top: 7px;
+  margin-bottom: 7px;
+  &:hover {
+    color: $acento;
+  }
+  &:checked {
+    border-radius: 23px;
+    background: linear-gradient(to right, $acento, $color-8500f7);
+    box-shadow: 0px 0px 5px $color-c50ed2-a98;
+    color: white;
+  }
+}
+
+window.thunar toolbar#location-toolbar > toolitem > widget > widget.linked.path-bar > button.path-bar-button,
+.thunar toolbar .path-bar-button {
+  background: none;
+  outline: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* thunar sidepane */
+.thunar scrolledwindow.sidebar treeview.view {
+  background: $fondo-12151f;
+  padding: 1.5px;
+  &:hover {
+    background: $fondo-202435;
+  }
+  &:selected {
+    border-radius: 23px;
+    background: linear-gradient(to right, $acento, $color-8500f7);
+    box-shadow: 0px 0px 5px $color-c50ed2-a98;
+    color: white;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}
+
+window.thunar toolbar#location-toolbar entry {
+  border-radius: 10px;
+}
+
+/* Vala-appmenu-plugin*/
+.-vala-panel-appmenu-core scrolledwindow,
+.-vala-panel-appmenu-private > menuitem,
+.-vala-panel-appmenu-private > menuitem:first-child > label {
+  color: white;
+}

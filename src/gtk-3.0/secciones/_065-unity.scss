@@ -1,0 +1,93 @@
+// Sección «Unity» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/********
+* Unity *
+*********/
+/* Unity window border color */
+/* Unity window text color */
+/* Backdrop Unity window text color */
+/* Unity panel color #454D50 */
+UnityDecoration {
+  /* Border properties (top, right, bottom, left) */
+  -unitydecoration-extents: 28px 1px 1px 1px;
+  /* the size of the decorations  */
+  -unitydecoration-input-extents: 10px;
+  /* the extra size of the input areas */
+  /* Shadows settings */
+  -unitydecoration-shadow-offset-x: 1px;
+  /* Size property, the shadow x offset */
+  -unitydecoration-shadow-offset-y: 1px;
+  /* Size property, the shadow y offset */
+  -unitydecoration-active-shadow-color: rgba 0, 0, 0, 0.647;
+  /* Color property, active window shadow color */
+  -unitydecoration-active-shadow-radius: 8px;
+  /* Size property, active window shadow radius */
+  -unitydecoration-inactive-shadow-color: rgba 0, 0, 0, 0.647;
+  /* Color property, inactive windows shadow color */
+  -unitydecoration-inactive-shadow-radius: 5px;
+  /* Size property, inactive windows shadow radius */
+  /* Glow applied to the selected scaled window */
+  -unitydecoration-glow-size: 8px;
+  /* Size property, size of glow */
+  -unitydecoration-glow-color: $acento;
+  /* Color property of the glow */
+  /* Title settings */
+  -unitydecoration-title-indent: 10px;
+  /* Size property, left indent of the title */
+  -unitydecoration-title-fade: 35px;
+  /* Size property, space of the title that can be faded */
+  -unitydecoration-title-alignment: 0;
+  /* Float from 0.0 to 1.0, to align the title */
+  background-color: $gris-eeeeee;
+  color: $fondo-31363d;
+  & .top {
+    padding: 0 5px 0 5px;
+    border-radius: 4px 4px 0px 0px;
+    box-shadow: none;
+    border: 1px solid $gris-eeeeee;
+    border-bottom-width: 0;
+    background-color: $gris-eeeeee;
+    color: $fondo-31363d;
+    border-top: 1px solid $blanco-a10;
+  }
+  & .top:backdrop {
+    border-bottom-width: 0;
+    color: $fondo-1a1d21;
+    border-top: 1px solid $blanco-a10;
+  }
+  & .top .menuitem {
+    color: $fondo-31363d;
+  }
+  & .top .menuitem:backdrop {
+    color: $fondo-1a1d21;
+  }
+}
+
+UnityDecoration.left,
+UnityDecoration.right {
+  background-repeat: repeat-x;
+  background-color: $gris-ececec;
+  background-size: 1px 120px;
+  background-clip: border-box;
+  background-image: linear-gradient(to bottom, $gris-eeeeee, $gris-ececec);
+}
+
+UnityDecoration.bottom {
+  background-size: 1px;
+  background-repeat: repeat-x;
+  background-color: $gris-ececec;
+}
+
+UnityDecoration.left:backdrop,
+UnityDecoration.right:backdrop,
+UnityDecoration.bottom:backdrop {
+  background-size: 1px;
+  background-repeat: repeat-x;
+}

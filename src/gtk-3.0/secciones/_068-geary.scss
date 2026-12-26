@@ -1,0 +1,36 @@
+// Sección «Geary» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Geary *
+ *********/
+.geary-titlebar-left .separator,
+.geary-titlebar-right .separator {
+  opacity: 0;
+}
+
+ConversationListView {
+  -gtktreeview-grid-line-width: 0;
+  & .view:active, & iconview:active, & .view:selected, & iconview:selected {
+    background-color: $acento;
+    color: $texto-seleccion;
+  }
+  & .view:active:backdrop, & iconview:active:backdrop, & .view:selected:backdrop, & iconview:selected:backdrop {
+    background-color: $color-c50ed2-a60;
+    color: $texto-seleccion-a50;
+  }
+  & .view .cell, & iconview .cell {
+    border: solid $negro-a20;
+    border-width: 0 0 1px 0;
+  }
+  & .view .cell:selected, & iconview .cell:selected {
+    color: $texto-seleccion;
+    border: 0px solid $color-f34f4d;
+  }
+}

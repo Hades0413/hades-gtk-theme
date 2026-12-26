@@ -1,0 +1,119 @@
+// Sección «GtkInfoBar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+ * GtkInfoBar *
+ **************/
+.info,
+.warning,
+.question,
+.error,
+infobar {
+  text-shadow: none;
+  color: $texto;
+  background-color: $fondo;
+  border-bottom: 1px solid $borde-030305;
+  box-shadow: 0 1px 0 0 $negro-a5, 0 1px 2px 0 $negro-a15;
+}
+
+.info,
+.warning,
+.question,
+.error {
+  text-shadow: none;
+  color: $texto-seleccion;
+  border: none;
+  & .label {
+    color: $texto-seleccion;
+  }
+  & .label:backdrop {
+    color: $texto-seleccion-a50;
+  }
+  & button {
+    border-radius: 2px;
+    border: none;
+    background: $fondo-base-a98;
+    color: $texto;
+    box-shadow: 0 1px 0 0 $negro-a20;
+  }
+  & button .label {
+    color: $texto;
+  }
+  & button:active {
+    background: $fondo-base;
+    color: $texto;
+    box-shadow: 0 1px 2px 0 $negro-a40;
+  }
+  & button:active:backdrop {
+    background: $fondo-base-a80;
+    color: $texto-a50;
+    box-shadow: none;
+  }
+@at-root .info button:hover,
+.warning button:hover,
+.question button:hover,
+.error button:hover,
+.info button:focus,
+.warning button:focus,
+.question button:focus,
+.error button:focus {
+  box-shadow: 0 1px 2px 0 $negro-a40;
+@at-root .info button:disabled,
+.warning button:disabled,
+.question button:disabled,
+.error button:disabled {
+  background: $fondo-base-a60;
+  color: $texto-a50;
+  box-shadow: none;
+  &:backdrop {
+    background: $fondo-base-a50;
+    color: $texto-a50;
+    box-shadow: none;
+  }
+@at-root .info button:backdrop,
+.warning button:backdrop,
+.question button:backdrop,
+.error button:backdrop {
+  background: $fondo-base-a80;
+  color: $texto-a50;
+  box-shadow: none;
+}}}} // fin del grupo encadenado con @at-root (4 reglas)
+
+.info {
+  background-color: $color-71f79f;
+  color: $negro;
+  &:backdrop {
+    background-color: $color-a1fac0;
+    color: $texto-seleccion-a50;
+  }
+}
+
+.warning {
+  background-color: $aviso;
+  &:backdrop {
+    background-color: $calido-ff6a00;
+    color: $texto-seleccion-a50;
+  }
+}
+
+.question {
+  background-color: $color-00c1e4;
+  &:backdrop {
+    background-color: $color-18dcff;
+    color: $texto-seleccion-a50;
+  }
+}
+
+.error {
+  background-color: $error;
+  &:backdrop {
+    background-color: $color-ef3d61;
+    color: $texto-seleccion-a50;
+  }
+}

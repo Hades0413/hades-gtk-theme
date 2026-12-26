@@ -1,0 +1,49 @@
+// Sección «Calendar» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+ * Calendar *
+ ***********/
+calendar {
+  color: $texto;
+  border: 1px solid $borde;
+  &:selected {
+    border-radius: 3px;
+  }
+  &.header {
+    border-bottom: 1px solid $negro-a10;
+    border-radius: 0;
+  }
+  &.header:backdrop {
+    border-color: $negro-a10;
+  }
+  &.button {
+    color: $texto-a45;
+  }
+  &.button:hover {
+    color: $texto;
+  }
+  &.button:backdrop {
+    color: $texto-inactivo-a45;
+  }
+  &.button:disabled {
+    color: $texto-inactivo-a45;
+  }
+  &:indeterminate, &:indeterminate:backdrop {
+    color: #{"alpha(currentColor, 0.55)"};
+  }
+  &.highlight, &.highlight:backdrop {
+    font-size: smaller;
+    color: $texto;
+  }
+  &:backdrop {
+    color: $texto-marcador;
+    border-color: $borde-sin-foco;
+  }
+}

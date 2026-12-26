@@ -1,0 +1,162 @@
+// Sección «Frames» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**********
+ * Frames *
+ **********/
+frame > border,
+.frame {
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid $borde;
+  &.flat {
+    border-style: none;
+  }
+  &:backdrop {
+    border-color: $borde-sin-foco;
+  }
+}
+
+actionbar > revealer > box {
+  padding: 6px;
+  border-top: 1px solid $borde;
+  &:backdrop {
+    border-color: $borde-sin-foco;
+  }
+}
+
+scrolledwindow viewport.frame {
+  border-style: none;
+@at-root scrolledwindow overshoot.top {
+  background-image: -gtk-gradient(radial, center top, 0, center top, 0.5, to(black), to($negro-a0)), -gtk-gradient(radial, center top, 0, center top, 0.6, from($texto-a7), to($texto-a0));
+  background-size: 100% 5%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: -gtk-gradient(radial, center top, 0, center top, 0.5, to($borde-sin-foco), to($borde-sin-foco-a0));
+    background-size: 100% 5%;
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.bottom {
+  background-image: -gtk-gradient(radial, center bottom, 0, center bottom, 0.5, to(black), to($negro-a0)), -gtk-gradient(radial, center bottom, 0, center bottom, 0.6, from($texto-a7), to($texto-a0));
+  background-size: 100% 5%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: -gtk-gradient(radial, center bottom, 0, center bottom, 0.5, to($borde-sin-foco), to($borde-sin-foco-a0));
+    background-size: 100% 5%;
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.left {
+  background-image: -gtk-gradient(radial, left center, 0, left center, 0.5, to(black), to($negro-a0)), -gtk-gradient(radial, left center, 0, left center, 0.6, from($texto-a7), to($texto-a0));
+  background-size: 5% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: -gtk-gradient(radial, left center, 0, left center, 0.5, to($borde-sin-foco), to($borde-sin-foco-a0));
+    background-size: 5% 100%;
+    background-repeat: no-repeat;
+    background-position: left center;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.right {
+  background-image: -gtk-gradient(radial, right center, 0, right center, 0.5, to(black), to($negro-a0)), -gtk-gradient(radial, right center, 0, right center, 0.6, from($texto-a7), to($texto-a0));
+  background-size: 5% 100%, 100% 100%;
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: -gtk-gradient(radial, right center, 0, right center, 0.5, to($borde-sin-foco), to($borde-sin-foco-a0));
+    background-size: 5% 100%;
+    background-repeat: no-repeat;
+    background-position: right center;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow undershoot.top {
+  background-color: transparent;
+  background-image: linear-gradient(to left, $blanco-a20 50%, $negro-a20 50%);
+  padding-top: 1px;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  background-origin: content-box;
+  background-position: center top;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.bottom {
+  background-color: transparent;
+  background-image: linear-gradient(to left, $blanco-a20 50%, $negro-a20 50%);
+  padding-bottom: 1px;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  background-origin: content-box;
+  background-position: center bottom;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.left {
+  background-color: transparent;
+  background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+  padding-left: 1px;
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+  background-origin: content-box;
+  background-position: left center;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.right {
+  background-color: transparent;
+  background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+  padding-right: 1px;
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+  background-origin: content-box;
+  background-position: right center;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow junction {
+  border-color: transparent;
+  border-image: #{"linear-gradient(to bottom, #{$borde} 1px, transparent 1px) 0 0 0 1/0 1px stretch"};
+  background-color: $fondo-171a27;
+  &:dir(rtl) {
+    border-image-slice: 0 1 0 0;
+  }
+  &:backdrop {
+    border-image-source: linear-gradient(to bottom, $borde-sin-foco 1px, transparent 1px);
+    background-color: $fondo-10131b;
+    transition: 200ms ease-out;
+  }
+}}}}}}}}}} // fin del grupo encadenado con @at-root (10 reglas)
+
+separator {
+  background: $negro-a10;
+}

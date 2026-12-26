@@ -1,0 +1,48 @@
+// Sección «Popovers» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+ * Popovers *
+ ************/
+GraniteWidgetsPopOver {
+  -granitewidgetspopover-arrow-width: 21;
+  -granitewidgetspopover-arrow-height: 10;
+  -granitewidgetspopover-border-radius: 8px;
+  -granitewidgetspopover-border-width: 0;
+  -granitewidgetspopover-shadow-size: 12;
+  border: 1px solid $fondo-base;
+  background: $fondo-base;
+  color: $texto;
+  & .button {
+    background-image: none;
+    background: none;
+    border: none;
+  }
+  & .button:active, & .button:active:hover {
+    color: $acento;
+  }
+  & > .frame {
+    border: none;
+  }
+  & .sidebar.view, & iconview.sidebar {
+    border: none;
+    background: none;
+  }
+}
+
+GraniteWidgetsStaticNotebook .frame {
+  border: none;
+}
+
+.popover_bg {
+  background-color: $fondo-base;
+  background-image: none;
+  border: 1px solid $fondo-base;
+  color: $texto;
+}

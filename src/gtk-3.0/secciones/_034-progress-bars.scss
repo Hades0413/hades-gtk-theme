@@ -1,0 +1,48 @@
+// Sección «Progress bars» de hades/gtk-3.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*****************
+ * Progress bars *
+ *****************/
+progressbar {
+  font-size: smaller;
+  color: $texto-a40;
+  &.horizontal trough, &.horizontal progress {
+    min-height: 6px;
+  }
+  &.vertical trough, &.vertical progress {
+    min-width: 6px;
+  }
+  &.horizontal progress {
+    margin: 0;
+  }
+  &.vertical progress {
+    margin: 0;
+    background: linear-gradient(to bottom, $color-c751fb, $color-6d44de);
+  }
+  &:backdrop {
+    box-shadow: none;
+    transition: 200ms ease-out;
+  }
+  &.osd {
+    min-width: 3px;
+    min-height: 3px;
+    background-color: transparent;
+  }
+  &.osd trough {
+    border-style: none;
+    border-radius: 0;
+    background-color: transparent;
+    box-shadow: none;
+  }
+  &.osd progress {
+    border-style: none;
+    border-radius: 0;
+  }
+}

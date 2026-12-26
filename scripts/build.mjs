@@ -37,6 +37,10 @@ const OBJETIVOS = [
     anexo: "src/gnome-shell/_hades-ajustes-rapidos.scss",
     salidas: ["gnome-shell/gnome-shell.css"],
   },
+  {
+    entrada: "src/gtk-3.0/gtk.scss",
+    salidas: ["gtk-3.0/gtk.css", "gtk-3.0/gtk-dark.css"],
+  },
 ];
 
 function compilar(ruta) {
