@@ -1,0 +1,102 @@
+// Sección «Popover Base Menus» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**********************
+ * Popover Base Menus *
+ **********************/
+popover.menu {
+  padding: 0;
+  & box.inline-buttons {
+    padding: 0 12px;
+  }
+  & box.inline-buttons button.image-button.model {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    min-height: 30px;
+    min-width: 30px;
+    padding: 0;
+    border: none;
+    outline: none;
+    transition: none;
+  }
+  & box.inline-buttons button.image-button.model:selected {
+    background: image($fondo-252a3f);
+  }
+  & box.circular-buttons {
+    padding: 12px 12px 6px;
+  }
+  & box.circular-buttons button.circular.image-button.model {
+    padding: 11px;
+  }
+  & box.circular-buttons button.circular.image-button.model:focus {
+    background-color: $fondo-252a3f;
+    border-color: $fondo-252a3f;
+  }
+  & > arrow, &.background > contents {
+    background: linear-gradient(to bottom, $fondo-base-sin-foco, $fondo-12151f);
+    color: $texto;
+    padding: 5px;
+  }
+  & > arrow .view, & > arrow iconview, &.background > contents .view, &.background > contents iconview {
+    background-color: transparent;
+  }
+  & > arrow .view row, & > arrow iconview row, &.background > contents .view row, &.background > contents iconview row {
+    margin: 0;
+  }
+  &.background separator {
+    margin: 6px 0;
+  }
+  & accelerator {
+    color: #{"alpha(currentColor, 0.55)"};
+  }
+  & accelerator:dir(ltr) {
+    margin-left: 12px;
+  }
+  & accelerator:dir(rtl) {
+    margin-right: 12px;
+  }
+  & check:hover, & check:active, & radio:hover, & radio:active {
+    background-color: transparent;
+  }
+  & radio {
+    border-color: $borde;
+  }
+  & radio:active {
+    border-color: $borde-a50;
+  }
+  & arrow.left, & radio.left, & check.left {
+    margin-left: -2px;
+    margin-right: 6px;
+  }
+  & arrow.right, & radio.right, & check.right {
+    margin-left: 6px;
+    margin-right: -2px;
+  }
+  & modelbutton, &.background > contents .view row, &.background > contents iconview row {
+    min-height: 30px;
+    min-width: 40px;
+    padding: 0 12px;
+    border-radius: 5px;
+  }
+  & modelbutton:selected, &.background > contents .view row:selected, &.background > contents iconview row:selected {
+    color: $texto-seleccion;
+    background-color: $fondo-252a3f;
+  }
+  & modelbutton:selected:active, &.background > contents .view row:selected:active, &.background > contents iconview row:selected:active {
+    background-color: $fondo-38405f;
+  }
+  & label.title {
+    font-weight: bold;
+    padding: 4px 32px;
+  }
+}

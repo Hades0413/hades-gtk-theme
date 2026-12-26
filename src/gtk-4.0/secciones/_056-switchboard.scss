@@ -1,0 +1,10 @@
+// Sección «SwitchBoard» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/***************
+ * SwitchBoard *
+ ***************/
+.category-label {
+  font-weight: bold;
+  color: $texto;
+}

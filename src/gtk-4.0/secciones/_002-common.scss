@@ -1,0 +1,14 @@
+// Sección «Common» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/*********
+* Common *
+*********/
+* {
+  padding: 0;
+  outline-color: $texto-a30;
+  outline-style: dashed;
+  outline-offset: -3px;
+  outline-width: 0px;
+  -gtk-secondary-caret-color: $acento;
+}

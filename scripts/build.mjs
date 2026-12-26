@@ -41,6 +41,11 @@ const OBJETIVOS = [
     entrada: "src/gtk-3.0/gtk.scss",
     salidas: ["gtk-3.0/gtk.css", "gtk-3.0/gtk-dark.css"],
   },
+  {
+    entrada: "src/gtk-4.0/gtk.scss",
+    anexo: "src/gtk-4.0/_hades-nautilus.scss",
+    salidas: ["gtk-4.0/gtk.css", "gtk-4.0/gtk-dark.css"],
+  },
 ];
 
 function compilar(ruta) {

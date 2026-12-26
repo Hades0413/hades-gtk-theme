@@ -1,0 +1,29 @@
+// Sección «Misc» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/********
+ * Misc *
+ ********/
+.content-view {
+  background-color: $borde;
+  &:hover {
+    -gtk-icon-filter: brightness(1.2);
+  }
+  &:backdrop {
+    background-color: $borde;
+  }
+}
+
+.osd .scale-popup button.flat {
+  border-style: none;
+  border-radius: 5px;
+@at-root .scale-popup button:hover {
+  background-color: $texto-a10;
+  border-radius: 5px;
+}} // fin del grupo encadenado con @at-root (2 reglas)

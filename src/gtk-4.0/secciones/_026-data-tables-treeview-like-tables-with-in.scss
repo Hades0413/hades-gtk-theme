@@ -1,0 +1,30 @@
+// Sección «Data Tables treeview like tables with individual focusable cells https: gitlab.gnome.org GNOME gtk issues 2929» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/********************************************************
+ * Data Tables                                          *
+ * treeview like tables with individual focusable cells *
+ * https://gitlab.gnome.org/GNOME/gtk/-/issues/2929     *
+ ********************************************************/
+columnview row:not(:selected) cell editablelabel:not(.editing):focus-within {
+  outline: 2px solid $borde;
+}
+
+columnview row:not(:selected) cell editablelabel.editing:focus-within {
+  outline: 2px solid $acento;
+}
+
+columnview row:not(:selected) cell editablelabel.editing text selection {
+  background-color: $color-c50ed2-a60;
+  color: transparent;
+  &:focus-within {
+    background-color: $acento;
+    color: $texto;
+  }
+}

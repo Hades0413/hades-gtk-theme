@@ -1,0 +1,30 @@
+// Sección «Caja sidebar» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+* Caja sidebar *
+**************/
+.caja-side-pane {
+  background: $borde-0c0e14;
+  & .frame {
+    border-width: 1px 0 0;
+  }
+  & treeview.view, & textview.view text, & viewport.frame, & widget .vertical {
+    background: $fondo;
+    padding: 3px 2px;
+    color: $gris-98abb2;
+  }
+  & treeview.view:hover, & textview.view text:hover, & viewport.frame:hover, & widget .vertical:hover {
+    background-color: $fondo-12151f-a95;
+  }
+  & treeview.view:selected, & textview.view text:selected, & viewport.frame:selected, & widget .vertical:selected {
+    color: $texto-seleccion;
+    background: $acento;
+  }
+}

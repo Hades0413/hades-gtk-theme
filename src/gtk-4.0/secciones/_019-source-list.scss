@@ -1,0 +1,42 @@
+// Sección «Source List» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**************
+* Source List *
+***************/
+.source-list {
+  background-color: $fondo;
+  border: solid $borde;
+  color: $texto;
+  border-right-width: 1px;
+  & .category-expander {
+    color: transparent;
+  }
+  & .badge {
+    background-image: none;
+    background-color: $negro-a40;
+    color: $fondo;
+    border-radius: 10px;
+    padding: 0 6px;
+    margin: 0 3px;
+    border-width: 0;
+  }
+  & .badge:selected:backdrop, & .badge:selected:hover:backdrop {
+    background-color: $negro-a20;
+    color: $borde-0c0e15;
+  }
+  & row, & .list-row {
+    border: none;
+    padding: 0;
+  }
+  & row > GtkLabel, & row > label, & .list-row > GtkLabel, & .list-row > label {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+}

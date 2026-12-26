@@ -1,0 +1,359 @@
+// Sección «Text Entries» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/****************
+ * Text Entries *
+ ****************/
+spinbutton:not(.vertical),
+spinbutton.vertical > text,
+entry {
+  min-height: 28px;
+  padding-left: 8px;
+  padding-right: 8px;
+  border: 1px solid;
+  border-radius: 3px;
+  transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  color: $texto;
+  border-color: $borde;
+  background-color: $fondo-202435;
+  & image.left {
+    padding-left: 0;
+    padding-right: 6px;
+  }
+  & image.right {
+    padding-left: 6px;
+    padding-right: 0;
+  }
+  & undershoot.left {
+    background-color: transparent;
+    background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+    padding-left: 1px;
+    background-size: 1px 10px;
+    background-repeat: repeat-y;
+    background-origin: content-box;
+    background-position: left center;
+    border: none;
+    box-shadow: none;
+  }
+  & undershoot.right {
+    background-color: transparent;
+    background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+    padding-right: 1px;
+    background-size: 1px 10px;
+    background-repeat: repeat-y;
+    background-origin: content-box;
+    background-position: right center;
+    border: none;
+    box-shadow: none;
+  }
+@at-root spinbutton.flat:focus-within:not(.vertical),
+spinbutton.vertical > text.flat:focus-within,
+spinbutton.flat:not(.vertical),
+spinbutton.vertical > text.flat,
+entry.flat:focus-within,
+entry.flat {
+  min-height: 0;
+  padding: 2px;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+@at-root spinbutton:focus-within:not(.vertical),
+spinbutton.vertical > text:focus-within,
+entry:focus-within {
+  border-color: $color-f34f4d;
+  box-shadow: 0px 0px 1px 1px $acento inset;
+@at-root spinbutton:disabled:not(.vertical),
+spinbutton.vertical > text:disabled,
+entry:disabled {
+  color: $texto-inactivo;
+  border-color: $borde;
+  background-color: $fondo-inactivo;
+  box-shadow: none;
+@at-root spinbutton:backdrop:not(.vertical),
+spinbutton.vertical > text:backdrop,
+entry:backdrop {
+  color: $texto-marcador;
+  border-color: $borde-sin-foco;
+  background-color: $fondo-base-sin-foco;
+  box-shadow: none;
+  transition: 200ms ease-out;
+@at-root spinbutton:backdrop:disabled:not(.vertical),
+spinbutton.vertical > text:backdrop:disabled,
+entry:backdrop:disabled {
+  color: $fondo-333955;
+  border-color: $borde-sin-foco;
+  background-color: $fondo-inactivo;
+  box-shadow: none;
+@at-root spinbutton.error:not(.vertical),
+spinbutton.vertical > text.error,
+entry.error {
+  color: $texto;
+  border-color: $borde;
+  background-color: $fondo-202435;
+  color: $error;
+  border-color: $fondo-410512;
+@at-root spinbutton.error:focus-within:not(.vertical),
+spinbutton.vertical > text.error:focus-within,
+entry.error:focus-within {
+  border-color: $fondo-410512;
+  box-shadow: 0px 0px 1px 1px $acento inset;
+@at-root spinbutton.error:selected:focus:not(.vertical),
+spinbutton.vertical > text.error:selected:focus,
+spinbutton.error:selected:not(.vertical),
+spinbutton.vertical > text.error:selected,
+entry.error:selected:focus,
+entry.error:selected {
+  background-color: $error;
+@at-root spinbutton.warning:not(.vertical),
+spinbutton.vertical > text.warning,
+entry.warning {
+  color: $texto;
+  border-color: $borde;
+  background-color: $fondo-202435;
+  color: $aviso;
+  border-color: $borde-1a0b00;
+@at-root spinbutton.warning:focus-within:not(.vertical),
+spinbutton.vertical > text.warning:focus-within,
+entry.warning:focus-within {
+  border-color: $borde-1a0b00;
+  box-shadow: 0px 0px 1px 1px $acento inset;
+@at-root spinbutton.warning:selected:focus:not(.vertical),
+spinbutton.vertical > text.warning:selected:focus,
+spinbutton.warning:selected:not(.vertical),
+spinbutton.vertical > text.warning:selected,
+entry.warning:selected:focus,
+entry.warning:selected {
+  background-color: $aviso;
+@at-root spinbutton:not(.vertical) image,
+spinbutton.vertical > text image,
+entry image {
+  color: $gris-a1a5af;
+  &:hover {
+    color: $texto;
+  }
+  &:active {
+    color: $acento;
+  }
+  &:backdrop {
+    color: $fondo-5c5f6b;
+  }
+@at-root spinbutton:drop(active):focus-within:not(.vertical),
+spinbutton.vertical > text:drop(active):focus-within,
+spinbutton:drop(active):not(.vertical),
+spinbutton.vertical > text:drop(active),
+entry:drop(active):focus-within,
+entry:drop(active) {
+  border-color: $color-71f79f;
+  box-shadow: inset 0 0 0 1px $color-71f79f;
+@at-root .osd spinbutton:not(.vertical),
+.osd spinbutton.vertical > text,
+.osd entry {
+  color: white;
+  border-color: $negro-a70;
+  background-color: $negro-a50;
+  box-shadow: none;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+@at-root .osd spinbutton:focus-within:not(.vertical),
+.osd spinbutton.vertical > text:focus-within,
+.osd entry:focus-within {
+  color: white;
+  border-color: $acento;
+  background-color: $negro-a50;
+  background-clip: padding-box;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+@at-root .osd spinbutton:backdrop:not(.vertical),
+.osd spinbutton.vertical > text:backdrop,
+.osd entry:backdrop {
+  color: white;
+  border-color: $negro-a70;
+  background-color: $negro-a50;
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root .osd spinbutton:disabled:not(.vertical),
+.osd spinbutton.vertical > text:disabled,
+.osd entry:disabled {
+  color: $gris-87898d;
+  border-color: $negro-a70;
+  background-color: $fondo-282b32-a50;
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root spinbutton:not(.vertical) progress,
+spinbutton.vertical > text progress,
+entry progress {
+  margin: 2px -6px;
+  background-color: transparent;
+  background-image: none;
+  border-radius: 0;
+  border-width: 0 0 2px;
+  border-color: $acento;
+  border-style: solid;
+  box-shadow: none;
+  &:backdrop {
+    background-color: transparent;
+  }
+@at-root .linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + spinbutton:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + spinbutton:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + text,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + text,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + menubutton > button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + menubutton > button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + dropdown > button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + dropdown > button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + colorbutton > button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + colorbutton > button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + fontbutton > button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + fontbutton > button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + filechooserbutton > button,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + filechooserbutton > button,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + filechooserbutton > combobox > box > button.combo,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + filechooserbutton > combobox > box > button.combo,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + appchooserbutton > combobox > box > button.combo,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + appchooserbutton > combobox > box > button.combo,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + combobox > box > button.combo,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + combobox > box > button.combo,
+.linked:not(.vertical) > entry:drop(active) + spinbutton:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > entry:drop(active) + text,
+.linked:not(.vertical) > entry:drop(active) + button,
+.linked:not(.vertical) > entry:drop(active) + menubutton > button,
+.linked:not(.vertical) > entry:drop(active) + dropdown > button,
+.linked:not(.vertical) > entry:drop(active) + colorbutton > button,
+.linked:not(.vertical) > entry:drop(active) + fontbutton > button,
+.linked:not(.vertical) > entry:drop(active) + filechooserbutton > button,
+.linked:not(.vertical) > entry:drop(active) + filechooserbutton > combobox > box > button.combo,
+.linked:not(.vertical) > entry:drop(active) + appchooserbutton > combobox > box > button.combo,
+.linked:not(.vertical) > entry:drop(active) + combobox > box > button.combo,
+.linked:not(.vertical) > spinbutton:drop(active):not(.vertical) + entry,
+spinbutton.vertical.linked:not(.vertical) > text:drop(active) + entry,
+.linked:not(.vertical) > entry:drop(active) + entry {
+  border-left-color: $color-71f79f;
+@at-root .linked:not(.vertical) > spinbutton:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text,
+.linked:not(.vertical) > entry {
+  border-right-style: solid;
+  border-right-color: transparent;
+@at-root .linked:not(.vertical) > spinbutton:focus-within:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text:focus-within,
+.linked:not(.vertical) > entry:focus-within {
+  border-color: $color-f34f4d;
+  box-shadow: 0px 0px 1px 1px $acento inset;
+  & + .popup button {
+    border-left-color: $acento;
+  }
+@at-root .linked:not(.vertical) > spinbutton:not(.vertical) + .popup button,
+spinbutton.vertical.linked:not(.vertical) > text + .popup button,
+.linked:not(.vertical) > entry + .popup button {
+  border-radius: 0px 3px 3px 0px;
+@at-root .linked.vertical > spinbutton:not(:disabled):not(.vertical) + entry:not(:disabled),
+spinbutton.vertical.linked > text:not(:disabled) + entry:not(:disabled),
+.linked.vertical > spinbutton:not(:disabled):not(.vertical) + spinbutton:not(:disabled):not(.vertical),
+spinbutton.vertical.linked > text:not(:disabled) + spinbutton:not(:disabled):not(.vertical),
+spinbutton.vertical.linked > spinbutton:not(:disabled):not(.vertical) + text:not(:disabled),
+spinbutton.vertical.linked > text:not(:disabled) + text:not(:disabled),
+.linked.vertical > entry:not(:disabled) + entry:not(:disabled),
+.linked.vertical > entry:not(:disabled) + spinbutton:not(:disabled):not(.vertical),
+spinbutton.vertical.linked > entry:not(:disabled) + text:not(:disabled) {
+  border-top-color: $fondo-141621;
+  background-image: linear-gradient(to bottom, $fondo-base, $fondo-base);
+@at-root .linked.vertical > spinbutton:not(:disabled):not(.vertical) + entry:not(:disabled):backdrop,
+spinbutton.vertical.linked > text:not(:disabled) + entry:not(:disabled):backdrop,
+.linked.vertical > spinbutton:not(:disabled):not(.vertical) + spinbutton:not(:disabled):backdrop:not(.vertical),
+spinbutton.vertical.linked > text:not(:disabled) + spinbutton:not(:disabled):backdrop:not(.vertical),
+spinbutton.vertical.linked > spinbutton:not(:disabled):not(.vertical) + text:not(:disabled):backdrop,
+spinbutton.vertical.linked > text:not(:disabled) + text:not(:disabled):backdrop,
+.linked.vertical > entry:not(:disabled) + entry:not(:disabled):backdrop,
+.linked.vertical > entry:not(:disabled) + spinbutton:not(:disabled):backdrop:not(.vertical),
+spinbutton.vertical.linked > entry:not(:disabled) + text:not(:disabled):backdrop {
+  border-top-color: $fondo-151823;
+  background-image: linear-gradient(to bottom, $fondo-base-sin-foco, $fondo-base-sin-foco);
+@at-root .linked.vertical > spinbutton:disabled:not(.vertical) + spinbutton:disabled:not(.vertical),
+spinbutton.vertical.linked > text:disabled + spinbutton:disabled:not(.vertical),
+spinbutton.vertical.linked > spinbutton:disabled:not(.vertical) + text:disabled,
+spinbutton.vertical.linked > text:disabled + text:disabled,
+.linked.vertical > spinbutton:disabled:not(.vertical) + entry:disabled,
+spinbutton.vertical.linked > text:disabled + entry:disabled,
+.linked.vertical > entry:disabled + spinbutton:disabled:not(.vertical),
+spinbutton.vertical.linked > entry:disabled + text:disabled,
+.linked.vertical > entry:disabled + entry:disabled {
+  border-top-color: $fondo-141621;
+@at-root .linked.vertical > spinbutton:not(.vertical) + spinbutton:focus:not(:only-child):not(.vertical),
+spinbutton.vertical.linked > text + spinbutton:focus:not(:only-child):not(.vertical),
+spinbutton.vertical.linked > spinbutton:not(.vertical) + text:focus:not(:only-child),
+spinbutton.vertical.linked > text + text:focus:not(:only-child),
+.linked.vertical > spinbutton:not(.vertical) + entry:focus:not(:only-child),
+spinbutton.vertical.linked > text + entry:focus:not(:only-child),
+.linked.vertical > entry + spinbutton:focus:not(:only-child):not(.vertical),
+spinbutton.vertical.linked > entry + text:focus:not(:only-child),
+.linked.vertical > entry + entry:focus:not(:only-child) {
+  border-top-color: $color-f34f4d;
+@at-root .linked.vertical > spinbutton:not(.vertical) + spinbutton:drop(active):not(:only-child):not(.vertical),
+spinbutton.vertical.linked > text + spinbutton:drop(active):not(:only-child):not(.vertical),
+spinbutton.vertical.linked > spinbutton:not(.vertical) + text:drop(active):not(:only-child),
+spinbutton.vertical.linked > text + text:drop(active):not(:only-child),
+.linked.vertical > spinbutton:not(.vertical) + entry:drop(active):not(:only-child),
+spinbutton.vertical.linked > text + entry:drop(active):not(:only-child),
+.linked.vertical > entry + spinbutton:drop(active):not(:only-child):not(.vertical),
+spinbutton.vertical.linked > entry + text:drop(active):not(:only-child),
+.linked.vertical > entry + entry:drop(active):not(:only-child) {
+  border-top-color: $color-71f79f;
+@at-root .linked.vertical > spinbutton:focus:not(:only-child):not(.vertical) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > text:focus:not(:only-child) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > spinbutton:focus:not(:only-child):not(.vertical) + text,
+spinbutton.vertical.linked > text:focus:not(:only-child) + text,
+.linked.vertical > spinbutton:focus:not(:only-child):not(.vertical) + entry,
+spinbutton.vertical.linked > text:focus:not(:only-child) + entry,
+.linked.vertical > spinbutton:focus:not(:only-child):not(.vertical) + button,
+spinbutton.vertical.linked > text:focus:not(:only-child) + button,
+.linked.vertical > spinbutton:focus:not(:only-child):not(.vertical) + combobox > box > button.combo,
+spinbutton.vertical.linked > text:focus:not(:only-child) + combobox > box > button.combo,
+.linked.vertical > entry:focus:not(:only-child) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > entry:focus:not(:only-child) + text,
+.linked.vertical > entry:focus:not(:only-child) + entry,
+.linked.vertical > entry:focus:not(:only-child) + button,
+.linked.vertical > entry:focus:not(:only-child) + combobox > box > button.combo {
+  border-top-color: $color-f34f4d;
+@at-root .linked.vertical > spinbutton:drop(active):not(:only-child):not(.vertical) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > text:drop(active):not(:only-child) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > spinbutton:drop(active):not(:only-child):not(.vertical) + text,
+spinbutton.vertical.linked > text:drop(active):not(:only-child) + text,
+.linked.vertical > spinbutton:drop(active):not(:only-child):not(.vertical) + entry,
+spinbutton.vertical.linked > text:drop(active):not(:only-child) + entry,
+.linked.vertical > spinbutton:drop(active):not(:only-child):not(.vertical) + button,
+spinbutton.vertical.linked > text:drop(active):not(:only-child) + button,
+.linked.vertical > spinbutton:drop(active):not(:only-child):not(.vertical) + combobox > box > button.combo,
+spinbutton.vertical.linked > text:drop(active):not(:only-child) + combobox > box > button.combo,
+.linked.vertical > entry:drop(active):not(:only-child) + spinbutton:not(.vertical),
+spinbutton.vertical.linked > entry:drop(active):not(:only-child) + text,
+.linked.vertical > entry:drop(active):not(:only-child) + entry,
+.linked.vertical > entry:drop(active):not(:only-child) + button,
+.linked.vertical > entry:drop(active):not(:only-child) + combobox > box > button.combo {
+  border-top-color: $color-71f79f;
+}}}}}}}}}}}}}}}}}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (30 reglas)
+
+treeview entry:focus-within:dir(rtl),
+treeview entry:focus-within:dir(ltr) {
+  background-color: $fondo-base;
+  transition-property: color, background;
+@at-root treeview entry.flat,
+treeview entry {
+  border-radius: 0;
+  background-image: none;
+  background-color: $fondo-base;
+  &:focus-within {
+    border-color: $acento;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)

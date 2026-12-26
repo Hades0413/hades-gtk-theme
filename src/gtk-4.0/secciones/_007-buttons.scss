@@ -1,0 +1,903 @@
+// Sección «Buttons» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/***********
+ * Buttons *
+ ***********/
+@keyframes needs_attention {
+  from {
+    background-image: radial-gradient(farthest-side, $color-e63bf2 0%, $color-e63bf2-a0 0%);
+  }
+  to {
+    background-image: radial-gradient(farthest-side, $color-e63bf2 95%, $color-e63bf2-a0);
+  }
+}
+notebook > header > tabs > arrow,
+button {
+  min-height: 20px;
+  min-width: 16px;
+  padding: 2px 6px;
+  border: 1px solid $borde;
+  border-radius: 4px;
+  transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  font-weight: normal;
+  color: $texto;
+  background-color: $fondo-202435;
+  text-shadow: none;
+@at-root notebook > header > tabs > arrow,
+button.flat {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  transition: none;
+  &:hover {
+    transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transition-duration: 500ms;
+    color: $texto-seleccion;
+    outline-color: $texto-seleccion-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:hover:active {
+    transition: all 200ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+@at-root notebook > header > tabs > arrow:hover,
+button:hover {
+  color: $texto-seleccion;
+  outline-color: $texto-seleccion-a30;
+  background-color: $acento;
+  text-shadow: none;
+  -gtk-icon-filter: brightness(1.2);
+@at-root notebook > header > tabs > arrow:active,
+notebook > header > tabs > arrow:checked,
+button:active,
+button:checked {
+  color: $texto-seleccion;
+  outline-color: $texto-seleccion-a30;
+  background-color: $color-af0cba;
+  text-shadow: none;
+  transition-duration: 50ms;
+@at-root notebook > header > tabs > arrow:backdrop,
+notebook > header > tabs > arrow:backdrop,
+button:backdrop.flat,
+button:backdrop {
+  color: $texto-marcador;
+  outline-color: $texto-a30;
+  background-color: $fondo-base-sin-foco;
+  text-shadow: none;
+  transition: 200ms ease-out;
+  -gtk-icon-filter: none;
+  &:active, &:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $texto-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:active label, &:checked label {
+    color: $texto-seleccion-a70;
+  }
+  &:disabled {
+    color: $texto-marcador;
+    outline-color: $texto-a30;
+    background-color: $fondo-inactivo;
+    text-shadow: none;
+  }
+  &:disabled:active, &:disabled:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $texto-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+@at-root notebook > header > tabs > arrow:backdrop,
+notebook > header > tabs > arrow:disabled,
+notebook > header > tabs > arrow:backdrop:disabled,
+button.flat:backdrop,
+button.flat:disabled,
+button.flat:backdrop:disabled {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root notebook > header > tabs > arrow:disabled,
+button:disabled {
+  color: $texto-marcador;
+  outline-color: $texto-a30;
+  background-color: $fondo-inactivo;
+  text-shadow: none;
+  &:active, &:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $texto-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:active label, &:checked label {
+    color: $texto-seleccion-a70;
+  }
+@at-root notebook > header > tabs > arrow.image-button,
+button.image-button {
+  min-width: 24px;
+  padding-left: 4px;
+  padding-right: 4px;
+  &.circular, &.sidebar-button {
+    padding: 6px 4px;
+    border-radius: 50px;
+    box-shadow: none;
+  }
+  &.sidebar-button {
+    background-color: $fondo-252a3e;
+    color: $blanco-corto;
+  }
+  &.sidebar-button:hover {
+    background-color: $acento;
+  }
+@at-root notebook > header > tabs > arrow.text-button,
+button.text-button {
+  padding-left: 16px;
+  padding-right: 16px;
+  &.image-button {
+    padding-left: 8px;
+    padding-right: 8px;
+    border-radius: 2px;
+  }
+  &.image-button label {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+@at-root combobox:drop(active) button.combo,
+notebook > header > tabs > arrow:drop(active),
+button:drop(active) {
+  color: $color-71f79f;
+  border-color: $color-71f79f;
+  box-shadow: inset 0 0 0 1px $color-71f79f;
+@at-root row:selected button.flat:not(:active):not(:checked):not(:hover):not(disabled) {
+  color: $texto-seleccion;
+  border-color: transparent;
+  &:backdrop {
+    color: $texto-inactivo;
+  }
+@at-root button.osd {
+  min-width: 24px;
+  min-height: 20px;
+  color: $texto-seleccion;
+  border-radius: 5px;
+  outline-color: $texto-seleccion-a30;
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $fondo-10131b-a98;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+  border: none;
+  box-shadow: none;
+  &.image-button {
+    min-width: 32px;
+  }
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-272c42-a98, $fondo-272c42-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+    border: none;
+    box-shadow: none;
+  }
+  &:active, &:checked {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-1c1f2f-a98, $fondo-1c1f2f-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: $texto-seleccion-a30;
+    border: none;
+    box-shadow: none;
+  }
+  &:disabled:backdrop, &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    border: none;
+  }
+  &:backdrop {
+    color: $texto-seleccion;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-10131b-a98, $fondo-10131b-a98);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    border: none;
+  }
+@at-root .app-notification button,
+.app-notification.frame button,
+popover.background.touch-selection button,
+popover.background.magnifier button,
+.osd button {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $fondo-10131b-a98;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+@at-root .app-notification button:hover,
+popover.background.touch-selection button:hover,
+popover.background.magnifier button:hover,
+.osd button:hover {
+  color: white;
+  border-color: $negro-a70;
+  background-image: linear-gradient(to bottom, $fondo-272c42-a98, $fondo-272c42-a98);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+@at-root .app-notification button:active:backdrop,
+popover.background.touch-selection button:active:backdrop,
+popover.background.magnifier button:active:backdrop,
+.app-notification button:active,
+popover.background.touch-selection button:active,
+popover.background.magnifier button:active,
+.app-notification button:checked:backdrop,
+popover.background.touch-selection button:checked:backdrop,
+popover.background.magnifier button:checked:backdrop,
+.app-notification button:checked,
+popover.background.touch-selection button:checked,
+popover.background.magnifier button:checked,
+.osd button:active:backdrop,
+.osd button:active,
+.osd button:checked:backdrop,
+.osd button:checked {
+  color: white;
+  border-color: $negro-a70;
+  background-image: linear-gradient(to bottom, $fondo-1c1f2f-a98, $fondo-1c1f2f-a98);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  outline-color: $texto-seleccion-a30;
+@at-root .app-notification button:disabled:backdrop,
+popover.background.touch-selection button:disabled:backdrop,
+popover.background.magnifier button:disabled:backdrop,
+.app-notification button:disabled,
+popover.background.touch-selection button:disabled,
+popover.background.magnifier button:disabled,
+.osd button:disabled:backdrop,
+.osd button:disabled {
+  color: $gris-87898d;
+  border-color: $negro-a70;
+  background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root .app-notification button:backdrop,
+popover.background.touch-selection button:backdrop,
+popover.background.magnifier button:backdrop,
+.osd button:backdrop {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-image: linear-gradient(to bottom, $fondo-10131b-a98, $fondo-10131b-a98);
+  background-clip: padding-box;
+  box-shadow: none;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+@at-root .app-notification button.flat,
+popover.background.touch-selection button.flat,
+popover.background.magnifier button.flat,
+.osd button.flat {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  box-shadow: none;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-272c42-a98, $fondo-272c42-a98);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+  }
+  &:backdrop {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+@at-root .app-notification button.flat:active,
+popover.background.touch-selection button.flat:active,
+popover.background.magnifier button.flat:active,
+.app-notification button.flat:checked,
+popover.background.touch-selection button.flat:checked,
+popover.background.magnifier button.flat:checked,
+.osd button.flat:active,
+.osd button.flat:checked {
+  color: white;
+  border-color: $negro-a70;
+  background-image: linear-gradient(to bottom, $fondo-1c1f2f-a98, $fondo-1c1f2f-a98);
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  outline-color: $texto-seleccion-a30;
+@at-root button.suggested-action {
+  border: none;
+  box-shadow: none;
+  color: white;
+  border-radius: 8px;
+  background: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+@at-root .selection-mode windowcontrols button,
+button.suggested-action.flat {
+  box-shadow: none;
+  color: white;
+  border-radius: 8px;
+  background: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+@at-root button.suggested-action:hover {
+  color: white;
+  outline-color: $blanco-a30;
+  background-color: $color-00c1e4;
+  text-shadow: none;
+  opacity: 0.85;
+@at-root button.suggested-action:active,
+button.suggested-action:checked {
+  color: white;
+  outline-color: $blanco-a30;
+  background-color: $color-00c1e4;
+  text-shadow: none;
+@at-root .selection-mode windowcontrols button:backdrop,
+button.suggested-action:backdrop,
+button.suggested-action.flat:backdrop {
+  color: $blanco-a40;
+  outline-color: $blanco-a30;
+  background-color: $color-00c1e4;
+  text-shadow: none;
+  & label {
+    color: $blanco-a50;
+  }
+  &:active, &:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:active label, &:checked label {
+    color: $texto-seleccion-a70;
+  }
+  &:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &:disabled label {
+    color: $blanco-a50;
+  }
+  &:disabled:active, &:disabled:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+@at-root .selection-mode windowcontrols button:backdrop,
+.selection-mode windowcontrols button:disabled,
+.selection-mode windowcontrols button:backdrop:disabled,
+button.suggested-action.flat:backdrop,
+button.suggested-action.flat:disabled,
+button.suggested-action.flat:backdrop:disabled {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  color: $color-00c1e4-a80;
+@at-root button.suggested-action:disabled {
+  color: white;
+  outline-color: $blanco-a30;
+  background-color: $color-00c1e4;
+  text-shadow: none;
+  opacity: 0.75;
+  &:active, &:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $color-00c1e4;
+    text-shadow: none;
+  }
+  &:active label, &:checked label {
+    color: $texto-seleccion-a70;
+  }
+@at-root .osd button.suggested-action {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $color-00c1e4-a50;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-00c1e4-a70, $color-00c1e4-a70);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:active:backdrop, &:active, &:checked:backdrop, &:checked {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-00c1e4, $color-00c1e4);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:disabled:backdrop, &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+  &:backdrop {
+    color: $texto-seleccion;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-00c1e4-a50, $color-00c1e4-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+@at-root button.destructive-action {
+  border: none;
+  box-shadow: none;
+  color: white;
+  border-radius: 8px;
+  background: linear-gradient(to right, $color-ff416c, $color-ff4b2b);
+  &.flat {
+    box-shadow: none;
+    color: white;
+    border-radius: 8px;
+    background: linear-gradient(45deg, $color-5433ff, $color-e948ff, $color-ff005b);
+  }
+  &:hover {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+    opacity: 0.85;
+  }
+  &:active, &:checked {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &:backdrop, &.flat:backdrop {
+    color: $blanco-a40;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &:backdrop label, &.flat:backdrop label {
+    color: $blanco-a50;
+  }
+  &:backdrop:active, &:backdrop:checked, &.flat:backdrop:active, &.flat:backdrop:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &:backdrop:active label, &:backdrop:checked label, &.flat:backdrop:active label, &.flat:backdrop:checked label {
+    color: $texto-seleccion-a70;
+  }
+  &:backdrop:disabled, &.flat:backdrop:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &:backdrop:disabled label, &.flat:backdrop:disabled label {
+    color: $blanco-a50;
+  }
+  &:backdrop:disabled:active, &:backdrop:disabled:checked, &.flat:backdrop:disabled:active, &.flat:backdrop:disabled:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+  &.flat:backdrop, &.flat:disabled, &.flat:backdrop:disabled {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: inset 0 1px $blanco-a0;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    color: $color-ce1138-a80;
+  }
+  &:disabled {
+    color: white;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+    opacity: 0.75;
+  }
+  &:disabled:active, &:disabled:checked {
+    color: $texto-seleccion-a70;
+    outline-color: $blanco-a30;
+    background-color: $color-ce1138;
+    text-shadow: none;
+  }
+  &:disabled:active label, &:disabled:checked label {
+    color: $texto-seleccion-a70;
+  }
+@at-root .osd button.destructive-action {
+  color: $texto-seleccion;
+  border-color: $negro-a70;
+  background-color: $color-ce1138-a50;
+  background-clip: padding-box;
+  box-shadow: inset 0 1px $blanco-a10;
+  text-shadow: 0 1px black;
+  -gtk-icon-shadow: 0 1px black;
+  outline-color: $texto-seleccion-a30;
+  &:hover {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-ce1138-a70, $color-ce1138-a70);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: 0 1px black;
+    -gtk-icon-shadow: 0 1px black;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:active:backdrop, &:active, &:checked:backdrop, &:checked {
+    color: white;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-ce1138, $color-ce1138);
+    background-clip: padding-box;
+    box-shadow: inset 0 1px $blanco-a10;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+    outline-color: $texto-seleccion-a30;
+  }
+  &:disabled:backdrop, &:disabled {
+    color: $gris-87898d;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $fondo-282b32-a50, $fondo-282b32-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+  &:backdrop {
+    color: $texto-seleccion;
+    border-color: $negro-a70;
+    background-image: linear-gradient(to bottom, $color-ce1138-a50, $color-ce1138-a50);
+    background-clip: padding-box;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+  }
+@at-root .stack-switcher > button {
+  outline-offset: -3px;
+  & > label {
+    padding-left: 6px;
+    padding-right: 6px;
+  }
+  & > image {
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+  &.text-button {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  &.image-button {
+    padding-left: 2px;
+    padding-right: 2px;
+  }
+  &.needs-attention:active > label, &.needs-attention:active > image, &.needs-attention:checked > label, &.needs-attention:checked > image {
+    animation: none;
+    background-image: none;
+  }
+@at-root .inline-toolbar button,
+.inline-toolbar button:backdrop {
+  border-radius: 2px;
+  border-width: 1px;
+@at-root .primary-toolbar button,
+.primary-toolbar .raised button {
+  -gtk-icon-shadow: none;
+  &:hover, &:focus {
+    color: $texto-seleccion;
+    outline-color: $texto-seleccion-a30;
+    background-color: $acento;
+    text-shadow: none;
+  }
+}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}} // fin del grupo encadenado con @at-root (32 reglas)
+
+.stack-switcher > button.needs-attention > label,
+.stack-switcher > button.needs-attention > image,
+stacksidebar row.needs-attention > label {
+  animation: needs_attention 150ms ease-in;
+  background-image: radial-gradient(farthest-side, $color-e63bf2 96%, $color-e63bf2-a0);
+  background-size: 6px 6px, 6px 6px;
+  background-repeat: no-repeat;
+  background-position: right 3px, right 2px;
+  &:backdrop {
+    background-size: 6px 6px, 0 0;
+  }
+  &:dir(rtl) {
+    background-position: left 3px, left 2px;
+  }
+}
+
+toolbar button:hover {
+  font-weight: normal;
+  color: $texto;
+  background-color: $fondo-202435;
+  text-shadow: none;
+@at-root toolbar button:active {
+  font-weight: normal;
+  color: $texto;
+  background-color: $fondo-202435;
+  text-shadow: none;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.inline-toolbar toolbutton > button {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+  &:hover {
+    color: $texto-seleccion;
+  }
+  &:active, &:checked {
+    color: $color-af0cba;
+  }
+  &:disabled {
+    color: $texto-marcador;
+  }
+  &:disabled:active, &:disabled:checked {
+    color: $color-af0cba-a30;
+  }
+  &:backdrop {
+    color: $texto-marcador;
+  }
+  &:backdrop:active, &:backdrop:checked {
+    color: $color-af0cba;
+  }
+  &:backdrop:disabled {
+    color: $texto-marcador;
+  }
+  &:backdrop:disabled:active, &:backdrop:disabled:checked {
+    color: $color-af0cba-a30;
+  }
+}
+
+toolbar.inline-toolbar toolbutton > button.flat:backdrop,
+toolbar.inline-toolbar toolbutton:backdrop > button.flat:backdrop {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.inline-toolbar button,
+.inline-toolbar button:backdrop,
+.linked > button,
+.linked > button:hover,
+.linked > button:active,
+.linked > button:checked,
+.linked > button:backdrop,
+.linked:not(.vertical) > spinbutton:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text,
+.linked:not(.vertical) > entry,
+.linked > combobox > box > button.combo:dir(ltr),
+.linked > combobox > box > button.combo:dir(rtl) {
+  border: 1px solid $borde;
+  border-radius: 0;
+  border-right-style: none;
+  box-shadow: inset 0px 1px 0px 0px $blanco-a10;
+}
+
+.inline-toolbar button:first-child,
+.linked > button:first-child,
+combobox.linked button:nth-child(2):dir(rtl),
+.linked:not(.vertical) > combobox:first-child > box > button.combo,
+.linked:not(.vertical) > spinbutton:first-child:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text:first-child,
+.linked:not(.vertical) > entry:first-child {
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+@at-root .inline-toolbar button:last-child,
+.linked > button:last-child,
+combobox.linked button:nth-child(2):dir(ltr),
+.linked:not(.vertical) > combobox:last-child > box > button.combo,
+.linked:not(.vertical) > spinbutton:last-child:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text:last-child,
+.linked:not(.vertical) > entry:last-child {
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  border-right-style: solid;
+@at-root .inline-toolbar button:only-child,
+.linked > button:only-child,
+.linked:not(.vertical) > combobox:only-child > box > button.combo,
+.linked:not(.vertical) > spinbutton:only-child:not(.vertical),
+spinbutton.vertical.linked:not(.vertical) > text:only-child,
+.linked:not(.vertical) > entry:only-child {
+  border-radius: 3px;
+  border-style: solid;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.linked.vertical > button,
+.linked.vertical > button:hover,
+.linked.vertical > button:active,
+.linked.vertical > button:checked,
+.linked.vertical > button:backdrop,
+.linked.vertical > spinbutton:not(.vertical),
+spinbutton.vertical.linked > text,
+.linked.vertical > entry,
+.linked.vertical > combobox > box > button.combo {
+  border-style: solid solid none solid;
+  border-radius: 0;
+}
+
+.linked.vertical > button:first-child,
+.linked.vertical > combobox:first-child > box > button.combo,
+.linked.vertical > spinbutton:first-child:not(.vertical),
+spinbutton.vertical.linked > text:first-child,
+.linked.vertical > entry:first-child {
+  border-top-left-radius: 3px;
+  border-top-right-radius: 3px;
+@at-root .linked.vertical > button:last-child,
+.linked.vertical > combobox:last-child > box > button.combo,
+.linked.vertical > spinbutton:last-child:not(.vertical),
+spinbutton.vertical.linked > text:last-child,
+.linked.vertical > entry:last-child {
+  border-bottom-left-radius: 3px;
+  border-bottom-right-radius: 3px;
+  border-style: solid;
+@at-root .linked.vertical > button:only-child,
+.linked.vertical > combobox:only-child > box > button.combo,
+.linked.vertical > spinbutton:only-child:not(.vertical),
+spinbutton.vertical.linked > text:only-child,
+.linked.vertical > entry:only-child {
+  border-radius: 3px;
+  border-style: solid;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+modelbutton.flat,
+.menuitem.button.flat,
+modelbutton.flat:backdrop,
+modelbutton.flat:backdrop:hover,
+.menuitem.button.flat:backdrop,
+.menuitem.button.flat:backdrop:hover,
+calendar.button,
+calendar.button:hover,
+calendar.button:backdrop,
+calendar.button:disabled,
+button:link,
+button:visited,
+button:link:hover,
+button:link:active,
+button:link:checked,
+button:visited:hover,
+button:visited:active,
+button:visited:checked,
+.scale-popup button:hover,
+.scale-popup button:backdrop:hover,
+.scale-popup button:backdrop:disabled,
+.scale-popup button:backdrop {
+  background-color: transparent;
+  background-image: none;
+  border-color: transparent;
+  box-shadow: inset 0 1px $blanco-a0, 0 1px $blanco-a0;
+  text-shadow: none;
+  -gtk-icon-shadow: none;
+}
+
+/* menu buttons */
+modelbutton.flat,
+.menuitem.button.flat {
+  min-height: 26px;
+  padding-left: 5px;
+  padding-right: 5px;
+  border-radius: 3px;
+  outline-offset: -2px;
+  &:hover {
+    background-color: $fondo-252a3f;
+  }
+  & check:last-child, & radio:last-child {
+    margin-left: 8px;
+  }
+  & check:first-child, & radio:first-child {
+    margin-right: 8px;
+  }
+}
+
+modelbutton.flat arrow {
+  background: none;
+  &:hover {
+    background: none;
+  }
+  &.left {
+    -gtk-icon-source: -gtk-icontheme("pan-start-symbolic");
+  }
+  &.right {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+  }
+}
+
+button.color {
+  padding: 4px;
+  & colorswatch:only-child, & colorswatch:only-child overlay {
+    border-radius: 0;
+  }
+}
+
+notebook button,
+list button,
+.view button,
+iconview button,
+popover button {
+  box-shadow: none;
+  &:backdrop {
+    box-shadow: none;
+  }
+@at-root notebook .linked > button,
+list .linked > button,
+.view .linked > button,
+iconview .linked > button,
+popover .linked > button {
+  box-shadow: none;
+}} // fin del grupo encadenado con @at-root (2 reglas)

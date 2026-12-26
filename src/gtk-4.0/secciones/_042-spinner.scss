@@ -1,0 +1,9 @@
+// Sección «Spinner» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/***********
+ * Spinner *
+ ***********/
+menu spinner {
+  color: $acento;
+}

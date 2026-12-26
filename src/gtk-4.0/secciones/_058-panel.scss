@@ -1,0 +1,33 @@
+// Sección «Panel» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/*********
+ * Panel *
+ ********/
+.composited-indicator > revealer,
+.composited-indicator > revealer image,
+.composited-indicator > revealer label,
+.composited-indicator > revealer spinner {
+  color: $blanco-corto;
+  font-weight: bold;
+  text-shadow: 0 1px 2px $negro-a30, 0 1px 2px $negro-a50;
+  transition: all 200ms ease-in-out;
+  -gtk-icon-shadow: 0 1px 2px $negro-a30, 0 1px 2px $negro-a50;
+@at-root .composited-indicator > revealer image:first-child + label {
+  margin-left: 5px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.panel.color-light .composited-indicator > revealer,
+.panel.color-light .composited-indicator > revealer image,
+.panel.color-light .composited-indicator > revealer label,
+.panel.color-light .composited-indicator > revealer spinner {
+  color: $negro-a60;
+  text-shadow: 0 1px $blanco-a10;
+  -gtk-icon-shadow: 0 1px $blanco-a10;
+}

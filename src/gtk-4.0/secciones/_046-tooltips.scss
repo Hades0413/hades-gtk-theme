@@ -1,0 +1,177 @@
+// Sección «Tooltips» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/************
+ * Tooltips *
+ ************/
+tooltip {
+  padding: 4px;
+  /* not working */
+  border-radius: 4px;
+  box-shadow: none;
+  text-shadow: 0 1px black;
+  &.background {
+    background-color: $borde-0c0e15;
+    background-clip: padding-box;
+    border: 1px solid $blanco-a10;
+  }
+  & decoration {
+    background-color: transparent;
+  }
+  & * {
+    padding: 4px;
+    background-color: transparent;
+    color: white;
+  }
+}
+
+columnview.view,
+treeview.view {
+  border-left-color: $borde;
+  border-top-color: $borde;
+  &:selected:focus, &:selected {
+    border-radius: 0;
+    outline-color: $color-ed254e;
+  }
+  &:disabled {
+    color: $texto-inactivo;
+  }
+  &:disabled:selected {
+    color: $color-dc6ee4;
+  }
+  &:disabled:selected:backdrop {
+    color: $color-cc2cd8-a85;
+  }
+  &.separator {
+    min-height: 2px;
+    color: $borde;
+  }
+  &:backdrop {
+    border-left-color: $fondo-292c39;
+    border-top: $fondo-292c39;
+  }
+  &:drop(active) {
+    box-shadow: none;
+  }
+  & > dndtarget:drop(active) {
+    border-style: solid none;
+    border-width: 1px;
+    border-color: $color-f34f4d;
+  }
+  & > dndtarget:drop(active).after {
+    border-top-style: none;
+  }
+  & > dndtarget:drop(active).before {
+    border-bottom-style: none;
+  }
+  &.expander {
+    min-width: 16px;
+    min-height: 16px;
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic");
+    color: $gris-90939e;
+  }
+  &.expander:dir(rtl) {
+    -gtk-icon-source: -gtk-icontheme("pan-end-symbolic-rtl");
+  }
+  &.expander:hover {
+    color: $texto;
+  }
+  &.expander:selected {
+    color: $color-edb6f1;
+  }
+  &.expander:selected:hover {
+    color: $texto-seleccion;
+  }
+  &.expander:checked {
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+  }
+  &.progressbar {
+    border: 1px solid $color-f34f4d;
+    border-radius: 4px;
+    background-color: $acento;
+    background-image: linear-gradient(to bottom, $acento, $color-f34f4d);
+    box-shadow: inset 0 1px $blanco-a15, 0 1px $negro-a10;
+  }
+  &.progressbar:selected:focus, &.progressbar:selected {
+    box-shadow: inset 0 1px $blanco-a5;
+    background-image: image($fondo-base);
+  }
+  &.progressbar:selected:focus:backdrop, &.progressbar:selected:backdrop {
+    background-color: $fondo-base-sin-foco;
+  }
+  &.trough {
+    background-color: $texto-a10;
+  }
+  &.trough:selected:focus, &.trough:selected {
+    background-color: $color-f34f4d;
+  }
+  & > header > button {
+    color: $gris-b2b9d1;
+    background-color: $fondo-base;
+    font-weight: bold;
+    text-shadow: none;
+    box-shadow: none;
+  }
+  & > header > button:hover {
+    color: $gris-bbc0d1;
+    box-shadow: none;
+    transition: none;
+  }
+  & > header > button:active {
+    color: $texto;
+    transition: none;
+  }
+  & > header > button sort-indicator {
+    min-height: 16px;
+    min-width: 16px;
+  }
+  & > header > button sort-indicator.ascending {
+    -gtk-icon-source: -gtk-icontheme("pan-up-symbolic");
+  }
+  & > header > button sort-indicator.descending {
+    -gtk-icon-source: -gtk-icontheme("pan-down-symbolic");
+  }
+  & button.dnd:active, & button.dnd:selected, & button.dnd:hover, & button.dnd, & header.button.dnd:active, & header.button.dnd:selected, & header.button.dnd:hover, & header.button.dnd {
+    padding: 0 6px;
+    color: $color-ed254e;
+    background-image: none;
+    background-color: $acento;
+    border-style: none;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px $fondo-base;
+    text-shadow: none;
+    transition: none;
+  }
+  & acceleditor > label {
+    background-color: $acento;
+  }
+}
+
+columnview.view > header > button,
+treeview.view > header > button,
+columnview.view > header > button:hover,
+treeview.view > header > button:hover,
+columnview.view > header > button:active,
+treeview.view > header > button:active {
+  padding: 0 6px;
+  background-image: none;
+  border-style: none none solid solid;
+  border-color: $borde;
+  border-radius: 0;
+  text-shadow: none;
+@at-root columnview.view > header > button:disabled,
+treeview.view > header > button:disabled {
+  border-color: $fondo;
+  background-image: none;
+@at-root columnview.view > header > button:last-child:backdrop,
+treeview.view > header > button:last-child:backdrop,
+columnview.view > header > button:last-child,
+treeview.view > header > button:last-child {
+  border-right-style: none;
+}}} // fin del grupo encadenado con @at-root (3 reglas)

@@ -1,0 +1,162 @@
+// Sección «Frames» de hades/gtk-4.0/gtk.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/**********
+ * Frames *
+ **********/
+frame > border,
+.frame {
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  border: 1px solid $borde;
+  &.flat {
+    border-style: none;
+  }
+  &:backdrop {
+    border-color: $borde-sin-foco;
+  }
+}
+
+actionbar > revealer > box {
+  padding: 6px;
+  border-top: 1px solid $borde;
+  &:backdrop {
+    border-color: $borde-sin-foco;
+  }
+}
+
+scrolledwindow viewport.frame {
+  border-style: none;
+@at-root scrolledwindow overshoot.top {
+  background-image: radial-gradient(farthest-side at top, $fondo-12151f 85%, $fondo-12151f-a0), radial-gradient(farthest-side at top, $texto-a10, $texto-a0);
+  background-size: 100% 3%, 100% 50%;
+  background-repeat: no-repeat;
+  background-position: top;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: radial-gradient(farthest-side at top, $borde-sin-foco 85%, $borde-sin-foco-a0);
+    background-size: 100% 3%;
+    background-repeat: no-repeat;
+    background-position: top;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.bottom {
+  background-image: radial-gradient(farthest-side at bottom, $fondo-12151f 85%, $fondo-12151f-a0), radial-gradient(farthest-side at bottom, $texto-a10, $texto-a0);
+  background-size: 100% 3%, 100% 50%;
+  background-repeat: no-repeat;
+  background-position: bottom;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: radial-gradient(farthest-side at bottom, $borde-sin-foco 85%, $borde-sin-foco-a0);
+    background-size: 100% 3%;
+    background-repeat: no-repeat;
+    background-position: bottom;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.left {
+  background-image: radial-gradient(farthest-side at left, $fondo-12151f 85%, $fondo-12151f-a0), radial-gradient(farthest-side at left, $texto-a10, $texto-a0);
+  background-size: 3% 100%, 50% 100%;
+  background-repeat: no-repeat;
+  background-position: left;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: radial-gradient(farthest-side at left, $borde-sin-foco 85%, $borde-sin-foco-a0);
+    background-size: 3% 100%;
+    background-repeat: no-repeat;
+    background-position: left;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow overshoot.right {
+  background-image: radial-gradient(farthest-side at right, $fondo-12151f 85%, $fondo-12151f-a0), radial-gradient(farthest-side at right, $texto-a10, $texto-a0);
+  background-size: 3% 100%, 50% 100%;
+  background-repeat: no-repeat;
+  background-position: right;
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+  &:backdrop {
+    background-image: radial-gradient(farthest-side at right, $borde-sin-foco 85%, $borde-sin-foco-a0);
+    background-size: 3% 100%;
+    background-repeat: no-repeat;
+    background-position: right;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+  }
+@at-root scrolledwindow undershoot.top {
+  background-color: transparent;
+  background-image: linear-gradient(to left, $blanco-a20 50%, $negro-a20 50%);
+  padding-top: 1px;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  background-origin: content-box;
+  background-position: center top;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.bottom {
+  background-color: transparent;
+  background-image: linear-gradient(to left, $blanco-a20 50%, $negro-a20 50%);
+  padding-bottom: 1px;
+  background-size: 10px 1px;
+  background-repeat: repeat-x;
+  background-origin: content-box;
+  background-position: center bottom;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.left {
+  background-color: transparent;
+  background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+  padding-left: 1px;
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+  background-origin: content-box;
+  background-position: left center;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow undershoot.right {
+  background-color: transparent;
+  background-image: linear-gradient(to top, $blanco-a20 50%, $negro-a20 50%);
+  padding-right: 1px;
+  background-size: 1px 10px;
+  background-repeat: repeat-y;
+  background-origin: content-box;
+  background-position: right center;
+  border: none;
+  box-shadow: none;
+@at-root scrolledwindow junction {
+  border-color: transparent;
+  border-image: #{"linear-gradient(to bottom, #{$borde} 1px, transparent 1px) 0 0 0 1/0 1px stretch"};
+  background-color: $fondo-171a27;
+  &:dir(rtl) {
+    border-image-slice: 0 1 0 0;
+  }
+  &:backdrop {
+    border-image-source: linear-gradient(to bottom, $borde-sin-foco 1px, transparent 1px);
+    background-color: $fondo-10131b;
+    transition: 200ms ease-out;
+  }
+}}}}}}}}}} // fin del grupo encadenado con @at-root (10 reglas)
+
+separator {
+  background: $negro-a10;
+}
