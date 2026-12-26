@@ -1,0 +1,99 @@
+// Sección «End Session Dialog» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* End Session Dialog */
+.end-session-dialog {
+  spacing: 42px;
+  border: none;
+  & .modal-dialog-linked-button:last-child {
+    background-gradient-start: $acento !important;
+    background-gradient-end: $color-e1dd8f !important;
+    background-gradient-direction: horizontal;
+    color: $blanco-corto;
+  }
+  & .modal-dialog-linked-button:last-child:hover, & .modal-dialog-linked-button:last-child:focus {
+    background: $calido-f09d20;
+    color: $blanco-corto;
+  }
+}
+
+.end-session-dialog-list {
+  padding-top: 20px;
+}
+
+.end-session-dialog-layout {
+  padding-left: 17px;
+  &:rtl {
+    padding-right: 17px;
+  }
+}
+
+.end-session-dialog-description {
+  width: 28em;
+  padding-bottom: 10px;
+  &:rtl {
+    text-align: right;
+  }
+}
+
+.end-session-dialog-warning {
+  width: 28em;
+  color: $calido-f47d49;
+  padding-top: 6px;
+  &:rtl {
+    text-align: right;
+  }
+}
+
+.end-session-dialog-logout-icon {
+  border-radius: 3px;
+  width: 48px;
+  height: 48px;
+  background-size: contain;
+}
+
+.end-session-dialog-shutdown-icon {
+  color: $calido-c97e0e;
+  width: 48px;
+  height: 48px;
+}
+
+.end-session-dialog-inhibitor-layout {
+  spacing: 16px;
+  max-height: 200px;
+  padding-right: 65px;
+  padding-left: 65px;
+}
+
+.end-session-dialog-session-list,
+.end-session-dialog-app-list {
+  spacing: 1em;
+}
+
+.end-session-dialog-list-header {
+  font-weight: bold;
+  &:rtl {
+    text-align: right;
+  }
+}
+
+.end-session-dialog-app-list-item,
+.end-session-dialog-session-list-item {
+  spacing: 1em;
+}
+
+.end-session-dialog-app-list-item-name,
+.end-session-dialog-session-list-item-name {
+  font-weight: bold;
+}
+
+.end-session-dialog-app-list-item-description {
+  color: $gris-b5bac6;
+  font-size: 10pt;
+}

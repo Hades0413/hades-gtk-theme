@@ -1,0 +1,53 @@
+// Sección «Workspace Switcher» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/* Workspace Switcher */
+.workspace-switcher-group {
+  padding: 12px;
+}
+
+.workspace-switcher {
+  background: transparent;
+  border: 0px;
+  border-radius: 0px;
+  padding: 0px;
+  spacing: 8px;
+}
+
+.ws-switcher-active-up,
+.ws-switcher-active-down,
+.ws-switcher-active-left,
+.ws-switcher-active-right {
+  height: 50px;
+  background-color: $acento;
+  color: $gris-f7f7f7;
+  border: none;
+  background-size: 32px;
+  border-radius: 8px;
+}
+
+.ws-switcher-active-up {
+  background-image: url("assets/ws-switch-arrow-up.png");
+}
+
+.ws-switcher-active-down {
+  background-image: url("assets/ws-switch-arrow-down.png");
+}
+
+.ws-switcher-box {
+  height: 50px;
+  border: 1px solid $texto-a10;
+  background: $borde-050508-a95;
+  border-radius: 8px;
+}
+
+.osd-window,
+.resize-popup,
+.switcher-list,
+.workspace-switcher-container {
+  color: $texto;
+  background-color: $fondo-base-a95;
+  border: none;
+  border-radius: 2px;
+  padding: 12px;
+}

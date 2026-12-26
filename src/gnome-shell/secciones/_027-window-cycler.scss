@@ -1,0 +1,7 @@
+// Sección «Window Cycler» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/* Window Cycler */
+.cycler-highlight {
+  border: 5px solid $acento;
+}

@@ -1,0 +1,37 @@
+// Sección «Entries» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Entries */
+StEntry {
+  background-color: $fondo-222638;
+  border-color: $fondo-12151e;
+  box-shadow: 0 1px 2px $negro-a10;
+  border-radius: 2px;
+  padding: 4px;
+  border-width: 0;
+  color: $texto;
+  selection-background-color: $acento;
+  selected-color: $gris-f7f7f7;
+  &:focus {
+    border-color: $calido-faa80f-a60;
+    box-shadow: none !important;
+  }
+  &:insensitive {
+    color: $gris-6e717d;
+    box-shadow: 0 1px 2px $negro-a10;
+  }
+  & StIcon.capslock-warning {
+    icon-size: 16px;
+    warning-color: $calido-f47d49;
+    padding: 0 4px;
+  }
+  & StLabel.hint-text {
+    color: $texto-a70;
+  }
+}

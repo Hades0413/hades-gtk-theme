@@ -1,0 +1,43 @@
+// Sección «DASHBOARD» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* DASHBOARD */
+#dash {
+  font-size: 9pt;
+  color: white;
+  padding: 6px 0;
+  border-left: 0px;
+  border-radius: 0px 5px 5px 0px;
+  &:rtl {
+    border-radius: 9px 0 0 9px;
+  }
+  & .placeholder {
+    background-image: url("assets/dash-placeholder.svg");
+    background-size: contain;
+    height: 24px;
+  }
+  & .empty-dash-drop-target {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.dash-item-container > StWidget {
+  padding: 4px 8px;
+}
+
+.dash-label {
+  border-radius: 7px;
+  padding: 4px 12px;
+  color: white;
+  background-color: $fondo-a95;
+  text-align: center;
+  border: 1px solid $fondo-12151e;
+  -x-offset: 8px;
+}

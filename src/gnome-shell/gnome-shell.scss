@@ -1,0 +1,45 @@
+// Punto de entrada de hades/gnome-shell/gnome-shell.css.
+// Compilar con `pnpm build` (scripts/build.mjs). Las secciones se cargan en el mismo
+// orden que tenían en el CSS: en CSS el orden importa, no lo cambies.
+
+@use "secciones/001-drawing-mixins" as *;
+@use "secciones/002-globals" as *;
+@use "secciones/003-widgets" as *;
+@use "secciones/004-buttons" as *;
+@use "secciones/005-entries" as *;
+@use "secciones/006-scrollbars" as *;
+@use "secciones/007-slider" as *;
+@use "secciones/008-check-boxes" as *;
+@use "secciones/009-switches" as *;
+@use "secciones/010-links" as *;
+@use "secciones/011-modal-dialogs" as *;
+@use "secciones/012-message-dialog" as *;
+@use "secciones/013-end-session-dialog" as *;
+@use "secciones/014-shellmountoperation-dialogs" as *;
+@use "secciones/015-password-or-authentication-dialog" as *;
+@use "secciones/016-polkit-dialog" as *;
+@use "secciones/017-audio-selection-dialog" as *;
+@use "secciones/018-access-dialog" as *;
+@use "secciones/019-geolocation-dialog" as *;
+@use "secciones/020-extension-dialog" as *;
+@use "secciones/021-inhibit-shortcuts-dialog" as *;
+@use "secciones/022-network-agent-dialog" as *;
+@use "secciones/023-popovers-menus" as *;
+@use "secciones/024-osd" as *;
+@use "secciones/025-pad-osd" as *;
+@use "secciones/026-app-switcher" as *;
+@use "secciones/027-window-cycler" as *;
+@use "secciones/028-workspace-switcher" as *;
+@use "secciones/029-tiled-window-previews" as *;
+@use "secciones/030-top-bar" as *;
+@use "secciones/031-message-list" as *;
+@use "secciones/032-world-clocks" as *;
+@use "secciones/033-weather" as *;
+@use "secciones/034-network-dialogs" as *;
+@use "secciones/035-overview" as *;
+@use "secciones/036-dashboard" as *;
+@use "secciones/037-app-vault-grid" as *;
+@use "secciones/038-notifications-message-tray" as *;
+@use "secciones/039-eeeky-things" as *;
+@use "secciones/040-on-screen-keyboard" as *;
+@use "secciones/041-auth-dialogs-screen-shield" as *;

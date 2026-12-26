@@ -1,0 +1,36 @@
+// Sección «Scrollbars» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Scrollbars */
+StScrollView.vfade {
+  -st-vfade-offset: 68px;
+@at-root StScrollView.hfade {
+  -st-hfade-offset: 68px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+StScrollBar {
+  padding: 0;
+@at-root StScrollView StScrollBar {
+  min-width: 14px;
+  min-height: 14px;
+@at-root StScrollBar StBin#trough {
+  border-radius: 0;
+  background-color: transparent;
+@at-root StScrollBar StButton#vhandle,
+StScrollBar StButton#hhandle {
+  border-radius: 8px;
+  background-color: $fondo-3a3d4a;
+  margin: 3px;
+  &:hover {
+    background-color: $gris-a1a5af;
+  }
+  &:active {
+    background-color: $acento;
+  }
+}}}} // fin del grupo encadenado con @at-root (4 reglas)

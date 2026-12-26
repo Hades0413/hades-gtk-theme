@@ -1,0 +1,130 @@
+// Sección «Message list» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Message list */
+.message-list {
+  width: 31.5em;
+  & .message-title, & .message-content, & .message-body {
+    color: $gris-b5bac6;
+  }
+}
+
+.message-list-clear-button.button {
+  color: $texto;
+  background-color: $fondo-202435;
+  box-shadow: none;
+  border: 1px solid $fondo-12151e;
+  text-shadow: 0 1px black;
+  icon-shadow: 0 1px black;
+  border: 1px solid $fondo-12151e;
+  margin: 1.5em 1.5em 0;
+  &:hover, &:focus {
+    background-color: $fondo-252a3e;
+    color: $gris-f7f7f7;
+    border: 1px solid $fondo-12151e;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+  }
+}
+
+.message-list-sections {
+  spacing: 1em;
+}
+
+.message-list-section,
+.message-list-section-list {
+  spacing: 0.4em;
+}
+
+.message-list-section-close > StIcon {
+  icon-size: 16px;
+  border-radius: 16px;
+  padding: 8px;
+  color: $texto;
+  background-color: transparent;
+@at-root .message-list-section-close:hover > StIcon,
+.message-list-section-close:focus > StIcon .message-list-section-close:active > StIcon {
+  color: $acento;
+  background: transparent;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.message {
+  border: 1px solid $fondo-0e1018;
+  border-radius: 3px;
+  background: $fondo;
+  box-shadow: none;
+  &:hover, &:focus {
+    background-color: $fondo;
+    box-shadow: 2px 0px 0px 0px $color-8500f7 inset;
+  }
+}
+
+.message-icon-bin {
+  padding: 10px 3px 10px 10px;
+  &:rtl {
+    padding: 10px 10px 10px 3px;
+  }
+}
+
+.message-icon-bin > StIcon {
+  icon-size: 16px;
+  -st-icon-style: symbolic;
+}
+
+.message-secondary-bin {
+  padding: 0 12px;
+}
+
+.message-secondary-bin > .event-time {
+  color: $gris-989fb0;
+  font-size: 0.7em;
+  /* HACK: the label should be baseline-aligned with a 1em label,
+           fake this with some bottom padding */
+  padding-bottom: 0.13em;
+}
+
+.message-secondary-bin > StIcon {
+  icon-size: 16px;
+}
+
+.message-content {
+  padding: 10px;
+  & *:hover > StIcon, & *:focus > StIcon {
+    color: $acento;
+  }
+}
+
+.message-media-control {
+  padding: 12px;
+  color: $gris-8991a5;
+  &:last-child:ltr {
+    padding-right: 18px;
+  }
+  &:last-child:rtl {
+    padding-left: 18px;
+  }
+  &:hover {
+    color: $texto;
+  }
+  &:insensitive {
+    color: $fondo-575e71;
+  }
+}
+
+.media-message-cover-icon {
+  icon-size: 48px !important;
+  &.fallback {
+    color: $fondo-2b3148;
+    background-color: $fondo-base;
+    border: 2px solid $fondo-base;
+    border-radius: 2px;
+    icon-size: 16px;
+    padding: 8px;
+  }
+}

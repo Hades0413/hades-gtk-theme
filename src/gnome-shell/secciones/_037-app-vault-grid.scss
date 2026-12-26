@@ -1,0 +1,186 @@
+// Sección «App Vault Grid» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* App Vault/Grid */
+.icon-grid {
+  spacing: 30px;
+  -shell-grid-horizontal-item-size: 136px;
+  -shell-grid-vertical-item-size: 136px;
+  & .overview-icon {
+    icon-size: 96px;
+  }
+}
+
+.system-action-icon {
+  background-color: black;
+  color: white;
+  border-radius: 99px;
+  icon-size: 48px;
+}
+
+.app-view-controls {
+  padding-bottom: 32px;
+}
+
+.app-view-control {
+  padding: 4px 32px;
+  &:checked {
+    background-gradient-start: $acento !important;
+    background-gradient-end: $color-e1dd8f !important;
+    background-gradient-direction: horizontal;
+    color: $blanco-corto;
+  }
+  &:hover {
+    border: none;
+  }
+  &:first-child {
+    border-right-width: 0;
+    border-radius: 3px 0 0 3px;
+  }
+  &:last-child {
+    border-radius: 0 3px 3px 0;
+  }
+}
+
+.app-well-app,
+.app-well-app.app-folder,
+.show-apps,
+.grid-search-result {
+  border: none;
+  &:active .overview-icon, &:checked .overview-icon {
+    background-color: $borde-0b0c12-a85;
+    box-shadow: inset 0 1px 2px $negro-a15;
+    color: $texto;
+  }
+  &:hover .overview-icon, &:focus .overview-icon, &:selected .overview-icon {
+    background-color: $fondo-base-a50;
+    transition-duration: 0ms;
+    border-image: none;
+    background-image: none;
+  }
+}
+
+.app-well-app-running-dot {
+  width: 4px;
+  height: 4px;
+  background-color: $acento;
+  border-radius: 10px !important;
+  box-shadow: 0px 0px 5px 4px $calido-faa80f-a80;
+  margin-bottom: 0px;
+}
+
+.app-well-app .overview-icon,
+.app-well-app.app-folder .overview-icon,
+.show-apps .overview-icon,
+.grid-search-result .overview-icon {
+  color: $gris-f7f7f7;
+  border-radius: 2px;
+  padding: 7px 6px;
+  border: none;
+  transition-duration: 100ms;
+  text-align: center;
+  box-shadow: 0 1px 2px $negro-a10;
+}
+
+.app-well-app.app-folder > .overview-icon {
+  background-color: $fondo-base-a35;
+}
+
+.show-apps .show-apps-icon {
+  color: white;
+}
+
+.show-apps:checked .show-apps-icon,
+.show-apps:focus .show-apps-icon {
+  color: $texto;
+  transition-duration: 100ms;
+}
+
+.app-folder-popup {
+  -arrow-border-radius: 8px;
+  -arrow-background-color: $fondo-base-a50;
+  -arrow-base: 24px;
+  -arrow-rise: 11px;
+}
+
+.app-folder-popup-bin {
+  padding: 5px;
+  background: $fondo-base-a50;
+}
+
+.app-folder-icon {
+  padding: 5px;
+  spacing-rows: 5px;
+  spacing-columns: 5px;
+}
+
+.page-indicator {
+  padding: 15px 20px;
+  & .page-indicator-icon {
+    width: 12px;
+    height: 12px;
+    border-radius: 12px;
+    background-image: none;
+    background-color: $blanco-a30;
+  }
+  &:hover .page-indicator-icon {
+    background-image: none;
+    background-color: $blanco-a50;
+  }
+  &:active .page-indicator-icon {
+    background-image: none;
+    background-color: $blanco-a70;
+  }
+  &:checked .page-indicator-icon {
+    background-image: none;
+    background-color: $blanco;
+    transition-duration: 0s;
+  }
+}
+
+.app-well-app > .overview-icon.overview-icon-with-label,
+.grid-search-result .overview-icon.overview-icon-with-label {
+  padding: 10px 8px 5px 8px;
+  spacing: 4px;
+}
+
+.workspace-thumbnails {
+  visible-width: 32px;
+  spacing: 11px;
+  padding: 8px;
+  border-radius: 0;
+  &:rtl {
+    border-radius: 0;
+  }
+}
+
+.workspace-thumbnail-indicator {
+  border: 4px solid $calido-faa80f-a50;
+  box-shadow: 0 1px 2px $negro-a10;
+  padding: 0;
+}
+
+.search-display > StBoxLayout,
+.all-apps,
+.frequent-apps > StBoxLayout {
+  padding: 0px 88px 10px 88px;
+}
+
+.workspace-thumbnails {
+  color: $texto;
+  background-color: transparent;
+  border: none;
+}
+
+.search-statustext,
+.no-frequent-applications-label {
+  font-size: 2em;
+  font-weight: bold;
+  color: $texto;
+}

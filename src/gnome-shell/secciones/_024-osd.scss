@@ -1,0 +1,36 @@
+// Sección «OSD» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* OSD */
+.osd-window {
+  text-align: center;
+  font-weight: bold;
+  spacing: 1em;
+  margin: 32px;
+  min-width: 64px;
+  min-height: 64px;
+  & .osd-monitor-label {
+    font-size: 3em;
+  }
+  & .level {
+    height: 0.4em;
+    border-radius: 0.3em;
+    color: $texto;
+    border: 1px solid $fondo-12151e;
+    -barlevel-height: 0.4em;
+    -barlevel-background-color: $negro-a50;
+    -barlevel-active-background-color: $acento;
+    -barlevel-overdrive-color: $acento;
+    -barlevel-overdrive-separator-width: 0.2em;
+  }
+  & .level-bar {
+    background-color: $acento;
+    border-radius: 0.3em;
+  }
+}

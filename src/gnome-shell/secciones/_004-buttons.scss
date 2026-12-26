@@ -1,0 +1,109 @@
+// Sección «Buttons» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Buttons */
+.button {
+  color: $texto;
+  background-color: $fondo-202435;
+  box-shadow: none;
+  border: 1px solid $fondo-12151e;
+  text-shadow: 0 1px black;
+  icon-shadow: 0 1px black;
+  border: 1px solid $fondo-12151e;
+  border-radius: 4px;
+  border-width: 0;
+  padding: 4px 32px;
+  &:focus {
+    background-color: $fondo-272c42;
+    color: $gris-f7f7f7;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+    box-shadow: none !important;
+    border: 1px solid $fondo-12151e;
+  }
+  &:insensitive {
+    color: $gris-6e717d;
+    background-color: $fondo-2b2e3a-a66;
+    box-shadow: inset 0 1px 2px $negro-a10;
+    border: none;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+  &:active {
+    color: $acento;
+    background-color: $fondo-base-a95;
+    border: 1px solid $fondo-12151e;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+  &:hover {
+    background-color: $fondo-252a3e;
+    color: $gris-f7f7f7;
+    border: 1px solid $fondo-12151e;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+  }
+}
+
+.modal-dialog-linked-button {
+  padding: 10px;
+  border: 1px solid $fondo-12151e;
+  color: $texto;
+  background: $fondo-0e1018;
+  text-shadow: none;
+  icon-shadow: none;
+  box-shadow: none;
+  &:insensitive {
+    color: $gris-6e717d;
+    background-color: $fondo-2b2e3a-a66;
+    box-shadow: inset 0 1px 2px $negro-a10;
+    border: none;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+  &:active {
+    color: $acento;
+    background-color: $fondo-base-a95;
+    border: 1px solid $fondo-12151e;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+  &:focus {
+    background-color: $fondo-272c42;
+    color: $gris-f7f7f7;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+    box-shadow: none !important;
+    border: 1px solid $fondo-12151e;
+  }
+  &:focus:hover {
+    background-color: $fondo-272c42;
+    color: $gris-f7f7f7;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+    box-shadow: none !important;
+    border: 1px solid $fondo-12151e;
+  }
+  &:hover {
+    background-color: $fondo-252a3e;
+    color: $gris-f7f7f7;
+    border: 1px solid $fondo-12151e;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+  }
+  &:first-child {
+    border-radius: 0px 0px 0px 2px;
+  }
+  &:last-child {
+    border-radius: 0px 0px 2px 0px;
+  }
+  &:first-child:last-child {
+    border-radius: 0px 0px 2px 2px;
+  }
+}

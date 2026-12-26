@@ -1,0 +1,20 @@
+// Reglas añadidas a mano al final de hades/gnome-shell/gnome-shell.css, después de la línea
+// `sourceMappingURL` del CSS que generó Sass. scripts/build.mjs las compila aparte y las
+// añade tras esa línea, como estaban.
+
+/* Ajustes rápidos (GNOME 43+): el tema da a los menús «padding: 15px 0»,
+   que deja este menú sin margen a los lados. Solo se añade el margen lateral. */
+.popup-menu .popup-menu-content.quick-settings {
+  padding-left: 18px;
+  padding-right: 18px;
+  @at-root {
+/* En los botones del tema, :hover/:focus/:active añaden un borde de 1px que
+   no existe en reposo y el contenido salta. En este menú el borde no cambia
+   y el hover se suaviza. */
+  }
+@at-root .quick-settings .button {
+  transition-duration: 150ms;
+  &:hover, &:focus, &:active, &:checked {
+    border-width: 0;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)

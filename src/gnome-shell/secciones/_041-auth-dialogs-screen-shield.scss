@@ -1,0 +1,421 @@
+// Sección «Auth Dialogs & Screen Shield» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Auth Dialogs & Screen Shield */
+.framed-user-icon {
+  background-size: contain;
+  border: 2px solid $texto;
+  color: $texto;
+  border-radius: 3px;
+  &:hover {
+    border-color: white;
+    color: white;
+  }
+}
+
+.login-dialog-banner-view {
+  padding-top: 24px;
+  max-width: 23em;
+}
+
+.login-dialog {
+  border: none;
+  background-color: transparent;
+  & .modal-dialog-button-box {
+    spacing: 3px;
+  }
+  & .modal-dialog-button {
+    padding: 3px 18px;
+  }
+  & .modal-dialog-button:default {
+    color: $texto;
+    background-color: $fondo-202435;
+    box-shadow: none;
+    border: 1px solid $fondo-12151e;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+    border: 1px solid $fondo-12151e;
+  }
+  & .modal-dialog-button:default:hover, & .modal-dialog-button:default:focus {
+    background-color: $fondo-252a3e;
+    color: $gris-f7f7f7;
+    border: 1px solid $fondo-12151e;
+    text-shadow: 0 1px black;
+    icon-shadow: 0 1px black;
+  }
+  & .modal-dialog-button:default:active {
+    color: $acento;
+    background-color: $acento;
+    border: 1px solid $fondo-12151e;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+  & .modal-dialog-button:default:insensitive {
+    color: $gris-6e717d;
+    background-color: $fondo-2b2e3a-a66;
+    box-shadow: inset 0 1px 2px $negro-a10;
+    border: none;
+    text-shadow: none;
+    icon-shadow: none;
+  }
+}
+
+.login-dialog-logo-bin {
+  padding: 24px 0px;
+}
+
+.login-dialog-banner {
+  color: $gris-a6acbb;
+}
+
+.login-dialog-button-box {
+  spacing: 5px;
+}
+
+.login-dialog-message-warning {
+  color: $calido-f47d49;
+}
+
+.login-dialog-message-hint {
+  padding-top: 0;
+  padding-bottom: 20px;
+}
+
+.login-dialog-user-selection-box {
+  padding: 100px 0px;
+}
+
+.login-dialog-not-listed-label {
+  padding-left: 2px;
+@at-root .login-dialog-not-listed-button:focus .login-dialog-not-listed-label,
+.login-dialog-not-listed-button:hover .login-dialog-not-listed-label {
+  color: $texto;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.login-dialog-not-listed-label {
+  font-size: 90%;
+  font-weight: bold;
+  color: $gris-6d768e;
+  padding-top: 1em;
+}
+
+.login-dialog-user-list-view {
+  -st-vfade-offset: 1em;
+}
+
+.login-dialog-user-list {
+  spacing: 12px;
+  padding: 0.2em;
+  width: 23em;
+  &:expanded .login-dialog-user-list-item:selected {
+    background-color: $acento;
+    color: $gris-f7f7f7;
+  }
+  &:expanded .login-dialog-user-list-item:logged-in {
+    border-right: 2px solid $acento;
+  }
+}
+
+.login-dialog-user-list-item {
+  border-radius: 5px;
+  padding: 0.2em;
+  color: $gris-6d768e;
+  &:ltr {
+    padding-right: 1em;
+  }
+  &:rtl {
+    padding-left: 1em;
+  }
+  & .login-dialog-timed-login-indicator {
+    height: 2px;
+    margin: 2px 0 0 0;
+    background-color: $texto;
+  }
+  &:focus .login-dialog-timed-login-indicator {
+    background-color: $gris-f7f7f7;
+  }
+}
+
+.login-dialog-username,
+.user-widget-label {
+  color: $texto;
+  font-size: 120%;
+  font-weight: bold;
+  text-align: left;
+  padding-left: 15px;
+}
+
+.user-widget-label:ltr {
+  padding-left: 18px;
+@at-root .user-widget-label:rtl {
+  padding-right: 18px;
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.login-dialog-prompt-layout {
+  padding-top: 24px;
+  padding-bottom: 12px;
+  spacing: 8px;
+  width: 23em;
+}
+
+.login-dialog-prompt-label {
+  color: $gris-8991a5;
+  font-size: 110%;
+  padding-top: 1em;
+}
+
+.login-dialog-session-list-button StIcon {
+  icon-size: 1.25em;
+}
+
+.login-dialog-session-list-button {
+  color: $gris-6d768e;
+  &:hover, &:focus {
+    color: $texto;
+  }
+  &:active {
+    color: $fondo-414654;
+  }
+}
+
+.screen-shield-arrows {
+  padding-bottom: 3em;
+}
+
+.screen-shield-arrows Gjs_Arrow {
+  color: white;
+  width: 80px;
+  height: 48px;
+  -arrow-thickness: 12px;
+  -arrow-shadow: 0 1px 1px $negro-a40;
+}
+
+.screen-shield-clock {
+  color: white;
+  text-shadow: 0px 1px 2px $negro-a60;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: 1.5em;
+}
+
+.screen-shield-clock-time {
+  font-size: 72pt;
+  text-shadow: 0px 2px 2px $negro-a40;
+}
+
+.screen-shield-clock-date {
+  font-size: 28pt;
+}
+
+.screen-shield-notifications-container {
+  spacing: 6px;
+  width: 30em;
+  background-color: transparent;
+  max-height: 500px;
+  & .summary-notification-stack-scrollview {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  & .notification, & .screen-shield-notification-source {
+    padding: 12px 6px;
+    border: 1px solid $texto;
+    background-color: $fondo-base-a45;
+    color: $texto;
+    border-radius: 4px;
+  }
+  & .notification {
+    margin-right: 15px;
+  }
+}
+
+.screen-shield-notification-label {
+  font-weight: bold;
+  padding: 0px 0px 0px 12px;
+}
+
+.screen-shield-notification-count-text {
+  padding: 0px 0px 0px 12px;
+}
+
+#panel.lock-screen {
+  background-color: $fondo-base-a45;
+}
+
+.screen-shield-background {
+  background: black;
+  box-shadow: 0px 2px 4px $negro-a40;
+}
+
+#lockDialogGroup {
+  background: $fondo-2e3436 url(resource:///org/gnome/shell/theme/noise-texture.png);
+  background-repeat: repeat;
+}
+
+#screenShieldNotifications StButton#vhandle,
+#screenShieldNotifications StButton#hhandle {
+  background-color: $fondo-base-a30;
+  &:hover, &:focus {
+    background-color: $fondo-base-a50;
+  }
+  &:active {
+    background-color: $calido-faa80f-a50;
+  }
+}
+
+#LookingGlassDialog {
+  background-color: $negro-a80;
+  spacing: 4px;
+  padding: 4px;
+  border: 2px solid grey;
+  border-radius: 4px;
+  & > #Toolbar {
+    border: 1px solid grey;
+    border-radius: 4px;
+  }
+  & .labels {
+    spacing: 4px;
+  }
+  & .notebook-tab {
+    -natural-hpadding: 12px;
+    -minimum-hpadding: 6px;
+    font-weight: bold;
+    color: $gris-cccccc-corto;
+    transition-duration: 100ms;
+    padding-left: 0.3em;
+    padding-right: 0.3em;
+  }
+  & .notebook-tab:hover {
+    color: white;
+    text-shadow: black 0px 2px 2px;
+  }
+  & .notebook-tab:selected {
+    border-bottom-width: 2px;
+    border-color: $calido-e7a43e;
+    color: white;
+    text-shadow: black 0px 2px 2px;
+  }
+  & StBoxLayout#EvalBox {
+    padding: 4px;
+    spacing: 4px;
+  }
+  & StBoxLayout#ResultsArea {
+    spacing: 4px;
+  }
+}
+
+.lg-dialog StEntry {
+  selection-background-color: $gris-bbbbbb;
+  selected-color: $negro-500;
+@at-root .lg-dialog .shell-link {
+  color: $gris-999999;
+  &:hover {
+    color: $gris-dddddd;
+  }
+}} // fin del grupo encadenado con @at-root (2 reglas)
+
+.lg-completions-text {
+  font-size: 0.9em;
+  font-style: italic;
+}
+
+.lg-obj-inspector-title {
+  spacing: 4px;
+}
+
+.lg-obj-inspector-button {
+  border: 1px solid gray;
+  padding: 4px;
+  border-radius: 4px;
+  &:hover {
+    border: 1px solid $blanco;
+  }
+}
+
+#lookingGlassExtensions {
+  padding: 4px;
+}
+
+.lg-extensions-list {
+  padding: 4px;
+  spacing: 6px;
+}
+
+.lg-extension {
+  border: 1px solid $gris-6f6f6f;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.lg-extension-name {
+  font-weight: bold;
+}
+
+.lg-extension-meta {
+  spacing: 6px;
+}
+
+#LookingGlassPropertyInspector {
+  background: $negro-a80;
+  border: 2px solid grey;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.openweather-current-summarybox,
+.openweather-forecast-icon,
+.openweather-current-databox-captions,
+.openweather-current-databox-values,
+.openweather-current-icon,
+.openweather-forecast-summary,
+.openweather-forecast-temperature {
+  background: transparent;
+}
+
+.openweather-current-databox-captions,
+.openweather-forecast-day {
+  color: $acento;
+}
+
+/* Pop_OS COSMIC Dock styling, append !important to any changed rules */
+.cosmic-dock #dock {
+  border-radius: 12px 12px 12px 12px !important;
+  border: 0 !important;
+  background-color: $fondo-12151e;
+  margin: 4px !important;
+}
+
+.cosmic-dock.extended #dock {
+  border-radius: 0px !important;
+  margin: 0 !important;
+}
+
+.cosmic-dock.extended.side #dock {
+  border-top-width: 0 !important;
+  border-bottom-width: 0 !important;
+}
+
+.cosmic-dock.extended.side.left #dock {
+  border-left-width: 0 !important;
+}
+
+.cosmic-dock.extended.side.right #dock {
+  border-right-width: 0 !important;
+}
+
+.cosmic-dock.extended.bottom #dock {
+  border-bottom-width: 0 !important;
+  border-left-width: 0 !important;
+  border-right-width: 0 !important;
+}
+
+.cosmic-dock .app-well-app:hover .overview-icon,
+.cosmic-dock .app-well-app:focus .overview-icon,
+.cosmic-dock .app-well-app:selected .overview-icon {
+  border-radius: 11px;
+}

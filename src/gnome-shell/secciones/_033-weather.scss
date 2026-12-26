@@ -1,0 +1,110 @@
+// Sección «Weather» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Weather */
+.weather-button .weather-header {
+  color: $gris-a6acbb;
+  font-weight: bold;
+  &.location {
+    font-weight: normal;
+  }
+@at-root .weather-button .weather-forecast-time {
+  color: $gris-a6acbb;
+  font-feature-settings: "tnum";
+  font-weight: normal;
+  padding-top: 0.2em;
+  padding-bottom: 0.4em;
+@at-root .weather-button .weather-forecast-temp {
+  font-weight: bold;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.system-switch-user-submenu-icon.user-icon {
+  icon-size: 20px;
+  padding: 0 2px;
+}
+
+.system-switch-user-submenu-icon.default-icon {
+  icon-size: 16px;
+  padding: 0 4px;
+}
+
+#appMenu {
+  spinner-image: url("assets/process-working.svg");
+  spacing: 4px;
+  & .label-shadow {
+    color: transparent;
+  }
+}
+
+.aggregate-menu {
+  min-width: 21em;
+  & .popup-menu-icon {
+    padding: 0 4px;
+  }
+}
+
+.system-menu-action {
+  color: $texto;
+  border-radius: 32px;
+  /* wish we could do 50% */
+  border: 1px solid $fondo-12151e;
+  background: $fondo-12151e;
+  padding: 13px;
+  &:hover, &:focus {
+    border: 1px solid $acento;
+    color: $acento;
+    background: transparent;
+  }
+  &:active {
+    background-color: $color-f34f4d;
+    color: $gris-f7f7f7;
+    border: 1px solid $color-f34f4d;
+  }
+  & > StIcon {
+    icon-size: 16px;
+  }
+}
+
+.ripple-box {
+  width: 52px;
+  height: 52px;
+  background-image: url("assets/corner-ripple-ltr.png");
+  background-size: contain;
+}
+
+.ripple-box:rtl {
+  background-image: url("assets/corner-ripple-rtl.png");
+}
+
+.popup-menu-arrow {
+  width: 16px;
+  height: 16px;
+}
+
+.popup-menu-icon {
+  icon-size: 1.09em;
+}
+
+.window-close {
+  background-color: transparent;
+  background-image: url("assets/close-window.svg");
+  background-size: 32px;
+  border: none;
+  box-shadow: none;
+  color: transparent;
+  height: 32px;
+  width: 32px;
+}
+
+.window-close {
+  -shell-close-overlap: 16px;
+  &:rtl {
+    -st-background-image-shadow: 2px 2px 6px $negro-a50;
+  }
+}

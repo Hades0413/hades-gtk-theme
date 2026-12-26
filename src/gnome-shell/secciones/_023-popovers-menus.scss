@@ -1,0 +1,110 @@
+// Sección «Popovers Menus» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+//
+// Sass deja una línea en blanco tras cada regla de primer nivel. Las reglas que en el CSS
+// van seguidas (sin línea en blanco) se escriben anidadas en la primera de su grupo:
+// con `&` si su selector deriva del de la regla padre y con `@at-root` si no; las de
+// `@at-root` se encadenan (cada una dentro de la anterior) y sus llaves se cierran al
+// final del grupo. Ver docs/migracion-scss.md.
+@use "palette" as *;
+
+/* Popovers/Menus */
+.popup-menu {
+  min-width: 15em;
+  background-color: transparent;
+  color: $texto;
+  & .popup-sub-menu {
+    background-color: $negro-a20;
+    box-shadow: 0 2px 4px 2px $negro-a20;
+  }
+  & .popup-menu-content {
+    padding: 15px 0;
+    background-color: $fondo-base;
+    border-radius: 7px;
+  }
+  & .popup-menu-item {
+    spacing: 5px;
+    padding: 5px;
+    padding-left: 1.75em;
+  }
+  & .popup-menu-item:ltr {
+    padding-right: 1.75em;
+    padding-left: 1.75em;
+  }
+  & .popup-menu-item:rtl {
+    padding-right: 0;
+    padding-left: 1.75em;
+  }
+  & .popup-menu-item:checked {
+    background-gradient-start: $acento !important;
+    background-gradient-end: $color-e1dd8f !important;
+    background-gradient-direction: horizontal;
+    color: $gris-f7f7f7;
+    box-shadow: inset 0 1px 0px $fondo-1c1f2e;
+    font-weight: bold;
+  }
+  & .popup-menu-item:checked:hover {
+    background-color: $calido-faa80f-a60;
+    color: $gris-f7f7f7;
+  }
+  & .popup-menu-item.selected {
+    background-color: $texto-a10;
+    color: $texto;
+  }
+  & .popup-menu-item:active {
+    background-color: $acento;
+    color: $gris-f7f7f7;
+  }
+  & .popup-menu-item:insensitive {
+    color: $texto-a50;
+  }
+  & .popup-inactive-menu-item {
+    color: $texto;
+  }
+  & .popup-inactive-menu-item:insensitive {
+    color: $texto-a50;
+  }
+  &.panel-menu {
+    -boxpointer-gap: 4px;
+    margin-bottom: 1.75em;
+  }
+}
+
+.popup-menu-ornament {
+  text-align: right;
+  width: 1.2em;
+}
+
+.popup-menu-boxpointer,
+.candidate-popup-boxpointer {
+  -arrow-border-radius: 7px;
+  -arrow-background-color: $fondo-base;
+  -arrow-border-width: 1px;
+  -arrow-border-color: $fondo-12151e;
+  -arrow-base: 24px;
+  -arrow-rise: 11px;
+  -arrow-box-shadow: 0 1px 3px black;
+}
+
+.popup-separator-menu-item {
+  background: transparent;
+@at-root .popup-separator-menu-item-separator {
+  height: 1px;
+  margin: 6px 64px;
+  background-color: transparent;
+  border-color: transparent;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+@at-root .popup-sub-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+  margin: 0 64px 0 32px;
+  background: transparent;
+}}} // fin del grupo encadenado con @at-root (3 reglas)
+
+.background-menu {
+  -boxpointer-gap: 4px;
+  -arrow-rise: 0px;
+}
+
+/* fallback menu
+- odd thing for styling App menu when apparently not running under shell. Light Adwaita styled
+  app menu inside the main app window itself rather than the top bar
+*/

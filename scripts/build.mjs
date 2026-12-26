@@ -32,6 +32,11 @@ const OBJETIVOS = [
     entrada: "src/cinnamon/cinnamon.scss",
     salidas: ["cinnamon/cinnamon.css", "cinnamon/cinnamon-dark.css"],
   },
+  {
+    entrada: "src/gnome-shell/gnome-shell.scss",
+    anexo: "src/gnome-shell/_hades-ajustes-rapidos.scss",
+    salidas: ["gnome-shell/gnome-shell.css"],
+  },
 ];
 
 function compilar(ruta) {

@@ -1,0 +1,26 @@
+// Sección «Slider» de hades/gnome-shell/gnome-shell.css, en el mismo orden que en el CSS.
+@use "palette" as *;
+
+/* Slider */
+.slider {
+  height: 1em;
+  color: $gris-b7b7b7;
+  border-color: black;
+  -slider-height: 0.1em;
+  -slider-background-color: $fondo-2f354e;
+  -slider-border-color: black;
+  -slider-active-background-color: $calido-fed766;
+  -slider-active-border-color: $color-84ff39;
+  -slider-border-width: 0;
+  -slider-handle-radius: 6px;
+  -barlevel-height: 0.1em;
+  -barlevel-background-color: $fondo-2f354e;
+  -barlevel-border-color: black;
+  -barlevel-active-background-color: $calido-fed766;
+  -barlevel-active-border-color: $color-84ff39;
+  -barlevel-border-width: 0;
+  -barlevel-handle-radius: 6px;
+  -barlevel-overdrive-color: $calido-fed766;
+  -barlevel-overdrive-border-color: transparent;
+  -barlevel-overdrive-separator-width: 0px;
+}
